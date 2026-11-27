@@ -1,4 +1,4 @@
-import { ButtonContainer } from './container'
+import { ButtonContainer } from 'catalog/html/ux/button/container'
 import { Port } from 'core/types'
 import { Widget } from 'core/widget'
 
@@ -7,5 +7,3 @@ export class Button extends Widget {
     super(new ButtonContainer(port), [], port)
   }
 }
-
-export { ButtonContainer } from './container'

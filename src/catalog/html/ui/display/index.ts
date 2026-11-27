@@ -1,4 +1,4 @@
-import { OutputContainer } from './container'
+import { OutputContainer } from 'catalog/html/ux/display/container'
 import { Port } from 'core/types'
 import { Widget } from 'core/widget'
 
@@ -11,5 +11,3 @@ export class Display extends Widget {
     super(new OutputContainer(port), [], port)
   }
 }
-
-export { OutputContainer } from './container'

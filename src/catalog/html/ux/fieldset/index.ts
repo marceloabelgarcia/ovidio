@@ -1,5 +1,5 @@
 import { Breakdown } from 'core/breakdown'
-import { Display } from 'catalog/html/ux/display'
+import { Display } from 'catalog/html/ui/display'
 import { FieldsetContainer } from './container'
 
 /**
