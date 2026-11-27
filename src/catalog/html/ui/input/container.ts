@@ -1,17 +1,18 @@
-import { Port, TypePart, Action, Output } from 'core/types'
+import { Port, Action, Output } from 'core/types'
+import { noun } from 'core/resource'
 import { HtmlContainer } from 'catalog/html/core/html-container'
 
 export class InputContainer extends HtmlContainer {
   readonly name: string
 
   constructor(port: Port = {}) {
-    const { name, type } = port.input as TypePart
+    const part = noun(port)
     const input = document.createElement('input')
     input.className = 'input'
-    input.type = type as string
+    if (typeof part?.type === 'string') input.type = part.type // el tipo de la hoja ('number'…) es el del <input>
 
     super(input, port)
-    this.name = name
+    this.name = part?.name ?? ''
   }
 
   /** Escucha la acción del DOM y la cuenta conjugada: el valor cambió → 'changed'. El jefe la traduce. */

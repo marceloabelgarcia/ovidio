@@ -1,11 +1,12 @@
-import { Port, TypePart, TriggerRelation } from 'core/types'
+import { Port, TriggerRelation } from 'core/types'
+import { noun } from 'core/resource'
 import { Widget } from 'core/widget'
 import { actions } from 'catalog/html/core/types'
 import { InputContainer } from './container'
 
 export class Input extends Widget {
   constructor(port: Port = {}) {
-    const { name } = (port.input as TypePart) ?? {}
+    const name = noun(port)?.name
     // un solo port para el jefe y su lugar: el lugar escucha 'change' y lo cuenta 'changed'; el jefe lo avisa igual
     const relations: TriggerRelation[] = [
       {

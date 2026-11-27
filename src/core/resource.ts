@@ -1,4 +1,4 @@
-import { Output, Port, Resource, Trigger, TriggerRelation } from './types'
+import { Output, Port, Resource, Trigger, TriggerRelation, TypePart } from './types'
 
 // Piezas del core. 'Resource' es solo la caja ({ type, value }): la crea la primitiva
 // y todos los niveles apuntan a la misma.
@@ -18,6 +18,9 @@ export const signal = (trigger: Trigger, target: unknown, resource?: Resource): 
   event: { trigger, time: new Date(), target },
   resource,
 })
+
+/** El sustantivo del port: su `input`, siempre un TypePart. Un port sin input no tiene sustantivo. */
+export const noun = (port?: Port): TypePart | undefined => port?.input
 
 /** Recorre port.relations: cada fuente que escucha (acción + forma), con la relation que la traduce. */
 export const eachRelation = (

@@ -2,9 +2,6 @@ import { Mother } from 'core/mother'
 import { eachRelation } from 'core/resource'
 import { Action, Port } from 'core/types'
 
-/** Realidad HTML: Element o Text. */
-export type HtmlContent = HTMLElement | Text
-
 /**
  * Mother HTML: ella misma es el host (element + append).
  * Es también la frontera entre mundos: sus sensores capturan lo que pasa en el HTML
@@ -13,7 +10,7 @@ export type HtmlContent = HTMLElement | Text
  */
 export class HtmlContainer extends Mother {
   constructor(
-    public readonly element: HtmlContent,
+    public readonly element: HTMLElement,
     port: Port = {},
   ) {
     super(port)
@@ -22,9 +19,7 @@ export class HtmlContainer extends Mother {
 
   append(child: Mother): void {
     if (!(child instanceof HtmlContainer)) return
-    if (this.element instanceof HTMLElement) {
-      this.element.appendChild(child.element)
-    }
+    this.element.appendChild(child.element)
   }
 
   /**

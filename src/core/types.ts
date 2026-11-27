@@ -40,7 +40,7 @@ export type TriggerRelation = {
 
 /** El port es siempre esto: qué entra, qué espera, qué traduce. */
 export type Port = {
-    input?: string | TypePart | HTMLElement
+    input?: TypePart
     relations?: TriggerRelation[]
     trigger?: Trigger
 }

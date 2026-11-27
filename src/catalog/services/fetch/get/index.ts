@@ -1,4 +1,5 @@
-import { Port, TypePart } from 'core/types'
+import { Port } from 'core/types'
+import { noun } from 'core/resource'
 import { Widget } from 'core/widget'
 import { FetchContainer } from '../index'
 
@@ -9,7 +10,7 @@ import { FetchContainer } from '../index'
  */
 export class Get extends Widget {
   constructor(port: Port = {}) {
-    const { name } = (port.input as TypePart) ?? {}
+    const name = noun(port)?.name
 
     super(new FetchContainer(port), [], port)
 

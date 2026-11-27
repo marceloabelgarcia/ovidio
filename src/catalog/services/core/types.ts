@@ -1,4 +1,4 @@
-import { Action } from 'core/types'
+import { Action, TypePart } from 'core/types'
 
 export const actions: { [key: string]: Action } = {
   /** verb 'load' = la orden · 'loading' = en curso · 'loaded' = terminado */
@@ -15,3 +15,6 @@ export const actions: { [key: string]: Action } = {
     finished: 'failed',
   },
 }
+
+/** El sustantivo de un fallo: el mensaje que viaja con 'failed'. */
+export const error: TypePart = { name: 'error', type: 'string' }

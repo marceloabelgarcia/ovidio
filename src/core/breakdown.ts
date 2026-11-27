@@ -1,5 +1,6 @@
 import type { Mother } from './mother'
-import { Output, Port, TypePart } from './types'
+import { Output, Port } from './types'
+import { noun } from './resource'
 import { Widget } from './widget'
 
 /** Lo que acepta una receta: se construye solo con su port. */
@@ -22,7 +23,7 @@ export class Breakdown extends Widget {
   constructor(port: Port = {}) {
     // antes de super() no hay `this`: new.target es la subclase que se está construyendo
     const Self = new.target as typeof Breakdown
-    const part = port.input as TypePart | undefined
+    const part = noun(port)
     const parts = part && Array.isArray(part.type) ? part.type : []
 
     super(
@@ -41,13 +42,13 @@ export class Breakdown extends Widget {
    * Rodea la matriz: llama a child.execute a mano. El reparto por parte todavía no pasa por ella.
    */
   public execute(output: Output): void {
-    const part = this.port.input as TypePart | undefined
+    const part = noun(this.port)
     const value = output.resource?.value
     if (!part || output.resource?.type !== part.name) return
     if (value == null || typeof value !== 'object') return
 
     for (const child of this.children) {
-      const sub = child.port.input as TypePart | undefined
+      const sub = noun(child.port)
       if (!sub || !(sub.name in value)) continue
       child.execute({
         ...output,

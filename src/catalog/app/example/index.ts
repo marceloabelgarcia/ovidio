@@ -1,6 +1,6 @@
 import { Port } from 'core/types'
 import { Widget } from 'core/widget'
-import { actions as http } from 'catalog/services/core/types'
+import { actions as http, error } from 'catalog/services/core/types'
 import { DemoWidget, HttpDemo } from 'catalog/form/example'
 import { AppContainer } from 'catalog/html/ux/app'
 import { RouterContainer } from 'catalog/html/ux/router'
@@ -8,6 +8,7 @@ import { Col } from 'catalog/html/ux/col'
 import { Row } from 'catalog/html/ux/row'
 import { Modal } from 'catalog/html/ux/modal'
 import { Panel } from 'catalog/html/ux/panel'
+import { demoRoute, httpRoute } from '../types'
 
 export class Header extends Widget {
   constructor(port: Port = {}) {
@@ -36,7 +37,7 @@ export class RightPanel extends Widget {
 /** La carcasa: se abre sola cuando un 'failed' llega a la página. */
 const errorModal = {
   child: Modal,
-  port: { input: 'Error', trigger: { action: http.fail, state: 'finished' } },
+  port: { input: error, trigger: { action: http.fail, state: 'finished' } },
 } as const
 
 /** main: left | DemoWidget | right */
@@ -89,8 +90,8 @@ export class HttpPage extends Widget {
 export class DemoRouter extends Widget {
   constructor(port: Port = {}) {
     super(new RouterContainer(port), [
-      { child: DemoPage, port: { input: '/' } },
-      { child: HttpPage, port: { input: '/http' } },
+      { child: DemoPage, port: { input: demoRoute } },
+      { child: HttpPage, port: { input: httpRoute } },
     ], port)
   }
 }

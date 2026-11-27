@@ -1,5 +1,6 @@
 import { HtmlContainer } from 'catalog/html/core/html-container'
 import { Output, Port } from 'core/types'
+import { noun } from 'core/resource'
 
 /** <dialog> de daisyUI: se abre cuando su widget recibe una orden. */
 export class ModalContainer extends HtmlContainer {
@@ -14,7 +15,7 @@ export class ModalContainer extends HtmlContainer {
 
     const title = document.createElement('h3')
     title.className = 'text-lg font-bold'
-    title.textContent = typeof port.input === 'string' ? port.input : 'Aviso' // el input del modal es su título
+    title.textContent = noun(port)?.name ?? 'Aviso' // su título es el name de su sustantivo, como el legend del Fieldset
 
     const message = document.createElement('p')
     message.className = 'py-4'

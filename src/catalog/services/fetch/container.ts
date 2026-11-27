@@ -1,6 +1,7 @@
-import { Output, Port, TypePart } from 'core/types'
+import { Output, Port } from 'core/types'
+import { noun } from 'core/resource'
 import { HttpContainer } from 'catalog/services/core/http-container'
-import { actions } from 'catalog/services/core/types'
+import { actions, error as failure } from 'catalog/services/core/types'
 
 /** Mock del backend, fijo: un catálogo ordenado por TypePart (raíz → sus partes). */
 const CATALOG = '/mock/catalog.json'
@@ -16,7 +17,7 @@ export class FetchContainer extends HttpContainer {
 
   constructor(port: Port = {}) {
     super(port)
-    this.name = (port.input as TypePart | undefined)?.name ?? ''
+    this.name = noun(port)?.name ?? ''
   }
 
   async request(): Promise<Record<string, unknown>> {
@@ -44,7 +45,7 @@ export class FetchContainer extends HttpContainer {
       // el error es un evento, no estado: viaja en un recurso propio y sube hasta quien lo espere
       this.emit(
         { action: actions.fail, state: 'finished' }, // 'failed'
-        { type: 'error', value: error instanceof Error ? error.message : String(error) },
+        { type: failure.name, value: error instanceof Error ? error.message : String(error) },
       )
     }
   }
