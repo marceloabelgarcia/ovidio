@@ -1,6 +1,6 @@
 import { Port } from 'core/types'
 import { Widget } from 'core/widget'
-import { LabelContainer } from 'catalog/html/ux/label/container'
+import { LabelContainer } from 'catalog/html/ux/form/label/container'
 
 /**
  * Experimento: proyección fija. Muestra el name de su sustantivo, no un valor que llega

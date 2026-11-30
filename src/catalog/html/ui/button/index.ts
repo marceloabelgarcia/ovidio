@@ -1,4 +1,4 @@
-import { ButtonContainer } from 'catalog/html/ux/button/container'
+import { ButtonContainer } from 'catalog/html/ux/controls/button/container'
 import { Port } from 'core/types'
 import { noun } from 'core/resource'
 import type { Children } from 'core/mother'

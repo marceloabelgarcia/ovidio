@@ -1,6 +1,6 @@
 import { Breakdown } from 'core/breakdown'
 import { Display } from 'catalog/html/ui/display'
-import { FieldsetContainer } from 'catalog/html/ux/fieldset/container'
+import { FieldsetContainer } from 'catalog/html/ux/form/fieldset/container'
 
 /**
  * Desglose por TypePart en un <fieldset>. Cada nivel conoce solo sus partes directas (de a pares):

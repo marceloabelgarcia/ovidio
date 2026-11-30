@@ -10,17 +10,20 @@ import { Label } from 'catalog/html/ui/label'
 import { Link } from 'catalog/html/ui/link'
 import { Slider } from 'catalog/html/ui/slider'
 import { Toggle } from 'catalog/html/ui/toggle'
-import { ContentContainer } from 'catalog/html/ux/content/container'
-import { Panel } from 'catalog/html/ux/panel/container'
-import { Row } from 'catalog/html/ux/row/container'
+import { Container } from 'catalog/html/ux/container/container'
+import { Panel } from 'catalog/html/ux/container/panel/container'
 import { cancel, label, menu, next, play, previous, rated, save, track } from './types'
 
 // Experimentos de controls (2026-11-27). Cada sección prueba una posibilidad;
 // lo que no sirva se borra. Todos los nombres son provisorios.
-// Regla: todo widget extiende Widget; los lugares son los que ya existen (Panel, Row):
+// Regla: todo widget extiende Widget; los lugares son los que ya existen (Panel, Container):
 // ninguno nuevo, ninguno que haga todo.
 
 const changed = { action: actions.change, state: 'finished' } as const
+
+/** Cómo acomodan sus Containers (antes eran Row y ContentContainer): en fila, y el contenido de la página. */
+const row = 'flex flex-row gap-2 p-2 flex-1 border border-blue-500'
+const content = 'flex flex-col gap-2 p-2 flex-1 border border-red-500'
 
 /** Una pieza con sus declaraciones: qué clasificaciones tiene y qué `type` acepta. */
 type Declared = (new (port?: Port) => Widget) & { classes?: string[]; accepts?: string[] }
@@ -41,7 +44,7 @@ const text = (name: string): Child => ({ child: Label, port: { input: { name, ty
 
 class ButtonsRow extends Widget {
   constructor(port: Port = {}) {
-    super(new Row(port), [
+    super(new Container('div', row, port), [
       { child: Button, port: {} }, //               sin noun: el texto de siempre
       { child: Button, port: { input: cancel } }, // una hoja: un rótulo
       { child: Button, port: { input: menu } }, //   una parte: un ícono
@@ -105,7 +108,7 @@ class Pieces extends Widget {
       (P.classes ?? []).join(', '),
       (P.accepts ?? []).join(', ') || '—',
     ])
-    super(new Panel('', 'grid grid-cols-4 gap-x-6 gap-y-1 text-sm', port), [...head, ...rows].map(text), port)
+    super(new Container('div', 'grid grid-cols-4 gap-x-6 gap-y-1 text-sm', port), [...head, ...rows].map(text), port)
   }
 }
 
@@ -115,7 +118,7 @@ export class Classification extends Widget {
   }
 }
 
-// 4 · ¿Un contenedor de controls? Los mismos tres buttons en un Row y en un Panel con aspecto de grupo.
+// 4 · ¿Un contenedor de controls? Los mismos tres buttons en una fila y en un grupo: dos Container con otra clase.
 
 const player: Children = [
   { child: Button, port: { input: previous } },
@@ -125,20 +128,20 @@ const player: Children = [
 
 class PlayerInRow extends Widget {
   constructor(port: Port = {}) {
-    super(new Row(port), player, port)
+    super(new Container('div', row, port), player, port)
   }
 }
 
-/** El grupo es solo aspecto: el Panel dice cómo se ven sus hijos con su propia clase, sin tocarlos. */
+/** El grupo es solo aspecto: el Container dice cómo se ven sus hijos con su propia clase, sin tocarlos. */
 class PlayerInGroup extends Widget {
   constructor(port: Port = {}) {
-    super(new Panel('', 'join *:join-item', port), player, port)
+    super(new Container('div', 'join *:join-item', port), player, port)
   }
 }
 
 export class Grouping extends Widget {
   constructor(port: Port = {}) {
-    super(new Panel('4 · ¿Un contenedor de controls? En un Row y en un grupo', section, port), [
+    super(new Panel('4 · ¿Un contenedor de controls? En una fila y en un grupo', section, port), [
       { child: PlayerInRow, port: {} },
       { child: PlayerInGroup, port: {} },
     ], port)
@@ -148,7 +151,7 @@ export class Grouping extends Widget {
 /** El contenido de la página /controls: una sección por experimento. */
 export class ControlsDemo extends Widget {
   constructor(port: Port = {}) {
-    super(new ContentContainer(), [
+    super(new Container('div', content), [
       { child: Buttons, port: {} },
       { child: ByType, port: {} },
       { child: Classification, port: {} },

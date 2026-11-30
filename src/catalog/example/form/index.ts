@@ -7,16 +7,19 @@ import { Get } from 'catalog/services/fetch/get'
 import { Display } from 'catalog/html/ui/display'
 import { Input } from 'catalog/html/ui/input'
 import { Fieldset } from 'catalog/html/ui/fieldset'
-import { FieldsetContainer } from 'catalog/html/ux/fieldset/container'
-import { ContentContainer } from 'catalog/html/ux/content/container'
+import { FieldsetContainer } from 'catalog/html/ux/form/fieldset/container'
+import { Container } from 'catalog/html/ux/container/container'
 import { Breakdown } from 'core/breakdown'
 import { actions as form } from './triggers'
 import { name, door, address, zip } from './types'
 
+/** Cómo acomoda su Container el contenido de la página (antes era ContentContainer). */
+const content = 'flex flex-col gap-2 p-2 flex-1 border border-red-500'
+
 /** Contenido del demo: button + inputs. */
 export class DemoWidget extends Widget {
   constructor(port: Port = {}) {
-    super(new ContentContainer(), [
+    super(new Container('div', content), [
       {
         child: Button,
         port: {
@@ -82,7 +85,7 @@ const load = { action: http.load, state: 'verb' } as const
  */
 export class HttpDemo extends Widget {
   constructor(port: Port = {}) {
-    super(new ContentContainer(), [
+    super(new Container('div', content), [
       {
         child: Button,
         port: { relations: [{ trigger: load, triggers: [{ action: actions.click, state: 'finished' }] }] },

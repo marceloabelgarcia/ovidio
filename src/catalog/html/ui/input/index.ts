@@ -2,7 +2,7 @@ import { Port, TriggerRelation } from 'core/types'
 import { noun } from 'core/resource'
 import { Widget } from 'core/widget'
 import { actions } from 'catalog/html/core/types'
-import { InputContainer } from './container'
+import { InputContainer } from 'catalog/html/ux/controls/input/container'
 
 export class Input extends Widget {
   static classes = ['control', 'value', 'primitive']

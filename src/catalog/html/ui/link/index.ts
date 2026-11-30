@@ -1,6 +1,6 @@
 import { Port } from 'core/types'
 import { Widget } from 'core/widget'
-import { LinkContainer } from 'catalog/html/ux/link/container'
+import { LinkContainer } from 'catalog/html/ux/app/link/container'
 
 /**
  * Experimento: control de navegación. Su sustantivo es una ruta.
