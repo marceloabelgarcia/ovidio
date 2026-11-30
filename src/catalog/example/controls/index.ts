@@ -13,9 +13,9 @@ import { Toggle } from 'catalog/html/ui/toggle'
 import { ContentContainer } from 'catalog/html/ux/content/container'
 import { Panel } from 'catalog/html/ux/panel/container'
 import { Row } from 'catalog/html/ux/row/container'
-import { cancel, label, menu, next, play, previous, rated, save, track } from '../types'
+import { cancel, label, menu, next, play, previous, rated, save, track } from './types'
 
-// Experimentos del catálogo de controls (2026-11-27). Cada sección prueba una posibilidad;
+// Experimentos de controls (2026-11-27). Cada sección prueba una posibilidad;
 // lo que no sirva se borra. Todos los nombres son provisorios.
 // Regla: todo widget extiende Widget; los lugares son los que ya existen (Panel, Row):
 // ninguno nuevo, ninguno que haga todo.
@@ -25,7 +25,7 @@ const changed = { action: actions.change, state: 'finished' } as const
 /** Una pieza con sus declaraciones: qué clasificaciones tiene y qué `type` acepta. */
 type Declared = (new (port?: Port) => Widget) & { classes?: string[]; accepts?: string[] }
 
-/** Las piezas que muestra este catálogo. Viven en html/; acá solo se nombran. */
+/** Las piezas que muestra este example. Viven en html/; acá solo se nombran. */
 const pieces: Declared[] = [Button, Link, Input, Slider, Toggle, Display, Label]
 
 /** Los controls que captan un valor: no es una lista aparte, sale de lo que cada pieza declara. */

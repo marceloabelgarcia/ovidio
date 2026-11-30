@@ -1,6 +1,6 @@
 import { TypePart } from 'core/types'
 
-// Los tipos de hoja. `string` y `number` también están en form/types: ¿van a un lugar común?
+// Los tipos de hoja. `string` y `number` también están en los types del example de form: ¿van a un lugar común?
 export const string = 'string'
 export const number = 'number'
 export const boolean = 'boolean'

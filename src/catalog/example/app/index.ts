@@ -1,8 +1,8 @@
 import { Port } from 'core/types'
 import { Widget } from 'core/widget'
 import { actions as http, error } from 'catalog/services/core/types'
-import { DemoWidget, HttpDemo } from 'catalog/form/example'
-import { ControlsDemo } from 'catalog/controls/example'
+import { DemoWidget, HttpDemo } from '../form'
+import { ControlsDemo } from '../controls'
 import { AppContainer } from 'catalog/html/ux/app/container'
 import { RouterContainer } from 'catalog/html/ux/router/container'
 import { Col } from 'catalog/html/ux/col/container'
@@ -10,7 +10,7 @@ import { Row } from 'catalog/html/ux/row/container'
 import { Modal } from 'catalog/html/ui/modal'
 import { Nav } from 'catalog/html/ui/nav'
 import { Panel } from 'catalog/html/ux/panel/container'
-import { controlsRoute, demoRoute, httpRoute, routes } from '../types'
+import { controlsRoute, demoRoute, httpRoute, routes } from './types'
 
 /** El header lleva la navegación: una pestaña por ruta del demo. */
 export class Header extends Widget {
@@ -102,7 +102,7 @@ export class HttpPage extends Widget {
   }
 }
 
-/** Página '/controls': header / ControlsMain / footer. Los experimentos del catálogo de controls. */
+/** Página '/controls': header / ControlsMain / footer. Los experimentos de controls. */
 export class ControlsPage extends Widget {
   constructor(port: Port = {}) {
     super(new Col(), [

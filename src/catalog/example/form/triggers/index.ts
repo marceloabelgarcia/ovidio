@@ -14,10 +14,4 @@ export const actions: { [key: string]: Action } = {
         progress: 'submitting',
         finished: 'submitted',
     },
-    modify: {
-        verb: 'modify',
-        actor: 'system',
-        progress: 'modifying',
-        finished: 'modified',
-    },
 }

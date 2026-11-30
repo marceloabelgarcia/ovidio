@@ -13,25 +13,25 @@ src/
     services/           # la realidad de la red
       core/             #   frontera: HttpContainer y su vocabulario (load, fail, error)
       fetch/            #   FetchContainer; el widget Get en get/
-    app/                # catálogo para construir apps (su example es la app del demo)
-    form/               # catálogo para construir formularios
-    controls/           # catálogo de controls (experimento)
+    example/            # niveles armados con las piezas: app (la app del demo), form, controls
   app/                  # runtime (enciende)
 ```
 
-Cada catálogo tiene siempre las mismas carpetas:
+`catalog/` tiene solo `html/`, `services/` y `example/`. Lo demás vive cerca de donde se usa;
+lo que no cuadre iría en `misc/`.
+
+Cada example lleva al lado lo que lo nutre, en carpetas que dicen qué port nutren:
 
 ```
 types/      input: los sustantivos (TypePart, de a pares)
 data/       input: los valores que los llenan
 triggers/   trigger: las acciones y sus formas
 relations/  relations: las frases que traducen
-example/    niveles armados con las piezas: un padre y sus hijos
 ```
 
-`example/` usa a sus hermanas (los types, triggers y relations de su catálogo) y a las
-piezas de `html/` y `services/`. Nadie importa un example, salvo `app/example`, que arma
-las páginas, el router y la navegación con los examples de los otros catálogos.
+`example/` es hermana de los componentes que ejemplifica (`html/` y `services/`). Cada example
+es un padre y sus hijos; el de `app` es la app del demo, y arma las páginas, el router y la
+navegación con sus hermanos (`form`, `controls`).
 
 Cada pieza es un par: `index.ts` (el widget) y `container.ts` (su lugar). Todo widget
 extiende Widget (Fieldset y EditableFieldset extienden Breakdown: en standby); todo lugar

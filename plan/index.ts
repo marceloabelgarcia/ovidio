@@ -12,6 +12,12 @@
  *   npx tsc --noEmit -p .
  *   npx tsx --tsconfig tsconfig.json scripts/verify/trace.mts | diff - scripts/verify/trace.expected.txt
  *   node scripts/verify/routes.mjs | diff - scripts/verify/routes.expected.txt   (con `npm run dev` corriendo)
+ *
+ * Si el servidor de desarrollo sirve imports viejos (pasa después de mover carpetas), las rutas
+ * se prueban sobre una compilación aparte, con su URL como argumento:
+ *   npx vite build --outDir <carpeta temporal> --emptyOutDir
+ *   npx vite preview --outDir <carpeta temporal> --port 5174 --strictPort
+ *   node scripts/verify/routes.mjs http://localhost:5174 | diff - scripts/verify/routes.expected.txt
  */
 import { plan as resonance } from './resonance'
 import { plan as history } from './history'

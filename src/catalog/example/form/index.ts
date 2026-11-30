@@ -10,8 +10,8 @@ import { Fieldset } from 'catalog/html/ui/fieldset'
 import { FieldsetContainer } from 'catalog/html/ux/fieldset/container'
 import { ContentContainer } from 'catalog/html/ux/content/container'
 import { Breakdown } from 'core/breakdown'
-import { actions as form } from '../triggers'
-import { name, door, address, zip } from '../types'
+import { actions as form } from './triggers'
+import { name, door, address, zip } from './types'
 
 /** Contenido del demo: button + inputs. */
 export class DemoWidget extends Widget {
