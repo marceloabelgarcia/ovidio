@@ -6,3 +6,7 @@ export const route = 'route'
 /** El sustantivo de cada página es su ruta. */
 export const demoRoute: TypePart = { name: '/', type: route }
 export const httpRoute: TypePart = { name: '/http', type: route }
+export const controlsRoute: TypePart = { name: '/controls', type: route }
+
+/** Las rutas del demo: el sustantivo de la navegación. */
+export const routes: TypePart = { name: 'routes', type: [demoRoute, httpRoute, controlsRoute] }

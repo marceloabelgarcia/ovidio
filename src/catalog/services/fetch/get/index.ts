@@ -1,7 +1,7 @@
 import { Port } from 'core/types'
 import { noun } from 'core/resource'
 import { Widget } from 'core/widget'
-import { FetchContainer } from '../index'
+import { FetchContainer } from '../container'
 
 /**
  * Primitiva de sistema: como Input, pero el valor llega del backend (actor 'system').

@@ -5,6 +5,9 @@ import { actions } from 'catalog/html/core/types'
 import { InputContainer } from './container'
 
 export class Input extends Widget {
+  static classes = ['control', 'value', 'primitive']
+  static accepts = ['string', 'number']
+
   constructor(port: Port = {}) {
     const name = noun(port)?.name
     // un solo port para el jefe y su lugar: el lugar escucha 'change' y lo cuenta 'changed'; el jefe lo avisa igual
@@ -28,5 +31,3 @@ export class Input extends Widget {
     }
   }
 }
-
-export { InputContainer } from './container'

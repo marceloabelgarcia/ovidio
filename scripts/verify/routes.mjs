@@ -10,6 +10,7 @@
 //   /http  tras el click: las outputs del Fieldset con la dirección, y el Modal abierto con el error de 'zip'
 //   /nada  el aviso del router y ninguna página montada
 //   todas  "errores: ninguno"
+// Lo que cuenta de la página (buttons, outputs) es lo de afuera del Modal: el Modal tiene su propio Button y Display.
 // La captura de /http queda en una carpeta temporal; su ruta sale por stderr para no ensuciar el diff.
 import { spawn } from 'node:child_process'
 import { mkdtempSync, rmSync, writeFileSync } from 'node:fs'
@@ -53,7 +54,7 @@ const tree = `(() => {
   return {
     appKids: app.children.length, router: r?.className, routerKids: r?.children.length,
     inputs: document.querySelectorAll('input').length, fieldsets: document.querySelectorAll('fieldset').length,
-    buttons: document.querySelectorAll('button.btn-primary').length, dialogs: document.querySelectorAll('dialog').length,
+    buttons: document.querySelectorAll('button.btn-primary:not(dialog *)').length, dialogs: document.querySelectorAll('dialog').length,
   }})()`
 
 for (const path of ['/', '/http', '/nada']) {
@@ -64,14 +65,14 @@ for (const path of ['/', '/http', '/nada']) {
   if (path === '/') {
     await ev(`(() => { const i = document.querySelectorAll('input')[0]; i.value = 'Ana'; i.dispatchEvent(new Event('change')) })()`)
     await sleep(300)
-    console.log('   input1=Ana →', JSON.stringify(await ev(`({ inputs: [...document.querySelectorAll('input')].map(i => i.value), display: [...document.querySelectorAll('output')].map(o => o.textContent) })`)))
+    console.log('   input1=Ana →', JSON.stringify(await ev(`({ inputs: [...document.querySelectorAll('input')].map(i => i.value), display: [...document.querySelectorAll('output:not(dialog *)')].map(o => o.textContent) })`)))
   }
   if (path === '/http') {
-    await ev(`document.querySelector('button.btn-primary').click()`)
+    await ev(`document.querySelector('button.btn-primary:not(dialog *)').click()`)
     await sleep(800)
     console.log('   click →', JSON.stringify(await ev(`({
       outputs: Object.fromEntries([...document.querySelectorAll("fieldset output")].map(o => [o.name, o.textContent])),
-      dialog: document.querySelector('dialog.modal')?.open, msg: document.querySelector('dialog.modal p')?.textContent })`)))
+      dialog: document.querySelector('dialog.modal')?.open, msg: document.querySelector('dialog.modal output')?.textContent })`)))
     const shot = await send('Page.captureScreenshot', { format: 'png' })
     writeFileSync(join(dir, 'http.png'), Buffer.from(shot.data, 'base64'))
   }

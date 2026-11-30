@@ -2,17 +2,22 @@ import { Port } from 'core/types'
 import { Widget } from 'core/widget'
 import { actions as http, error } from 'catalog/services/core/types'
 import { DemoWidget, HttpDemo } from 'catalog/form/example'
-import { AppContainer } from 'catalog/html/ux/app'
-import { RouterContainer } from 'catalog/html/ux/router'
-import { Col } from 'catalog/html/ux/col'
-import { Row } from 'catalog/html/ux/row'
-import { Modal } from 'catalog/html/ux/modal'
-import { Panel } from 'catalog/html/ux/panel'
-import { demoRoute, httpRoute } from '../types'
+import { ControlsDemo } from 'catalog/controls/example'
+import { AppContainer } from 'catalog/html/ux/app/container'
+import { RouterContainer } from 'catalog/html/ux/router/container'
+import { Col } from 'catalog/html/ux/col/container'
+import { Row } from 'catalog/html/ux/row/container'
+import { Modal } from 'catalog/html/ui/modal'
+import { Nav } from 'catalog/html/ui/nav'
+import { Panel } from 'catalog/html/ux/panel/container'
+import { controlsRoute, demoRoute, httpRoute, routes } from '../types'
 
+/** El header lleva la navegación: una pestaña por ruta del demo. */
 export class Header extends Widget {
   constructor(port: Port = {}) {
-    super(new Panel('header', 'p-3 border border-neutral-400 bg-neutral-100', port), [], port)
+    super(new Panel('', 'p-3 border border-neutral-400 bg-neutral-100', port), [
+      { child: Nav, port: { input: routes } },
+    ], port)
   }
 }
 
@@ -62,6 +67,17 @@ export class HttpMain extends Widget {
   }
 }
 
+/** main: left | ControlsDemo | right */
+export class ControlsMain extends Widget {
+  constructor(port: Port = {}) {
+    super(new Row(), [
+      { child: LeftPanel, port: {} },
+      { child: ControlsDemo, port: {} },
+      { child: RightPanel, port: {} },
+    ], port)
+  }
+}
+
 /** Página '/': header / DemoMain / footer. */
 export class DemoPage extends Widget {
   constructor(port: Port = {}) {
@@ -86,12 +102,24 @@ export class HttpPage extends Widget {
   }
 }
 
+/** Página '/controls': header / ControlsMain / footer. Los experimentos del catálogo de controls. */
+export class ControlsPage extends Widget {
+  constructor(port: Port = {}) {
+    super(new Col(), [
+      { child: Header, port: {} },
+      { child: ControlsMain, port: {} },
+      { child: Footer, port: {} },
+    ], port)
+  }
+}
+
 /** Las rutas: cada página dice la suya en su input; se monta solo la que coincide. */
 export class DemoRouter extends Widget {
   constructor(port: Port = {}) {
     super(new RouterContainer(port), [
       { child: DemoPage, port: { input: demoRoute } },
       { child: HttpPage, port: { input: httpRoute } },
+      { child: ControlsPage, port: { input: controlsRoute } },
     ], port)
   }
 }

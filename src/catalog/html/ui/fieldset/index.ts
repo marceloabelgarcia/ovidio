@@ -1,6 +1,6 @@
 import { Breakdown } from 'core/breakdown'
 import { Display } from 'catalog/html/ui/display'
-import { FieldsetContainer } from './container'
+import { FieldsetContainer } from 'catalog/html/ux/fieldset/container'
 
 /**
  * Desglose por TypePart en un <fieldset>. Cada nivel conoce solo sus partes directas (de a pares):
@@ -14,5 +14,3 @@ export class Fieldset extends Breakdown {
   static place = FieldsetContainer
   static leaf = Display
 }
-
-export { FieldsetContainer } from './container'
