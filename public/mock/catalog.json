@@ -4,5 +4,25 @@
     "city": "Montevideo",
     "state": "Montevideo",
     "zip": "11100"
-  }
+  },
+  "addresses": [
+    {
+      "street": { "name": "Av. 18 de Julio", "door": 1234 },
+      "city": "Montevideo",
+      "state": "Montevideo",
+      "zip": "11100"
+    },
+    {
+      "street": { "name": "Rambla Williman", "door": 560 },
+      "city": "Punta del Este",
+      "state": "Maldonado",
+      "zip": "20100"
+    },
+    {
+      "street": { "name": "Calle de la Playa", "door": 87 },
+      "city": "Colonia del Sacramento",
+      "state": "Colonia",
+      "zip": "70000"
+    }
+  ]
 }

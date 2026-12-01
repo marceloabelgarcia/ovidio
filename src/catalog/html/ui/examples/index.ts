@@ -1,16 +1,17 @@
 import { Port, TypePart } from 'core/types'
 import { Widget } from 'core/widget'
 import { actions as http, error } from 'catalog/services/core/types'
-import { DemoWidget, HttpDemo } from '../form'
-import { ControlsDemo } from '../controls'
-import { CardDemo } from '../card'
+import { DemoWidget, HttpDemo } from './form'
+import { ControlsDemo } from './controls'
+import { CardDemo } from './card'
+import { ListDemo } from 'catalog/html/ui/list/example'
 import { AppContainer } from 'catalog/html/ux/app/app/container'
 import { RouterContainer } from 'catalog/html/ux/app/router/container'
 import { HtmlContainer } from 'catalog/html/core/html-container'
 import { Modal } from 'catalog/html/ui/modal'
 import { Nav } from 'catalog/html/ui/nav'
 import { Panel } from 'catalog/html/ux/container/panel/container'
-import { cardRoute, controlsRoute, demoRoute, httpRoute, routes } from './types'
+import { cardRoute, controlsRoute, demoRoute, httpRoute, listRoute, routes } from './types'
 
 /** Cómo acomodan sus Containers: los hijos en fila o en columna (antes eran Row y Col). */
 const row: TypePart = { name: 'shape', type: [
@@ -102,6 +103,16 @@ export class CardMain extends Widget {
   }
 }
 
+export class ListMain extends Widget {
+  constructor(port: Port = {}) {
+    super(new HtmlContainer(row), [
+      { child: LeftPanel, port: {} },
+      { child: ListDemo, port: {} },
+      { child: RightPanel, port: {} },
+    ], port)
+  }
+}
+
 /** Página '/': header / DemoMain / footer. */
 export class DemoPage extends Widget {
   constructor(port: Port = {}) {
@@ -148,6 +159,17 @@ export class CardPage extends Widget {
   }
 }
 
+export class ListPage extends Widget {
+  constructor(port: Port = {}) {
+    super(new HtmlContainer(col), [
+      { child: Header, port: {} },
+      { child: ListMain, port: {} },
+      { child: Footer, port: {} },
+      errorModal,
+    ], port)
+  }
+}
+
 /** Las rutas: cada página dice la suya en su input; se monta solo la que coincide. */
 export class DemoRouter extends Widget {
   constructor(port: Port = {}) {
@@ -156,6 +178,7 @@ export class DemoRouter extends Widget {
       { child: HttpPage, port: { input: httpRoute } },
       { child: ControlsPage, port: { input: controlsRoute } },
       { child: CardPage, port: { input: cardRoute } },
+      { child: ListPage, port: { input: listRoute } },
     ], port)
   }
 }
