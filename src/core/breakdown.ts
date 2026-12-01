@@ -12,6 +12,8 @@ type Piece = new (port?: Port) => Widget
  * La subclase dice su lugar (`place`) y su hoja (`leaf`); el sustantivo raíz llega por `port.input`.
  *   parte compuesta → la misma subclase, una profundidad más
  *   parte hoja      → `leaf`
+ * El lugar también lo puede escribir la subclase, como cualquier jefe: `super(port, lugar)`
+ * (2026-11-30). Sin lugar escrito, se arma `place` solo con el port.
  * Cada hijo hereda el port tal cual, con `input` = su parte (los TypePart son de a pares:
  * cada profundidad conoce solo sus partes directas).
  * La matriz ordena cuándo fluye algo; el desglose ordena qué forma tiene.
@@ -20,14 +22,14 @@ export class Breakdown extends Widget {
   static place: Place
   static leaf: Piece
 
-  constructor(port: Port = {}) {
+  constructor(port: Port = {}, place?: Mother) {
     // antes de super() no hay `this`: new.target es la subclase que se está construyendo
     const Self = new.target as typeof Breakdown
     const part = noun(port)
     const parts = part && Array.isArray(part.type) ? part.type : []
 
     super(
-      new Self.place(port),
+      place ?? new Self.place(port),
       parts.map((p) => ({
         child: Array.isArray(p.type) ? Self : Self.leaf,
         port: { ...port, input: p },

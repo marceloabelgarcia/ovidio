@@ -3,11 +3,8 @@ import { Widget } from 'core/widget'
 import { Button } from 'catalog/html/ui/button'
 import { Label } from 'catalog/html/ui/label'
 import { Container } from 'catalog/html/ux/container/container'
+import { Panel } from 'catalog/html/ux/container/panel/container'
 import { buy, text, title } from '../types'
-
-import { Breakdown } from 'core/breakdown'
-import { FieldsetContainer } from '~/catalog/html/ux/form/fieldset/container'
-import { Input } from '~/catalog/html/ui/input'
 
 
 // 1 · Escrita: cada zona y su contenido están en la receta. Cada elemento es un nivel: un widget
@@ -47,26 +44,6 @@ class CardBody extends Widget {
 
 
 
-
-
-
-class CardPart extends Widget {
-  constructor(port: Port = {}) {
-    super(new Container('h2', 'card-title', port), [
-      { child: Label, port: { input: title } }
-    ], port)
-  }
-}
-
-
-class CardPartBreakdown extends Breakdown {
-  static place = Container
-  static leaf = CardPart
-}
-
-
-
-/** <div class="card">: la caja. */
 export class Card extends Widget {
   constructor(port: Port = {}) {
     super(new Container('div', 'card bg-base-100 w-96 shadow-sm', port), [{ child: CardBody, port: {} }], port)
@@ -74,9 +51,13 @@ export class Card extends Widget {
 }
 
 
-export class CardFieldset extends Widget {
+
+export class DemoWritten extends Widget {
   constructor(port: Port = {}) {
-    super(new Container('div', 'card bg-base-100 w-96 shadow-sm', port), [{ child: CardPartBreakdown, port: {} }], port)
+    super(new Panel('1 · Escrita: todo en la receta', 'flex flex-col items-start gap-2 p-3 border border-amber-500', port),
+      [
+        { child: Card, port: {} }
+      ],
+      port)
   }
 }
-
