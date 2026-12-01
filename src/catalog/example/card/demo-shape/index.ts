@@ -29,34 +29,51 @@ export const buy: TypePart = { name: 'Buy Now', type: label }
 
 
 
-// lo que la card tiene: Breakdown lo recorre
-const card: TypePart = { name: 'card', type: [
-  { name: 'body', type: [
-    { name: 'title', type: [{ name: title.name, type: label }] },
-    { name: 'text', type: [{ name: text.name, type: label }] },
-    { name: 'actions', type: [{ name: 'buy', type: [{ name: buy.name, type: label }] }] },
-  ] },
+// cómo se ve cada caja: su shape, con su element y su class
+const cardShape: TypePart = { name: 'shape', type: [
+  { name: 'element', type: 'div' },
+  { name: 'class', type: 'card bg-base-100 w-96 shadow-sm' },
+] }
+const bodyShape: TypePart = { name: 'shape', type: [
+  { name: 'element', type: 'div' },
+  { name: 'class', type: 'card-body' },
+] }
+const titleShape: TypePart = { name: 'shape', type: [
+  { name: 'element', type: 'h2' },
+  { name: 'class', type: 'card-title' },
+] }
+const textShape: TypePart = { name: 'shape', type: [
+  { name: 'element', type: 'p' },
+  { name: 'class', type: '' },
+] }
+const actionsShape: TypePart = { name: 'shape', type: [
+  { name: 'element', type: 'div' },
+  { name: 'class', type: 'card-actions justify-end' },
+] }
+const buyShape: TypePart = { name: 'shape', type: [
+  { name: 'element', type: 'button' },
+  { name: 'class', type: 'btn btn-primary' },
 ] }
 
-// cómo se ve cada parte, por nombre: su element y su class
-const tags: Record<string, { element: keyof HTMLElementTagNameMap; class: string }> = {
-  card: { element: 'div', class: 'card bg-base-100 w-96 shadow-sm' },
-  body: { element: 'div', class: 'card-body' },
-  title: { element: 'h2', class: 'card-title' },
-  text: { element: 'p', class: '' },
-  actions: { element: 'div', class: 'card-actions justify-end' },
-  buy: { element: 'button', class: 'btn btn-primary' },
-}
+// lo que la card tiene: Breakdown lo recorre. Cada caja empieza por su shape
+const card: TypePart = { name: 'card', type: [
+  cardShape,
+  { name: 'body', type: [
+    bodyShape,
+    { name: 'title', type: [titleShape, { name: title.name, type: label }] },
+    { name: 'text', type: [textShape, { name: text.name, type: label }] },
+    { name: 'actions', type: [actionsShape, { name: 'buy', type: [buyShape, { name: buy.name, type: label }] }] },
+  ] },
+] }
 
 export class Shape extends Breakdown {
   static leaf = Label
 
+  // la primera parte es la shape de su Container; las demás, sus hijos
   constructor(port: Port = {}) {
-    const t = tags[noun(port)?.name ?? '']
-    super(port, new Container({ name: 'shape', type: [
-      { name: 'element', type: t?.element ?? 'div' },
-      { name: 'class', type: t?.class ?? '' },
-    ] }, port))
+    const part = noun(port)!
+    const [shape, ...parts] = part.type as TypePart[]
+    super({ ...port, input: { ...part, type: parts } }, new Container(shape, port))
   }
 }
 
