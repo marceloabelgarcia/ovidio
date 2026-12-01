@@ -10,11 +10,9 @@ import type { TypePart } from 'core/types'
 
 
 
-
-/** El tipo de hoja de un rótulo: lo que muestran Label y Button. */
+ 
 export const label = 'label'
-
-// Los textos de la card. Experimento: el `name` de cada parte es su texto visible.
+ 
 
 export const title: TypePart = { name: 'Card Title', type: label }
 
@@ -31,91 +29,34 @@ export const buy: TypePart = { name: 'Buy Now', type: label }
 
 
 
-const div: TypePart = {
-  name: 'div',
-  type: 'div'
-}
+// lo que la card tiene: Breakdown lo recorre
+const card: TypePart = { name: 'card', type: [
+  { name: 'body', type: [
+    { name: 'title', type: [{ name: title.name, type: label }] },
+    { name: 'text', type: [{ name: text.name, type: label }] },
+    { name: 'actions', type: [{ name: 'buy', type: [{ name: buy.name, type: label }] }] },
+  ] },
+] }
 
-const h2: TypePart = {
-  name: 'h2',
-  type: 'h2'
-}
-
-
-const element: TypePart = {
-  name: 'element',
-  type: [
-    div, 
-    h2
-  ]
-}
-
-
-const cardActions: TypePart = {
-  name: 'card-actions',
-  type: []
-}
-
-const cardTitle: TypePart = {
-  name: 'card-title',
-  type: []
-}
-
-const cardBody: TypePart = {
-  name: 'card-body',
-  type: []
-}
-
-const card: TypePart = {
-  name: 'card',
-  type: [
-    cardBody,
-    cardTitle,
-    cardActions
-  ]
-}
-const className: TypePart = {
-  name: 'class',
-  type: [
-    card,
-  ]
-}
-const tag: TypePart = {
-  name: 'tag',
-  type: [
-    element,
-    className
-  ]
-}
-
-
-
-export const cardShape: TypePart = {
-  name: 'div card bg-base-100 w-96 shadow-sm',
-  type: [
-    {
-      name: 'div card-body',
-      type: [
-        { name: 'h2 card-title', type: [{ name: title.name, type: label }] },
-        { name: 'p', type: [{ name: text.name, type: label }] },
-        {
-          name: 'div card-actions justify-end',
-          type: [{ name: 'button btn btn-primary', type: [{ name: buy.name, type: label }] }],
-        },
-      ],
-    },
-  ],
+// cómo se ve cada parte, por nombre: su element y su class
+const tags: Record<string, { element: keyof HTMLElementTagNameMap; class: string }> = {
+  card: { element: 'div', class: 'card bg-base-100 w-96 shadow-sm' },
+  body: { element: 'div', class: 'card-body' },
+  title: { element: 'h2', class: 'card-title' },
+  text: { element: 'p', class: '' },
+  actions: { element: 'div', class: 'card-actions justify-end' },
+  buy: { element: 'button', class: 'btn btn-primary' },
 }
 
 export class Shape extends Breakdown {
   static leaf = Label
 
   constructor(port: Port = {}) {
-
-    console.log(port)
-    const [tag, ...classes] = (noun(port)?.name ?? '')
- 
-    super(port, new Container((tag || 'div') as keyof HTMLElementTagNameMap, classes, port))
+    const t = tags[noun(port)?.name ?? '']
+    super(port, new Container({ name: 'shape', type: [
+      { name: 'element', type: t?.element ?? 'div' },
+      { name: 'class', type: t?.class ?? '' },
+    ] }, port))
   }
 }
 
@@ -125,7 +66,7 @@ export class DemoWithShape extends Widget {
   constructor(port: Port = {}) {
     super(new Panel('2 · Con Breakdown y la forma en el TypePart', 'flex flex-col items-start gap-2 p-3 border border-amber-500', port),
       [
-        { child: Shape, port: { input: cardShape } },
+        { child: Shape, port: { input: card } },
       ],
       port)
   }

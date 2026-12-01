@@ -1,4 +1,4 @@
-import { Port } from 'core/types'
+import { Port, TypePart } from 'core/types'
 import { Widget } from 'core/widget'
 import { actions } from 'catalog/html/core/types'
 import { actions as http } from 'catalog/services/core/types'
@@ -14,12 +14,15 @@ import { actions as form } from './triggers'
 import { name, door, address, zip } from './types'
 
 /** Cómo acomoda su Container el contenido de la página (antes era ContentContainer). */
-const content = 'flex flex-col gap-2 p-2 flex-1 border border-red-500'
+const content: TypePart = { name: 'shape', type: [
+  { name: 'element', type: 'div' },
+  { name: 'class', type: 'flex flex-col gap-2 p-2 flex-1 border border-red-500' },
+] }
 
 /** Contenido del demo: button + inputs. */
 export class DemoWidget extends Widget {
   constructor(port: Port = {}) {
-    super(new Container('div', content), [
+    super(new Container(content), [
       {
         child: Button,
         port: {
@@ -85,7 +88,7 @@ const load = { action: http.load, state: 'verb' } as const
  */
 export class HttpDemo extends Widget {
   constructor(port: Port = {}) {
-    super(new Container('div', content), [
+    super(new Container(content), [
       {
         child: Button,
         port: { relations: [{ trigger: load, triggers: [{ action: actions.click, state: 'finished' }] }] },

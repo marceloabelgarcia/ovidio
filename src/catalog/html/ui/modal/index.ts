@@ -28,7 +28,10 @@ export class Modal extends Widget {
  */
 export class ModalBox extends Widget {
   constructor(port: Port = {}) {
-    super(new Container('div', 'modal-box grid gap-4 *:first:text-lg *:first:font-bold', port), [
+    super(new Container({ name: 'shape', type: [
+      { name: 'element', type: 'div' },
+      { name: 'class', type: 'modal-box grid gap-4 *:first:text-lg *:first:font-bold' },
+    ] }, port), [
       { child: Label, port: { input: port.input } },
       { child: Display, port },
       { child: ModalActions, port: {} },

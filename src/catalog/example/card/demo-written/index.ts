@@ -13,28 +13,40 @@ import { buy, text, title } from '../types'
 /** <h2 class="card-title">: el título. */
 class CardTitle extends Widget {
   constructor(port: Port = {}) {
-    super(new Container('h2', 'card-title', port), [{ child: Label, port: { input: title } }], port)
+    super(new Container({ name: 'shape', type: [
+      { name: 'element', type: 'h2' },
+      { name: 'class', type: 'card-title' },
+    ] }, port), [{ child: Label, port: { input: title } }], port)
   }
 }
 
 /** <p>: el texto. */
 class CardText extends Widget {
   constructor(port: Port = {}) {
-    super(new Container('p', '', port), [{ child: Label, port: { input: text } }], port)
+    super(new Container({ name: 'shape', type: [
+      { name: 'element', type: 'p' },
+      { name: 'class', type: '' },
+    ] }, port), [{ child: Label, port: { input: text } }], port)
   }
 }
 
 /** <div class="card-actions">: las acciones, a la derecha. */
 class CardActions extends Widget {
   constructor(port: Port = {}) {
-    super(new Container('div', 'card-actions justify-end', port), [{ child: Button, port: { input: buy } }], port)
+    super(new Container({ name: 'shape', type: [
+      { name: 'element', type: 'div' },
+      { name: 'class', type: 'card-actions justify-end' },
+    ] }, port), [{ child: Button, port: { input: buy } }], port)
   }
 }
 
 /** <div class="card-body">: el título, el texto y las acciones. */
 class CardBody extends Widget {
   constructor(port: Port = {}) {
-    super(new Container('div', 'card-body', port), [
+    super(new Container({ name: 'shape', type: [
+      { name: 'element', type: 'div' },
+      { name: 'class', type: 'card-body' },
+    ] }, port), [
       { child: CardTitle, port: {} },
       { child: CardText, port: {} },
       { child: CardActions, port: {} },
@@ -46,7 +58,10 @@ class CardBody extends Widget {
 
 export class Card extends Widget {
   constructor(port: Port = {}) {
-    super(new Container('div', 'card bg-base-100 w-96 shadow-sm', port), [{ child: CardBody, port: {} }], port)
+    super(new Container({ name: 'shape', type: [
+      { name: 'element', type: 'div' },
+      { name: 'class', type: 'card bg-base-100 w-96 shadow-sm' },
+    ] }, port), [{ child: CardBody, port: {} }], port)
   }
 }
 
