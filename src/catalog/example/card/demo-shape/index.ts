@@ -8,63 +8,88 @@ import { Panel } from 'catalog/html/ux/container/panel/container'
 import type { TypePart } from 'core/types'
 
 
-
-
- 
 export const label = 'label'
- 
-
-export const title: TypePart = { name: 'Card Title', type: label }
-
-export const text: TypePart = {
-  name: 'A card component has a figure, a body part, and inside body there are title and actions parts',
-  type: label,
-}
-
-export const buy: TypePart = { name: 'Buy Now', type: label }
-
-
-
-
-
 
 
 // cómo se ve cada caja: su shape, con su element y su class
-const cardShape: TypePart = { name: 'shape', type: [
-  { name: 'element', type: 'div' },
-  { name: 'class', type: 'card bg-base-100 w-96 shadow-sm' },
-] }
-const bodyShape: TypePart = { name: 'shape', type: [
-  { name: 'element', type: 'div' },
-  { name: 'class', type: 'card-body' },
-] }
-const titleShape: TypePart = { name: 'shape', type: [
-  { name: 'element', type: 'h2' },
-  { name: 'class', type: 'card-title' },
-] }
-const textShape: TypePart = { name: 'shape', type: [
-  { name: 'element', type: 'p' },
-  { name: 'class', type: '' },
-] }
-const actionsShape: TypePart = { name: 'shape', type: [
-  { name: 'element', type: 'div' },
-  { name: 'class', type: 'card-actions justify-end' },
-] }
-const buyShape: TypePart = { name: 'shape', type: [
-  { name: 'element', type: 'button' },
-  { name: 'class', type: 'btn btn-primary' },
-] }
+const cardShape: TypePart = {
+  name: 'shape', 
+  type: [
+    { name: 'element', type: 'div' },
+    { name: 'class', type: 'card bg-base-100 w-96 shadow-sm' },
+  ]
+}
+const bodyShape: TypePart = {
+  name: 'shape', 
+  type: [
+    { name: 'element', type: 'div' },
+    { name: 'class', type: 'card-body' },
+  ]
+}
+const titleShape: TypePart = {
+  name: 'shape', 
+  type: [
+    { name: 'element', type: 'h2' },
+    { name: 'class', type: 'card-title' },
+  ]
+}
+const textShape: TypePart = {
+  name: 'shape', 
+  type: [
+    { name: 'element', type: 'p' },
+    { name: 'class', type: '' },
+  ]
+}
+const actionsShape: TypePart = {
+  name: 'shape', 
+  type: [
+    { name: 'element', type: 'div' },
+    { name: 'class', type: 'card-actions justify-end' },
+  ]
+}
+const buyShape: TypePart = {
+  name: 'shape', 
+  type: [
+    { name: 'element', type: 'button' },
+    { name: 'class', type: 'btn btn-primary' },
+  ]
+}
+
+// data
+const buttonPart: TypePart = { name: 'Buy Now', type: label }
+ 
+const titlePart: TypePart = { name: 'Card Title', type: label }
+
+const textPart: TypePart = { 
+  name: 'A card component has a figure, a body part, and inside body there are title and actions parts', 
+  type: label 
+}
+
+
+
+const actionsPart: TypePart = {
+  name: 'buy', 
+  type: [buyShape, buttonPart]
+}
+
+const cardBody: TypePart = {
+  name: 'body',
+  type: [
+    bodyShape,
+    { name: 'title', type: [titleShape, titlePart] },
+    { name: 'text', type: [textShape, textPart] },
+    { name: 'actions', type: [actionsShape, actionsPart] },
+  ]
+}
 
 // lo que la card tiene: Breakdown lo recorre. Cada caja empieza por su shape
-const card: TypePart = { name: 'card', type: [
-  cardShape,
-  { name: 'body', type: [
-    bodyShape,
-    { name: 'title', type: [titleShape, { name: title.name, type: label }] },
-    { name: 'text', type: [textShape, { name: text.name, type: label }] },
-    { name: 'actions', type: [actionsShape, { name: 'buy', type: [buyShape, { name: buy.name, type: label }] }] },
-  ] },
-] }
+const card: TypePart = {
+  name: 'card',
+  type: [
+    cardShape,
+    cardBody
+  ]
+}
 
 export class Shape extends Breakdown {
   static leaf = Label
