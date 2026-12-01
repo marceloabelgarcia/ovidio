@@ -2,7 +2,7 @@ import { Port, TypePart } from 'core/types'
 import { Widget } from 'core/widget'
 import { DialogContainer } from 'catalog/html/ux/container/dialog/container'
 import { FormContainer } from 'catalog/html/ux/form/form/container'
-import { Container } from 'catalog/html/ux/container/container'
+import { HtmlContainer } from 'catalog/html/core/html-container'
 import { Button } from 'catalog/html/ui/button'
 import { Display } from 'catalog/html/ui/display'
 import { Label } from 'catalog/html/ui/label'
@@ -23,12 +23,12 @@ export class Modal extends Widget {
 }
 
 /**
- * La caja: solo aspecto (un Container). Sus hijos: el título (el name de su sustantivo),
+ * La caja: solo aspecto (un HtmlContainer). Sus hijos: el título (el name de su sustantivo),
  * el mensaje (el valor que llega con la orden) y las acciones. Solo el mensaje espera la orden.
  */
 export class ModalBox extends Widget {
   constructor(port: Port = {}) {
-    super(new Container({ name: 'shape', type: [
+    super(new HtmlContainer({ name: 'shape', type: [
       { name: 'element', type: 'div' },
       { name: 'class', type: 'modal-box grid gap-4 *:first:text-lg *:first:font-bold' },
     ] }, port), [

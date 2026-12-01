@@ -8,12 +8,12 @@ import { Display } from 'catalog/html/ui/display'
 import { Input } from 'catalog/html/ui/input'
 import { Fieldset } from 'catalog/html/ui/fieldset'
 import { FieldsetContainer } from 'catalog/html/ux/form/fieldset/container'
-import { Container } from 'catalog/html/ux/container/container'
+import { HtmlContainer } from 'catalog/html/core/html-container'
 import { Breakdown } from 'core/breakdown'
 import { actions as form } from './triggers'
 import { name, door, address, zip } from './types'
 
-/** Cómo acomoda su Container el contenido de la página (antes era ContentContainer). */
+/** Cómo acomoda su HtmlContainer el contenido de la página (antes era ContentContainer). */
 const content: TypePart = { name: 'shape', type: [
   { name: 'element', type: 'div' },
   { name: 'class', type: 'flex flex-col gap-2 p-2 flex-1 border border-red-500' },
@@ -22,7 +22,7 @@ const content: TypePart = { name: 'shape', type: [
 /** Contenido del demo: button + inputs. */
 export class DemoWidget extends Widget {
   constructor(port: Port = {}) {
-    super(new Container(content), [
+    super(new HtmlContainer(content), [
       {
         child: Button,
         port: {
@@ -88,7 +88,7 @@ const load = { action: http.load, state: 'verb' } as const
  */
 export class HttpDemo extends Widget {
   constructor(port: Port = {}) {
-    super(new Container(content), [
+    super(new HtmlContainer(content), [
       {
         child: Button,
         port: { relations: [{ trigger: load, triggers: [{ action: actions.click, state: 'finished' }] }] },

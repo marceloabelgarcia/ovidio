@@ -6,7 +6,7 @@ import { ControlsDemo } from '../controls'
 import { CardDemo } from '../card'
 import { AppContainer } from 'catalog/html/ux/app/app/container'
 import { RouterContainer } from 'catalog/html/ux/app/router/container'
-import { Container } from 'catalog/html/ux/container/container'
+import { HtmlContainer } from 'catalog/html/core/html-container'
 import { Modal } from 'catalog/html/ui/modal'
 import { Nav } from 'catalog/html/ui/nav'
 import { Panel } from 'catalog/html/ux/container/panel/container'
@@ -25,7 +25,7 @@ const col: TypePart = { name: 'shape', type: [
 /** El header lleva la navegación: una pestaña por ruta del demo. */
 export class Header extends Widget {
   constructor(port: Port = {}) {
-    super(new Container({ name: 'shape', type: [
+    super(new HtmlContainer({ name: 'shape', type: [
       { name: 'element', type: 'div' },
       { name: 'class', type: 'p-3 border border-neutral-400 bg-neutral-100' },
     ] }, port), [
@@ -61,7 +61,7 @@ const errorModal = {
 /** main: left | DemoWidget | right */
 export class DemoMain extends Widget {
   constructor(port: Port = {}) {
-    super(new Container(row), [
+    super(new HtmlContainer(row), [
       { child: LeftPanel, port: {} },
       { child: DemoWidget, port: {} },
       { child: RightPanel, port: {} },
@@ -72,7 +72,7 @@ export class DemoMain extends Widget {
 /** main: left | HttpDemo | right */
 export class HttpMain extends Widget {
   constructor(port: Port = {}) {
-    super(new Container(row), [
+    super(new HtmlContainer(row), [
       { child: LeftPanel, port: {} },
       { child: HttpDemo, port: {} },
       { child: RightPanel, port: {} },
@@ -83,7 +83,7 @@ export class HttpMain extends Widget {
 /** main: left | ControlsDemo | right */
 export class ControlsMain extends Widget {
   constructor(port: Port = {}) {
-    super(new Container(row), [
+    super(new HtmlContainer(row), [
       { child: LeftPanel, port: {} },
       { child: ControlsDemo, port: {} },
       { child: RightPanel, port: {} },
@@ -94,7 +94,7 @@ export class ControlsMain extends Widget {
 /** main: left | CardDemo | right */
 export class CardMain extends Widget {
   constructor(port: Port = {}) {
-    super(new Container(row), [
+    super(new HtmlContainer(row), [
       { child: LeftPanel, port: {} },
       { child: CardDemo, port: {} },
       { child: RightPanel, port: {} },
@@ -105,7 +105,7 @@ export class CardMain extends Widget {
 /** Página '/': header / DemoMain / footer. */
 export class DemoPage extends Widget {
   constructor(port: Port = {}) {
-    super(new Container(col), [
+    super(new HtmlContainer(col), [
       { child: Header, port: {} },
       { child: DemoMain, port: {} },
       { child: Footer, port: {} },
@@ -117,7 +117,7 @@ export class DemoPage extends Widget {
 /** Página '/http': header / HttpMain / footer. */
 export class HttpPage extends Widget {
   constructor(port: Port = {}) {
-    super(new Container(col), [
+    super(new HtmlContainer(col), [
       { child: Header, port: {} },
       { child: HttpMain, port: {} },
       { child: Footer, port: {} },
@@ -129,7 +129,7 @@ export class HttpPage extends Widget {
 /** Página '/controls': header / ControlsMain / footer. Los experimentos de controls. */
 export class ControlsPage extends Widget {
   constructor(port: Port = {}) {
-    super(new Container(col), [
+    super(new HtmlContainer(col), [
       { child: Header, port: {} },
       { child: ControlsMain, port: {} },
       { child: Footer, port: {} },
@@ -137,10 +137,10 @@ export class ControlsPage extends Widget {
   }
 }
 
-/** Página '/card': header / CardMain / footer. La card de daisyUI, armada solo con Container. */
+/** Página '/card': header / CardMain / footer. La card de daisyUI, armada solo con HtmlContainer. */
 export class CardPage extends Widget {
   constructor(port: Port = {}) {
-    super(new Container(col), [
+    super(new HtmlContainer(col), [
       { child: Header, port: {} },
       { child: CardMain, port: {} },
       { child: Footer, port: {} },

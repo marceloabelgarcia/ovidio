@@ -2,7 +2,7 @@ import { Port } from 'core/types'
 import { Breakdown } from 'core/breakdown'
 import { noun } from 'core/resource'
 import { Label } from 'catalog/html/ui/label'
-import { Container } from 'catalog/html/ux/container/container'
+import { HtmlContainer } from 'catalog/html/core/html-container'
 import { Widget } from 'core/widget'
 import { Panel } from 'catalog/html/ux/container/panel/container'
 import type { TypePart } from 'core/types'
@@ -94,11 +94,11 @@ const card: TypePart = {
 export class Shape extends Breakdown {
   static leaf = Label
 
-  // la primera parte es la shape de su Container; las demás, sus hijos
+  // la primera parte es la shape de su HtmlContainer; las demás, sus hijos
   constructor(port: Port = {}) {
     const part = noun(port)!
     const [shape, ...parts] = part.type as TypePart[]
-    super({ ...port, input: { ...part, type: parts } }, new Container(shape, port))
+    super({ ...port, input: { ...part, type: parts } }, new HtmlContainer(shape, port))
   }
 }
 

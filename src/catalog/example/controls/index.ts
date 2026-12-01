@@ -10,13 +10,13 @@ import { Label } from 'catalog/html/ui/label'
 import { Link } from 'catalog/html/ui/link'
 import { Slider } from 'catalog/html/ui/slider'
 import { Toggle } from 'catalog/html/ui/toggle'
-import { Container } from 'catalog/html/ux/container/container'
+import { HtmlContainer } from 'catalog/html/core/html-container'
 import { Panel } from 'catalog/html/ux/container/panel/container'
 import { cancel, label, menu, next, play, previous, rated, save, track } from './types'
 
 // Experimentos de controls (2026-11-27). Cada sección prueba una posibilidad;
 // lo que no sirva se borra. Todos los nombres son provisorios.
-// Regla: todo widget extiende Widget; los lugares son los que ya existen (Panel, Container):
+// Regla: todo widget extiende Widget; los lugares son los que ya existen (Panel, HtmlContainer):
 // ninguno nuevo, ninguno que haga todo.
 
 const changed = { action: actions.change, state: 'finished' } as const
@@ -50,7 +50,7 @@ const text = (name: string): Child => ({ child: Label, port: { input: { name, ty
 
 class ButtonsRow extends Widget {
   constructor(port: Port = {}) {
-    super(new Container(row, port), [
+    super(new HtmlContainer(row, port), [
       { child: Button, port: {} }, //               sin noun: el texto de siempre
       { child: Button, port: { input: cancel } }, // una hoja: un rótulo
       { child: Button, port: { input: menu } }, //   una parte: un ícono
@@ -114,7 +114,7 @@ class Pieces extends Widget {
       (P.classes ?? []).join(', '),
       (P.accepts ?? []).join(', ') || '—',
     ])
-    super(new Container({ name: 'shape', type: [
+    super(new HtmlContainer({ name: 'shape', type: [
       { name: 'element', type: 'div' },
       { name: 'class', type: 'grid grid-cols-4 gap-x-6 gap-y-1 text-sm' },
     ] }, port), [...head, ...rows].map(text), port)
@@ -127,7 +127,7 @@ export class Classification extends Widget {
   }
 }
 
-// 4 · ¿Un contenedor de controls? Los mismos tres buttons en una fila y en un grupo: dos Container con otra clase.
+// 4 · ¿Un contenedor de controls? Los mismos tres buttons en una fila y en un grupo: dos HtmlContainer con otra clase.
 
 const player: Children = [
   { child: Button, port: { input: previous } },
@@ -137,14 +137,14 @@ const player: Children = [
 
 class PlayerInRow extends Widget {
   constructor(port: Port = {}) {
-    super(new Container(row, port), player, port)
+    super(new HtmlContainer(row, port), player, port)
   }
 }
 
-/** El grupo es solo aspecto: el Container dice cómo se ven sus hijos con su propia clase, sin tocarlos. */
+/** El grupo es solo aspecto: el HtmlContainer dice cómo se ven sus hijos con su propia clase, sin tocarlos. */
 class PlayerInGroup extends Widget {
   constructor(port: Port = {}) {
-    super(new Container({ name: 'shape', type: [
+    super(new HtmlContainer({ name: 'shape', type: [
       { name: 'element', type: 'div' },
       { name: 'class', type: 'join *:join-item' },
     ] }, port), player, port)
@@ -163,7 +163,7 @@ export class Grouping extends Widget {
 /** El contenido de la página /controls: una sección por experimento. */
 export class ControlsDemo extends Widget {
   constructor(port: Port = {}) {
-    super(new Container(content), [
+    super(new HtmlContainer(content), [
       { child: Buttons, port: {} },
       { child: ByType, port: {} },
       { child: Classification, port: {} },

@@ -1,19 +1,30 @@
 import { Mother } from 'core/mother'
 import { eachRelation } from 'core/resource'
-import { Action, Port } from 'core/types'
+import { Action, Port, TypePart } from 'core/types'
 
 /**
  * Mother HTML: ella misma es el host (element + append).
  * Es también la frontera entre mundos: sus sensores capturan lo que pasa en el HTML
  * (teclado, mouse, pantalla…) y lo cuentan como gramática con `emit` (entra a la cadena
  * como hecho); sus `execute` lo proyectan de vuelta al HTML (sale como acción).
+ * Su elemento llega hecho (lo arman sus hijas: Button, Input, AppContainer…) o lo arma ella
+ * desde su shape: un TypePart con dos partes, el element y la class, leídas por posición:
+ * `{ name: 'shape', type: [{ name: 'element', type: 'div' }, { name: 'class', type: '…' }] }`.
+ * Con su shape es el lugar genérico (2026-12-01, absorbe a Container): solo aloja,
+ * y su aspecto lo dice quien la usa.
  */
 export class HtmlContainer extends Mother {
-  constructor(
-    public readonly element: HTMLElement,
-    port: Port = {},
-  ) {
+  public readonly element: HTMLElement
+
+  constructor(place: HTMLElement | TypePart, port: Port = {}) {
     super(port)
+    if (place instanceof HTMLElement) {
+      this.element = place
+    } else {
+      const [element, className] = place.type as TypePart[]
+      this.element = document.createElement(element.type as string)
+      this.element.className = className.type as string
+    }
     this.bindRelations()
   }
 
