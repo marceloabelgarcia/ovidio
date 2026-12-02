@@ -2,7 +2,7 @@ import type { ServerResponse } from 'node:http'
 import { Mother } from 'core/mother'
 import { noun } from 'core/resource'
 import { Output, Port, TypePart } from 'core/types'
-import { current } from 'catalog/node/core/request'
+import { current } from 'catalog/server/core/request'
 
 export class ReplyContainer extends Mother {
   readonly response: ServerResponse

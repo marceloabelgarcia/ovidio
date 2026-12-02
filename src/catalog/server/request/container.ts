@@ -1,7 +1,7 @@
 import type { IncomingMessage } from 'node:http'
 import { Mother } from 'core/mother'
 import { Port } from 'core/types'
-import { current, verbs } from 'catalog/node/core/request'
+import { current, verbs } from 'catalog/server/core/request'
 
 export class RequestContainer extends Mother {
   readonly request: IncomingMessage

@@ -6,7 +6,7 @@ import { Button } from 'catalog/html/ui/button'
 import { List } from 'catalog/html/ui/list'
 import { HttpContainer } from 'catalog/services/core/http-container'
 import { actions as http } from 'catalog/services/core/types'
-import { products, productsRoute } from 'catalog/node/example/types'
+import { products, productsRoute } from 'catalog/server/example/types'
 
 const shop: TypePart = { name: productsRoute.name, type: [
   { name: 'accept', type: 'application/json' },

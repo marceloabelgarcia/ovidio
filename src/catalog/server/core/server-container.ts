@@ -3,7 +3,7 @@ import { Children, Mother } from 'core/mother'
 import { noun } from 'core/resource'
 import { Port, TypePart } from 'core/types'
 import type { Widget } from 'core/widget'
-import { requests, verbs } from 'catalog/node/core/request'
+import { requests, verbs } from 'catalog/server/core/request'
 
 export class ServerContainer extends Mother {
   readonly server: Server

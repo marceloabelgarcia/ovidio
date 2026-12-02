@@ -1,12 +1,12 @@
 import { Port, TypePart } from 'core/types'
 import { Widget } from 'core/widget'
 import { actions, error } from 'catalog/services/core/types'
-import { DataContainer } from 'catalog/services/data/container'
-import { ServerContainer } from 'catalog/node/server/container'
-import { RequestContainer } from 'catalog/node/request/container'
-import { MemoryContainer } from 'catalog/node/memory/container'
-import { ReplyContainer } from 'catalog/node/reply/container'
-import { Reply } from 'catalog/node/reply'
+import { PostgresContainer } from 'catalog/postgres/core/postgres-container'
+import { ServerContainer } from 'catalog/server/core/server-container'
+import { RequestContainer } from 'catalog/server/request/container'
+import { MemoryContainer } from './memory/container'
+import { ReplyContainer } from 'catalog/server/reply/container'
+import { Reply } from 'catalog/server/reply'
 import { products, productsRoute, words, wordsRoute } from './types'
 
 const server: TypePart = { name: '8787', type: [] }
@@ -49,7 +49,7 @@ export class ProductsRoute extends Widget {
 
 export class Words extends Widget {
   constructor(port: Port = {}) {
-    super(new DataContainer(faktori, port), [], port)
+    super(new PostgresContainer(faktori, port), [], port)
     this.set(words.name, undefined)
   }
 }

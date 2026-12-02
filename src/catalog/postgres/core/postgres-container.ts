@@ -16,7 +16,7 @@ const pool = (source: string): pg.Pool => {
   return created
 }
 
-export class DataContainer extends Mother {
+export class PostgresContainer extends Mother {
   public readonly source: string
   public readonly query: string
 
