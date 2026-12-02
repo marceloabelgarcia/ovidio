@@ -21,7 +21,9 @@ export class RouterContainer extends HtmlContainer {
 
   /** Filtra la receta antes de construirla: las otras páginas nunca existen. */
   appendChildren(children: Children): Widget[] {
-    const route = children.find(({ port }) => noun(port)?.name === this.path)
+    const fits = (name?: string) => !!name && (name === this.path || (name !== '/' && this.path.startsWith(`${name}/`)))
+    const length = (child: Children[number]) => noun(child.port)?.name.length ?? 0
+    const route = children.filter(({ port }) => fits(noun(port)?.name)).sort((a, b) => length(b) - length(a))[0]
     if (!route) console.warn(`router: ninguna página para '${this.path}'`)
     return super.appendChildren(route ? [route] : [])
   }

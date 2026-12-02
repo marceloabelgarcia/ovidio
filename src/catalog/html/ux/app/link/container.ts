@@ -15,7 +15,7 @@ export class LinkContainer extends HtmlContainer {
       el.href = part.name
       el.textContent = part.name
       const path = location.pathname.replace(/\/$/, '') || '/' // la misma lectura que RouterContainer
-      if (path === part.name) el.setAttribute('aria-current', 'page')
+      if (path === part.name || (part.name !== '/' && path.startsWith(`${part.name}/`))) el.setAttribute('aria-current', 'page')
     }
     super(el, port)
   }

@@ -1,5 +1,5 @@
 import './style.css'
-import { DemoApp } from 'catalog/html/ui/examples'
+import { LabApp } from 'catalog/example/lab'
 
 // la raíz es cerrada: #app lo pone AppContainer y la ruta la decide RouterContainer
-new DemoApp()
+new LabApp()

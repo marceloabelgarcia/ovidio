@@ -1,5 +1,8 @@
-/      {"appKids":1,"router":"contents","routerKids":1,"inputs":3,"fieldsets":0,"buttons":1,"dialogs":1} | warn: - | errores: ninguno
-   input1=Ana → {"inputs":["Ana","","Ana"],"display":["Ana"]}
-/http  {"appKids":1,"router":"contents","routerKids":1,"inputs":5,"fieldsets":4,"buttons":1,"dialogs":1} | warn: - | errores: ninguno
-   click → {"outputs":{"name":"Av. 18 de Julio","door":"1234","city":"Montevideo","state":"Montevideo","zip":"11100"},"dialog":true,"msg":"'zip' no está en el catálogo"}
-/nada  {"appKids":1,"router":"contents","routerKids":0,"inputs":0,"fieldsets":0,"buttons":0,"dialogs":0} | warn: warning: router: ninguna página para '/nada' | errores: ninguno
+/ {"menu":"/html /services /math","sub":"-","inputs":0,"fieldsets":0,"buttons":0,"dialogs":1} | warn: warning: router: ninguna página para '/' warning: router: ninguna página para '/' | errores: ninguno
+/html/form {"menu":"/html* /services /math","sub":"/html/form* /html/controls /html/card /html/ui/fieldset /html/ui/list","inputs":3,"fieldsets":0,"buttons":1,"dialogs":1} | warn: - | errores: ninguno
+   input1=Ana → {"inputs":["Ana","","Ana"],"display":["Ana"],"relato":["Input changed name=Ana"]}
+/services/fetch/get {"menu":"/html /services* /math","sub":"/services/fetch/get* /services/core","inputs":0,"fieldsets":0,"buttons":1,"dialogs":1} | warn: - | errores: ninguno
+   run → {"relato":["Button load button=<button>","Get loading address=undefined","Get loading zip=undefined","Get loaded address={\"street\":{\"name\":\"Av. 18 de Julio\",\"door\":1234},\"city\":\"Montevideo\",\"state\":\"Mo…","Get failed error='zip' no está en el catálogo"],"dialog":true,"msg":"'zip' no está en el catálogo"} | warn: -
+/math/equations/invoice {"menu":"/html /services /math*","sub":"/math/operators/sqrt /math/equations/invoice*","inputs":0,"fieldsets":0,"buttons":1,"dialogs":1} | warn: - | errores: ninguno
+   run → {"relato":["Button sample button=<button>","Sample multiply price=100","Sample multiply rate=0.22","Multiply multiplying tax=undefined","Add adding total=undefined","Multiply multiplied tax=22","Add added total=122"],"dialog":false,"msg":""} | warn: warning: multiply 'tax': only number
+/nada {"menu":"/html /services /math","sub":"-","inputs":0,"fieldsets":0,"buttons":0,"dialogs":1} | warn: warning: router: ninguna página para '/nada' warning: router: ninguna página para '/nada' | errores: ninguno
