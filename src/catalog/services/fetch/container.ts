@@ -1,10 +1,12 @@
-import { Output, Port } from 'core/types'
+import { Output, Port, TypePart } from 'core/types'
 import { noun } from 'core/resource'
 import { HttpContainer } from 'catalog/services/core/http-container'
 import { actions, error as failure } from 'catalog/services/core/types'
 
 /** Mock del backend, fijo: un catálogo ordenado por TypePart (raíz → sus partes). */
-const CATALOG = '/mock/catalog.json'
+const catalog: TypePart = { name: '/mock/catalog.json', type: [
+  { name: 'accept', type: 'application/json' },
+] }
 
 /**
  * Transporte: pide el catálogo y entrega la entrada de su TypePart.
@@ -16,13 +18,13 @@ export class FetchContainer extends HttpContainer {
   readonly name: string
 
   constructor(port: Port = {}) {
-    super(port)
+    super(catalog, port)
     this.name = noun(port)?.name ?? ''
   }
 
-  async request(): Promise<Record<string, unknown>> {
-    const res = await fetch(CATALOG, { headers: { accept: 'application/json' } })
-    if (!res.ok) throw new Error(`GET ${CATALOG} → ${res.status} ${res.statusText}`)
+  async entries(): Promise<Record<string, unknown>> {
+    const res = await fetch(this.request)
+    if (!res.ok) throw new Error(`GET ${res.url} → ${res.status} ${res.statusText}`)
     return res.json()
   }
 
@@ -37,9 +39,9 @@ export class FetchContainer extends HttpContainer {
 
     this.emit({ action: actions.load, state: 'progress' }, widget.ref(this.name)) // 'loading'
     try {
-      const catalog = await this.request()
-      if (!(this.name in catalog)) throw new Error(`'${this.name}' no está en el catálogo`)
-      widget.set(this.name, catalog[this.name]) // muta la caja: fuente única
+      const entries = await this.entries()
+      if (!(this.name in entries)) throw new Error(`'${this.name}' no está en el catálogo`)
+      widget.set(this.name, entries[this.name]) // muta la caja: fuente única
       this.emit({ action: actions.load, state: 'finished' }, widget.ref(this.name)) // 'loaded'
     } catch (error) {
       // el error es un evento, no estado: viaja en un recurso propio y sube hasta quien lo espere

@@ -1,0 +1,80 @@
+import { Port, TypePart } from 'core/types'
+import { Widget } from 'core/widget'
+import { actions, error } from 'catalog/services/core/types'
+import { DataContainer } from 'catalog/services/data/container'
+import { ServerContainer } from 'catalog/node/server/container'
+import { RequestContainer } from 'catalog/node/request/container'
+import { MemoryContainer } from 'catalog/node/memory/container'
+import { ReplyContainer } from 'catalog/node/reply/container'
+import { Reply } from 'catalog/node/reply'
+import { products, productsRoute, words, wordsRoute } from './types'
+
+const server: TypePart = { name: '8787', type: [] }
+
+const stock = [
+  { id: 'p1', title: 'Mate de calabaza', price: 900 },
+  { id: 'p2', title: 'Bombilla de alpaca', price: 650 },
+  { id: 'p3', title: 'Yerba 1 kg', price: 320 },
+]
+
+const faktori: TypePart = { name: 'FAKTORI_PG_URL', type: [
+  { name: 'query', type: `select word, embedding from words
+    where model = 'text-embedding-3-small'
+      and word = any(select lower(trim(w)) from jsonb_array_elements_text(coalesce($1::jsonb -> 'word', '[]')) w)` },
+] }
+
+const broken: TypePart = { name: '500', type: [
+  { name: 'type', type: 'application/json' },
+] }
+
+const load = { action: actions.load, state: 'verb' } as const
+const loaded = { action: actions.load, state: 'finished' } as const
+const failed = { action: actions.fail, state: 'finished' } as const
+
+export class Products extends Widget {
+  constructor(port: Port = {}) {
+    super(new MemoryContainer(port), [], port)
+    this.set(products.name, stock)
+  }
+}
+
+export class ProductsRoute extends Widget {
+  constructor(port: Port = {}) {
+    super(new RequestContainer(port), [
+      { child: Products, port: { input: products, trigger: load } },
+      { child: Reply, port: { input: products, trigger: loaded } },
+    ], port)
+  }
+}
+
+export class Words extends Widget {
+  constructor(port: Port = {}) {
+    super(new DataContainer(faktori, port), [], port)
+    this.set(words.name, undefined)
+  }
+}
+
+export class Broken extends Widget {
+  constructor(port: Port = {}) {
+    super(new ReplyContainer(broken, port), [], port)
+  }
+}
+
+export class WordsRoute extends Widget {
+  constructor(port: Port = {}) {
+    super(new RequestContainer(port), [
+      { child: Words, port: { input: words, trigger: load } },
+      { child: Reply, port: { input: words, trigger: loaded } },
+      { child: Broken, port: { input: error, trigger: failed } },
+    ], port)
+  }
+}
+
+export class ServerApp extends Widget {
+  constructor(port: Port = {}) {
+    super(new ServerContainer(server, port), [
+      { child: ProductsRoute, port: { input: productsRoute } },
+      { child: WordsRoute, port: { input: wordsRoute } },
+    ], port)
+  }
+}

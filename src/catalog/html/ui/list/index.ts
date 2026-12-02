@@ -4,8 +4,7 @@ import { Widget } from 'core/widget'
 import { HtmlContainer } from 'catalog/html/core/html-container'
 import { Fieldset } from 'catalog/html/ui/fieldset'
 
-const column: TypePart = { name: 'shape', type: [
-  { name: 'element', type: 'div' },
+const column: TypePart = { name: 'div', type: [
   { name: 'class', type: 'flex flex-col gap-2' },
 ] }
 

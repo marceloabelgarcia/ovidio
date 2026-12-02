@@ -15,13 +15,19 @@ export class InputContainer extends HtmlContainer {
     this.name = part?.name ?? ''
   }
 
+  get value(): unknown {
+    const el = this.element as HTMLInputElement
+    if (el.type !== 'number') return el.value
+    return el.value === '' ? undefined : el.valueAsNumber
+  }
+
   /** Escucha la acción del DOM y la cuenta conjugada: el valor cambió → 'changed'. El jefe la traduce. */
   protected sense(action: Action): void {
     const el = this.element as HTMLInputElement
     el.addEventListener(action.verb, () => {
       const widget = this.widget
       if (!widget) return
-      widget.set(this.name, el.value) // muta la caja: la fuente única
+      widget.set(this.name, this.value) // muta la caja: la fuente única
       // siempre la misma caja, nunca un objeto nuevo
       this.emit({ action, state: 'finished' }, widget.ref(this.name))
     })
@@ -36,6 +42,6 @@ export class InputContainer extends HtmlContainer {
     if (ref?.type !== this.name) return
     const el = this.element as HTMLInputElement
     el.value = ref.value == null ? '' : String(ref.value)
-    this.widget?.set(this.name, el.value)
+    this.widget?.set(this.name, this.value)
   }
 }

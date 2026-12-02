@@ -8,8 +8,7 @@ import { List } from 'catalog/html/ui/list'
 import { Get } from 'catalog/services/fetch/get'
 import { addresses } from './types'
 
-const content: TypePart = { name: 'shape', type: [
-  { name: 'element', type: 'div' },
+const content: TypePart = { name: 'div', type: [
   { name: 'class', type: 'flex flex-col gap-2 p-2 flex-1 border border-red-500' },
 ] }
 

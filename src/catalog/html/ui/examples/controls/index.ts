@@ -22,12 +22,10 @@ import { cancel, label, menu, next, play, previous, rated, save, track } from '.
 const changed = { action: actions.change, state: 'finished' } as const
 
 /** Cómo acomodan sus Containers (antes eran Row y ContentContainer): en fila, y el contenido de la página. */
-const row: TypePart = { name: 'shape', type: [
-  { name: 'element', type: 'div' },
+const row: TypePart = { name: 'div', type: [
   { name: 'class', type: 'flex flex-row gap-2 p-2 flex-1 border border-blue-500' },
 ] }
-const content: TypePart = { name: 'shape', type: [
-  { name: 'element', type: 'div' },
+const content: TypePart = { name: 'div', type: [
   { name: 'class', type: 'flex flex-col gap-2 p-2 flex-1 border border-red-500' },
 ] }
 
@@ -114,8 +112,7 @@ class Pieces extends Widget {
       (P.classes ?? []).join(', '),
       (P.accepts ?? []).join(', ') || '—',
     ])
-    super(new HtmlContainer({ name: 'shape', type: [
-      { name: 'element', type: 'div' },
+    super(new HtmlContainer({ name: 'div', type: [
       { name: 'class', type: 'grid grid-cols-4 gap-x-6 gap-y-1 text-sm' },
     ] }, port), [...head, ...rows].map(text), port)
   }
@@ -144,8 +141,7 @@ class PlayerInRow extends Widget {
 /** El grupo es solo aspecto: el HtmlContainer dice cómo se ven sus hijos con su propia clase, sin tocarlos. */
 class PlayerInGroup extends Widget {
   constructor(port: Port = {}) {
-    super(new HtmlContainer({ name: 'shape', type: [
-      { name: 'element', type: 'div' },
+    super(new HtmlContainer({ name: 'div', type: [
       { name: 'class', type: 'join *:join-item' },
     ] }, port), player, port)
   }

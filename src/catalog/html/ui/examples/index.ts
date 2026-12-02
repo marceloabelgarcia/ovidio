@@ -5,29 +5,28 @@ import { DemoWidget, HttpDemo } from './form'
 import { ControlsDemo } from './controls'
 import { CardDemo } from './card'
 import { ListDemo } from 'catalog/html/ui/list/example'
+import { ShopDemo } from 'catalog/services/core/example'
+import { MathDemo } from 'catalog/math/example'
 import { AppContainer } from 'catalog/html/ux/app/app/container'
 import { RouterContainer } from 'catalog/html/ux/app/router/container'
 import { HtmlContainer } from 'catalog/html/core/html-container'
 import { Modal } from 'catalog/html/ui/modal'
 import { Nav } from 'catalog/html/ui/nav'
 import { Panel } from 'catalog/html/ux/container/panel/container'
-import { cardRoute, controlsRoute, demoRoute, httpRoute, listRoute, routes } from './types'
+import { cardRoute, controlsRoute, demoRoute, httpRoute, listRoute, mathRoute, routes, shopRoute } from './types'
 
 /** Cómo acomodan sus Containers: los hijos en fila o en columna (antes eran Row y Col). */
-const row: TypePart = { name: 'shape', type: [
-  { name: 'element', type: 'div' },
+const row: TypePart = { name: 'div', type: [
   { name: 'class', type: 'flex flex-row gap-2 p-2 flex-1 border border-blue-500' },
 ] }
-const col: TypePart = { name: 'shape', type: [
-  { name: 'element', type: 'div' },
+const col: TypePart = { name: 'div', type: [
   { name: 'class', type: 'flex flex-col gap-2 p-2 min-h-screen border border-black' },
 ] }
 
 /** El header lleva la navegación: una pestaña por ruta del demo. */
 export class Header extends Widget {
   constructor(port: Port = {}) {
-    super(new HtmlContainer({ name: 'shape', type: [
-      { name: 'element', type: 'div' },
+    super(new HtmlContainer({ name: 'div', type: [
       { name: 'class', type: 'p-3 border border-neutral-400 bg-neutral-100' },
     ] }, port), [
       { child: Nav, port: { input: routes } },
@@ -113,6 +112,26 @@ export class ListMain extends Widget {
   }
 }
 
+export class ShopMain extends Widget {
+  constructor(port: Port = {}) {
+    super(new HtmlContainer(row), [
+      { child: LeftPanel, port: {} },
+      { child: ShopDemo, port: {} },
+      { child: RightPanel, port: {} },
+    ], port)
+  }
+}
+
+export class MathMain extends Widget {
+  constructor(port: Port = {}) {
+    super(new HtmlContainer(row), [
+      { child: LeftPanel, port: {} },
+      { child: MathDemo, port: {} },
+      { child: RightPanel, port: {} },
+    ], port)
+  }
+}
+
 /** Página '/': header / DemoMain / footer. */
 export class DemoPage extends Widget {
   constructor(port: Port = {}) {
@@ -170,6 +189,27 @@ export class ListPage extends Widget {
   }
 }
 
+export class ShopPage extends Widget {
+  constructor(port: Port = {}) {
+    super(new HtmlContainer(col), [
+      { child: Header, port: {} },
+      { child: ShopMain, port: {} },
+      { child: Footer, port: {} },
+      errorModal,
+    ], port)
+  }
+}
+
+export class MathPage extends Widget {
+  constructor(port: Port = {}) {
+    super(new HtmlContainer(col), [
+      { child: Header, port: {} },
+      { child: MathMain, port: {} },
+      { child: Footer, port: {} },
+    ], port)
+  }
+}
+
 /** Las rutas: cada página dice la suya en su input; se monta solo la que coincide. */
 export class DemoRouter extends Widget {
   constructor(port: Port = {}) {
@@ -179,6 +219,8 @@ export class DemoRouter extends Widget {
       { child: ControlsPage, port: { input: controlsRoute } },
       { child: CardPage, port: { input: cardRoute } },
       { child: ListPage, port: { input: listRoute } },
+      { child: ShopPage, port: { input: shopRoute } },
+      { child: MathPage, port: { input: mathRoute } },
     ], port)
   }
 }

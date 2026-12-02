@@ -13,44 +13,38 @@ export const label = 'label'
 
 // cómo se ve cada caja: su shape, con su element y su class
 const cardShape: TypePart = {
-  name: 'shape', 
+  name: 'div', 
   type: [
-    { name: 'element', type: 'div' },
     { name: 'class', type: 'card bg-base-100 w-96 shadow-sm' },
   ]
 }
 const bodyShape: TypePart = {
-  name: 'shape', 
+  name: 'div', 
   type: [
-    { name: 'element', type: 'div' },
     { name: 'class', type: 'card-body' },
   ]
 }
 const titleShape: TypePart = {
-  name: 'shape', 
+  name: 'h2', 
   type: [
-    { name: 'element', type: 'h2' },
     { name: 'class', type: 'card-title' },
   ]
 }
 const textShape: TypePart = {
-  name: 'shape', 
+  name: 'p', 
   type: [
-    { name: 'element', type: 'p' },
     { name: 'class', type: '' },
   ]
 }
 const actionsShape: TypePart = {
-  name: 'shape', 
+  name: 'div', 
   type: [
-    { name: 'element', type: 'div' },
     { name: 'class', type: 'card-actions justify-end' },
   ]
 }
 const buyShape: TypePart = {
-  name: 'shape', 
+  name: 'button', 
   type: [
-    { name: 'element', type: 'button' },
     { name: 'class', type: 'btn btn-primary' },
   ]
 }

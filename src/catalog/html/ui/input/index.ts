@@ -27,7 +27,7 @@ export class Input extends Widget {
     super(mother, [], own)
 
     if (name) {
-      this.set(name, (mother.element as HTMLInputElement).value)
+      this.set(name, mother.value)
     }
   }
 }

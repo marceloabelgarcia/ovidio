@@ -7,8 +7,7 @@ import { DemoWithShape } from './demo-shape'
 
 export class CardDemo extends Widget {
   constructor(port: Port = {}) {
-    super(new HtmlContainer({ name: 'shape', type: [
-      { name: 'element', type: 'div' },
+    super(new HtmlContainer({ name: 'div', type: [
       { name: 'class', type: 'flex flex-row flex-wrap items-start gap-4 p-2 flex-1 border border-red-500' },
     ] }), [
       { child: DemoWritten, port: {} },

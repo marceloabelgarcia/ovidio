@@ -13,8 +13,7 @@ import { buy, text, title } from '../types'
 /** <h2 class="card-title">: el título. */
 class CardTitle extends Widget {
   constructor(port: Port = {}) {
-    super(new HtmlContainer({ name: 'shape', type: [
-      { name: 'element', type: 'h2' },
+    super(new HtmlContainer({ name: 'h2', type: [
       { name: 'class', type: 'card-title' },
     ] }, port), [{ child: Label, port: { input: title } }], port)
   }
@@ -23,8 +22,7 @@ class CardTitle extends Widget {
 /** <p>: el texto. */
 class CardText extends Widget {
   constructor(port: Port = {}) {
-    super(new HtmlContainer({ name: 'shape', type: [
-      { name: 'element', type: 'p' },
+    super(new HtmlContainer({ name: 'p', type: [
       { name: 'class', type: '' },
     ] }, port), [{ child: Label, port: { input: text } }], port)
   }
@@ -33,8 +31,7 @@ class CardText extends Widget {
 /** <div class="card-actions">: las acciones, a la derecha. */
 class CardActions extends Widget {
   constructor(port: Port = {}) {
-    super(new HtmlContainer({ name: 'shape', type: [
-      { name: 'element', type: 'div' },
+    super(new HtmlContainer({ name: 'div', type: [
       { name: 'class', type: 'card-actions justify-end' },
     ] }, port), [{ child: Button, port: { input: buy } }], port)
   }
@@ -43,8 +40,7 @@ class CardActions extends Widget {
 /** <div class="card-body">: el título, el texto y las acciones. */
 class CardBody extends Widget {
   constructor(port: Port = {}) {
-    super(new HtmlContainer({ name: 'shape', type: [
-      { name: 'element', type: 'div' },
+    super(new HtmlContainer({ name: 'div', type: [
       { name: 'class', type: 'card-body' },
     ] }, port), [
       { child: CardTitle, port: {} },
@@ -58,8 +54,7 @@ class CardBody extends Widget {
 
 export class Card extends Widget {
   constructor(port: Port = {}) {
-    super(new HtmlContainer({ name: 'shape', type: [
-      { name: 'element', type: 'div' },
+    super(new HtmlContainer({ name: 'div', type: [
       { name: 'class', type: 'card bg-base-100 w-96 shadow-sm' },
     ] }, port), [{ child: CardBody, port: {} }], port)
   }
