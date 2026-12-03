@@ -5,19 +5,19 @@ import type { Widget } from 'core/widget'
 
 export class MasterContainer extends HtmlContainer {
   receive(output: Output, from: Widget | null = null): void {
-    this.listen(output)
+    this.listen('receive', output, from)
     super.receive(output, from)
   }
 
   distribute(output: Output, from: Widget | null): void {
-    this.listen(output)
+    this.listen('distribute', output, from)
     super.distribute(output, from)
   }
 
-  protected listen(output: Output): void {
+  protected listen(call: 'receive' | 'distribute', output: Output, from: Widget | null): void {
     const widget = this.widget
     if (!widget || output.event.trigger.action === actions.narrate) return
-    widget.set(narrative.name, output)
+    widget.set(narrative.name, { call, output, from })
     this.emit({ action: actions.narrate, state: 'finished' }, widget.ref(narrative.name))
   }
 }
