@@ -1,0 +1,27 @@
+import { Port, TypePart } from 'core/types'
+import { Widget } from 'core/widget'
+import { HtmlContainer } from 'catalog/html/core/html-container'
+import { Label } from 'catalog/html/ui/label'
+import { actions, narrative } from 'catalog/example/types'
+import { Story } from 'catalog/example/story'
+import { Wiring } from 'catalog/example/wiring'
+
+const narratives: TypePart = { name: 'div', type: [
+  { name: 'class', type: 'flex flex-col gap-1' },
+] }
+
+const story: TypePart = { name: 'story', type: 'label' }
+const wiring: TypePart = { name: 'wiring', type: 'label' }
+
+const narrated = { action: actions.narrate, state: 'finished' } as const
+
+export class Narratives extends Widget {
+  constructor(port: Port = {}) {
+    super(new HtmlContainer(narratives, port), [
+      { child: Label, port: { input: story } },
+      { child: Story, port: { input: narrative, trigger: narrated } },
+      { child: Label, port: { input: wiring } },
+      { child: Wiring, port: { input: narrative, trigger: narrated } },
+    ], port)
+  }
+}

@@ -1,15 +1,40 @@
-import { Category, Example, route } from 'catalog/example/types'
-import { fieldsetExample } from 'catalog/html/ui/fieldset/example'
-import { listExample } from 'catalog/html/ui/list/example'
-import { DemoWidget } from './form'
-import { ControlsDemo } from './controls'
-import { CardDemo } from './card'
+import { Port } from 'core/types'
+import { Widget } from 'core/widget'
+import { HtmlContainer } from 'catalog/html/core/html-container'
+import { RouterContainer } from 'catalog/html/ux/app/router/container'
+import { Doors } from 'catalog/html/ui/doors'
+import { actions } from 'catalog/example/types'
+import { html } from 'catalog/example/map'
+import { Sidebar, Sidepanel, examples } from 'catalog/example/layout/examples'
+import { DemoWidget, formRoute } from './form'
+import { ControlsDemo, controlsRoute } from './controls'
+import { CardDemo, cardRoute } from './card'
+import { fieldsetRoute } from 'catalog/html/ui/fieldset/example'
+import { FieldsetPage } from 'catalog/html/ui/fieldset/example/page'
+import { listRoute } from 'catalog/html/ui/list/example'
+import { ListPage } from 'catalog/html/ui/list/example/page'
 
-const form: Example = { route: { name: '/html/form', type: route }, recipe: [{ child: DemoWidget }] }
-const controls: Example = { route: { name: '/html/controls', type: route }, recipe: [{ child: ControlsDemo }] }
-const card: Example = { route: { name: '/html/card', type: route }, recipe: [{ child: CardDemo }] }
+const narrated = { action: actions.narrate, state: 'finished' } as const
 
-export const html: Category = {
-  route: { name: '/html', type: route },
-  examples: [form, controls, card, fieldsetExample, listExample],
+class Pages extends Widget {
+  constructor(port: Port = {}) {
+    super(new RouterContainer(port), [
+      { child: Doors, port: { input: html } },
+      { child: DemoWidget, port: { input: formRoute } },
+      { child: ControlsDemo, port: { input: controlsRoute } },
+      { child: CardDemo, port: { input: cardRoute } },
+      { child: FieldsetPage, port: { input: fieldsetRoute } },
+      { child: ListPage, port: { input: listRoute } },
+    ], port)
+  }
+}
+
+export class HtmlExamples extends Widget {
+  constructor(port: Port = {}) {
+    super(new HtmlContainer(examples, port), [
+      { child: Sidebar, port: { input: html } },
+      { child: Pages },
+      { child: Sidepanel, port: { trigger: narrated } },
+    ], port)
+  }
 }

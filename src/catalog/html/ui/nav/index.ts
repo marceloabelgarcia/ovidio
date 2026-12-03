@@ -15,7 +15,7 @@ export class Nav extends Widget {
     super(
       new NavContainer(port),
       parts
-        .filter((p) => typeof p.type === 'string' && Link.accepts.includes(p.type))
+        .filter((p) => Array.isArray(p.type))
         .map((p) => ({ child: Link, port: { input: p } })),
       port,
     )

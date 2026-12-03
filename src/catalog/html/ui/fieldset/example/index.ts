@@ -1,5 +1,10 @@
+import { Port, TypePart } from 'core/types'
 import { Breakdown } from 'core/breakdown'
-import { Example, actions, route } from 'catalog/example/types'
+import { Widget } from 'core/widget'
+import { example } from 'catalog/example/types'
+import { MasterContainer } from 'catalog/example/master/container'
+import { actions as http } from 'catalog/services/core/types'
+import { Get } from 'catalog/services/fetch/get'
 import { Fieldset } from 'catalog/html/ui/fieldset'
 import { Input } from 'catalog/html/ui/input'
 import { FieldsetContainer } from 'catalog/html/ux/form/fieldset/container'
@@ -10,21 +15,21 @@ export class EditableFieldset extends Breakdown {
   static leaf = Input
 }
 
-const sampled = { action: actions.sample, state: 'finished' } as const
+export const fieldsetRoute: TypePart = { name: '/home/html/ui/fieldset', type: [
+  { name: '🗂', type: 'icon' },
+  { name: 'Fieldset', type: 'label' },
+  { name: 'An address loaded by Get, shown and editable', type: 'description' },
+] }
 
-export const fieldsetExample: Example = {
-  route: { name: '/html/ui/fieldset', type: route },
-  recipe: [
-    { child: Fieldset, port: { input: address, trigger: sampled } },
-    { child: EditableFieldset, port: { input: address, trigger: sampled } },
-  ],
-  run: sampled,
-  sample: {
-    address: {
-      street: { name: 'Av. 18 de Julio', door: 1234 },
-      city: 'Montevideo',
-      state: 'Montevideo',
-      zip: '11100',
-    },
-  },
+const load = { action: http.load, state: 'verb' } as const
+const loaded = { action: http.load, state: 'finished' } as const
+
+export class FieldsetExample extends Widget {
+  constructor(port: Port = {}) {
+    super(new MasterContainer(example, port), [
+      { child: Get, port: { input: address, trigger: load } },
+      { child: Fieldset, port: { input: address, trigger: loaded } },
+      { child: EditableFieldset, port: { input: address, trigger: loaded } },
+    ], port)
+  }
 }

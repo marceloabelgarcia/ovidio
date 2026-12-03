@@ -16,7 +16,7 @@ export class LogContainer extends HtmlContainer {
 
   constructor(port: Port = {}) {
     const el = document.createElement('ol')
-    el.className = 'font-mono text-xs flex flex-col gap-0.5 min-h-10 p-2 border border-dashed border-neutral-400 overflow-x-auto'
+    el.className = 'font-mono text-xs flex flex-col gap-0.5 min-h-10 p-2 border border-dashed border-neutral-400'
     super(el, port)
     this.name = noun(port)?.name ?? ''
   }
@@ -24,7 +24,7 @@ export class LogContainer extends HtmlContainer {
   execute(output: Output): void {
     if (output.resource?.type !== this.name) return
     const line = document.createElement('li')
-    line.className = 'whitespace-nowrap'
+    line.className = 'break-words'
     line.textContent = this.line(output)
     this.element.appendChild(line)
   }

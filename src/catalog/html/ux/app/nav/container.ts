@@ -9,7 +9,7 @@ export class NavContainer extends HtmlContainer {
   constructor(port: Port = {}) {
     const el = document.createElement('nav')
     el.className =
-      'flex gap-1 p-1 rounded-box bg-base-200 *:px-3 *:py-1 *:rounded-field *:aria-[current=page]:bg-base-100 *:aria-[current=page]:shadow-sm'
+      'flex gap-1 p-1 rounded-box bg-base-200 *:flex *:items-center *:gap-2 *:px-3 *:py-1 *:rounded-field *:aria-[current=page]:bg-base-100 *:aria-[current=page]:shadow-sm'
     super(el, port)
   }
 }

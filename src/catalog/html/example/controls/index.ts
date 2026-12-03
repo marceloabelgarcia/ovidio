@@ -12,6 +12,7 @@ import { Slider } from 'catalog/html/ui/slider'
 import { Toggle } from 'catalog/html/ui/toggle'
 import { HtmlContainer } from 'catalog/html/core/html-container'
 import { Panel } from 'catalog/html/ux/container/panel/container'
+import { MasterContainer } from 'catalog/example/master/container'
 import { cancel, label, menu, next, play, previous, rated, save, track } from './types'
 
 // Experimentos de controls (2026-11-27). Cada sección prueba una posibilidad;
@@ -27,6 +28,12 @@ const row: TypePart = { name: 'div', type: [
 ] }
 const content: TypePart = { name: 'div', type: [
   { name: 'class', type: 'flex flex-col gap-2 p-2 flex-1 border border-red-500' },
+] }
+
+export const controlsRoute: TypePart = { name: '/home/html/controls', type: [
+  { name: '🎛', type: 'icon' },
+  { name: 'Controls', type: 'label' },
+  { name: 'One Button, controls chosen by type, classes and groups', type: 'description' },
 ] }
 
 /** Una pieza con sus declaraciones: qué clasificaciones tiene y qué `type` acepta. */
@@ -159,7 +166,7 @@ export class Grouping extends Widget {
 /** El contenido de la página /controls: una sección por experimento. */
 export class ControlsDemo extends Widget {
   constructor(port: Port = {}) {
-    super(new HtmlContainer(content), [
+    super(new MasterContainer(content), [
       { child: Buttons, port: {} },
       { child: ByType, port: {} },
       { child: Classification, port: {} },

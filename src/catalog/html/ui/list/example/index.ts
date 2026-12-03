@@ -1,18 +1,26 @@
-import { Example, actions, route } from 'catalog/example/types'
+import { Port, TypePart } from 'core/types'
+import { Widget } from 'core/widget'
+import { example } from 'catalog/example/types'
+import { MasterContainer } from 'catalog/example/master/container'
+import { actions as http } from 'catalog/services/core/types'
+import { Get } from 'catalog/services/fetch/get'
 import { List } from 'catalog/html/ui/list'
 import { addresses } from './types'
 
-const sampled = { action: actions.sample, state: 'finished' } as const
+export const listRoute: TypePart = { name: '/home/html/ui/list', type: [
+  { name: '📋', type: 'icon' },
+  { name: 'List', type: 'label' },
+  { name: 'Addresses loaded by Get, a fieldset for each one', type: 'description' },
+] }
 
-export const listExample: Example = {
-  route: { name: '/html/ui/list', type: route },
-  recipe: [{ child: List, port: { input: addresses, trigger: sampled } }],
-  run: sampled,
-  sample: {
-    addresses: [
-      { street: { name: 'Av. 18 de Julio', door: 1234 }, city: 'Montevideo', state: 'Montevideo', zip: '11100' },
-      { street: { name: 'Rambla Williman', door: 560 }, city: 'Punta del Este', state: 'Maldonado', zip: '20100' },
-      { street: { name: 'Calle de la Playa', door: 87 }, city: 'Colonia del Sacramento', state: 'Colonia', zip: '70000' },
-    ],
-  },
+const load = { action: http.load, state: 'verb' } as const
+const loaded = { action: http.load, state: 'finished' } as const
+
+export class ListExample extends Widget {
+  constructor(port: Port = {}) {
+    super(new MasterContainer(example, port), [
+      { child: Get, port: { input: addresses, trigger: load } },
+      { child: List, port: { input: addresses, trigger: loaded } },
+    ], port)
+  }
 }

@@ -4,7 +4,7 @@ import { actions } from 'catalog/html/core/types'
 import { Button } from 'catalog/html/ui/button'
 import { Display } from 'catalog/html/ui/display'
 import { Input } from 'catalog/html/ui/input'
-import { HtmlContainer } from 'catalog/html/core/html-container'
+import { MasterContainer } from 'catalog/example/master/container'
 import { name, door } from 'catalog/services/fetch/get/example/types'
 import { actions as form } from './triggers'
 
@@ -13,10 +13,16 @@ const content: TypePart = { name: 'div', type: [
   { name: 'class', type: 'flex flex-col gap-2 p-2 flex-1 border border-red-500' },
 ] }
 
+export const formRoute: TypePart = { name: '/home/html/form', type: [
+  { name: '📝', type: 'icon' },
+  { name: 'Form', type: 'label' },
+  { name: 'A button and inputs that follow each other on change', type: 'description' },
+] }
+
 /** Contenido del demo: button + inputs. */
 export class DemoWidget extends Widget {
   constructor(port: Port = {}) {
-    super(new HtmlContainer(content), [
+    super(new MasterContainer(content), [
       {
         child: Button,
         port: {
