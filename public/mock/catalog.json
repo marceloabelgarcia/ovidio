@@ -1,4 +1,7 @@
 {
+  "x": 17,
+  "price": 100,
+  "rate": 0.22,
   "address": {
     "street": { "name": "Av. 18 de Julio", "door": 1234 },
     "city": "Montevideo",

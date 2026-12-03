@@ -4,6 +4,10 @@ import type { Widget } from 'core/widget'
 
 export const route = 'route'
 
+export const example: TypePart = { name: 'div', type: [
+  { name: 'class', type: 'flex flex-col gap-2' },
+] }
+
 export const actions: { [key: string]: Action } = {
   sample: {
     verb: 'sample',

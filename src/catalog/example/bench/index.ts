@@ -1,15 +1,12 @@
-import { Port, Trigger, TypePart } from 'core/types'
-import { noun } from 'core/resource'
+import { Port, TypePart } from 'core/types'
 import { Widget } from 'core/widget'
-import type { Children } from 'core/mother'
 import { HtmlContainer } from 'catalog/html/core/html-container'
 import { actions as html } from 'catalog/html/core/types'
+import { actions as http } from 'catalog/services/core/types'
 import { Button } from 'catalog/html/ui/button'
 import { Label } from 'catalog/html/ui/label'
-import { categories } from 'catalog/example'
+import { Examples } from 'catalog/example'
 import { actions, narrative } from 'catalog/example/types'
-import { MasterContainer } from 'catalog/example/master/container'
-import { Sample } from 'catalog/example/sample'
 import { Story } from 'catalog/example/story'
 import { Wiring } from 'catalog/example/wiring'
 
@@ -26,23 +23,8 @@ const story: TypePart = { name: 'story', type: 'label' }
 const wiring: TypePart = { name: 'wiring', type: 'label' }
 
 const released = { action: html.click, state: 'finished' } as const
-const sampling = { action: actions.sample, state: 'verb' } as const
-const sampled = { action: actions.sample, state: 'finished' } as const
+const load = { action: http.load, state: 'verb' } as const
 const narrated = { action: actions.narrate, state: 'finished' } as const
-
-const find = (name?: string) => categories.flatMap((c) => c.examples).find((e) => e.route.name === name)
-
-const runner = (order: Trigger, sample?: Record<string, unknown>): Children => {
-  if (!sample) return [{ child: Button, port: { input: run, relations: [{ trigger: order, triggers: [released] }] } }]
-  const values: TypePart = {
-    name: 'sample',
-    type: Object.entries(sample).map(([name, value]) => ({ name, type: typeof value })),
-  }
-  return [
-    { child: Button, port: { input: run, relations: [{ trigger: sampling, triggers: [released] }] } },
-    { child: Sample, port: { input: values, trigger: sampling, relations: [{ trigger: order, triggers: [sampled] }] } },
-  ]
-}
 
 class Narratives extends Widget {
   constructor(port: Port = {}) {
@@ -57,12 +39,10 @@ class Narratives extends Widget {
 
 export class Bench extends Widget {
   constructor(port: Port = {}) {
-    const example = find(noun(port)?.name)
-    super(new MasterContainer(bench, port), [
-      ...(example?.run ? runner(example.run, example.sample) : []),
+    super(new HtmlContainer(bench, port), [
+      { child: Button, port: { input: run, relations: [{ trigger: load, triggers: [released] }] } },
       { child: Narratives, port: { trigger: narrated } },
-      ...(example?.recipe ?? []),
+      { child: Examples, port: { trigger: load } },
     ], port)
-    for (const [name, value] of Object.entries(example?.sample ?? {})) this.set(name, value)
   }
 }

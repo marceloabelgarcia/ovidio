@@ -2,12 +2,11 @@ import { Port, TypePart } from 'core/types'
 import { Widget } from 'core/widget'
 import { HtmlContainer } from 'catalog/html/core/html-container'
 import { AppContainer } from 'catalog/html/ux/app/app/container'
-import { RouterContainer } from 'catalog/html/ux/app/router/container'
 import { Panel } from 'catalog/html/ux/container/panel/container'
 import { Modal } from 'catalog/html/ui/modal'
 import { Nav } from 'catalog/html/ui/nav'
 import { actions as http, error } from 'catalog/services/core/types'
-import { categories } from 'catalog/example'
+import { Submenu, lab } from 'catalog/example'
 import { Bench } from 'catalog/example/bench'
 
 const page: TypePart = { name: 'div', type: [
@@ -23,20 +22,9 @@ const left: TypePart = { name: 'div', type: [
   { name: 'class', type: 'w-64 p-3 border border-emerald-500 bg-emerald-50 [&_nav]:flex-col' },
 ] }
 
-const menu: TypePart = { name: 'categories', type: categories.map((c) => c.route) }
-
 class Header extends Widget {
   constructor(port: Port = {}) {
-    super(new HtmlContainer(header, port), [{ child: Nav, port: { input: menu } }], port)
-  }
-}
-
-class Submenu extends Widget {
-  constructor(port: Port = {}) {
-    super(new RouterContainer(port), categories.map((c) => ({
-      child: Nav,
-      port: { input: { name: c.route.name, type: c.examples.map((e) => e.route) } },
-    })), port)
+    super(new HtmlContainer(header, port), [{ child: Nav, port: { input: lab } }], port)
   }
 }
 
@@ -46,18 +34,9 @@ class Left extends Widget {
   }
 }
 
-class Benches extends Widget {
-  constructor(port: Port = {}) {
-    super(new RouterContainer(port), categories.flatMap((c) => c.examples.map((e) => ({
-      child: Bench,
-      port: { input: e.route },
-    }))), port)
-  }
-}
-
 class Main extends Widget {
   constructor(port: Port = {}) {
-    super(new HtmlContainer(main, port), [{ child: Left }, { child: Benches }], port)
+    super(new HtmlContainer(main, port), [{ child: Left }, { child: Bench }], port)
   }
 }
 
