@@ -7,9 +7,9 @@
 //
 // Qué muestra cada ruta:
 //   /                        el menú de categorías, sin submenú ni banco
-//   /html/form               al escribir 'Ana' en el primer input, el otro input `name` y el Display la muestran; el relato lo cuenta
-//   /services/fetch/get      tras run: el relato de los Get y el Modal abierto con el error de 'zip'
-//   /math/equations/invoice  tras run: el relato de Invoice (tax 22, total 122)
+//   /html/form               al escribir 'Ana' en el primer input, el otro input `name` y el Display la muestran; los dos relatos lo cuentan
+//   /services/fetch/get      tras run: los dos relatos de los Get y el Modal abierto con el error de 'zip'
+//   /math/equations/invoice  tras run: los dos relatos de Invoice (tax 22, total 122)
 //   /nada                    los avisos del router y ningún banco
 //   todas                    "errores: ninguno"
 // Lo que cuenta de la página (buttons, outputs) es lo de afuera del Modal: el Modal tiene su propio Button y Display.
@@ -59,7 +59,7 @@ const tree = `(() => {
     inputs: document.querySelectorAll('input').length, fieldsets: document.querySelectorAll('fieldset').length,
     buttons: document.querySelectorAll('button.btn-primary:not(dialog *)').length, dialogs: document.querySelectorAll('dialog').length,
   }})()`
-const narrative = `[...document.querySelectorAll('ol li')].map(li => li.textContent)`
+const narrative = `[...document.querySelectorAll('ol')].map(ol => [...ol.children].map(li => li.textContent))`
 
 for (const path of ['/', '/html/form', '/services/fetch/get', '/math/equations/invoice', '/nada']) {
   logs = []; errors = []

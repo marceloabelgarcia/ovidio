@@ -1,12 +1,12 @@
 import { Port } from 'core/types'
 import { Widget } from 'core/widget'
-import { LogContainer } from 'catalog/html/ux/display/log/container'
+import { WiringContainer } from 'catalog/example/wiring/container'
 
-export class Log extends Widget {
+export class Wiring extends Widget {
   static classes = ['display', 'primitive']
   static accepts = ['signal']
 
   constructor(port: Port = {}) {
-    super(new LogContainer(port), [], port)
+    super(new WiringContainer(port), [], port)
   }
 }

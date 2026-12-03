@@ -1,5 +1,6 @@
-import { Action, Trigger, TypePart } from 'core/types'
+import { Action, Output, Trigger, TypePart } from 'core/types'
 import type { Children } from 'core/mother'
+import type { Widget } from 'core/widget'
 
 export const route = 'route'
 
@@ -19,6 +20,8 @@ export const actions: { [key: string]: Action } = {
 }
 
 export const narrative: TypePart = { name: 'narrative', type: 'signal' }
+
+export type Heard = { call: 'receive' | 'distribute'; output: Output; from: Widget | null }
 
 export type Example = {
   route: TypePart
