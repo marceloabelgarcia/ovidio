@@ -10,12 +10,6 @@ const shop: TypePart = { name: productsRoute.name, type: [
   { name: 'accept', type: 'application/json' },
 ] }
 
-export const shopRoute: TypePart = { name: '/home/services/core', type: [
-  { name: '🛒', type: 'icon' },
-  { name: 'Shop', type: 'label' },
-  { name: 'Products requested from the local server', type: 'description' },
-] }
-
 const load = { action: actions.load, state: 'verb' } as const
 
 export class Products extends Widget {

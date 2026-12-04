@@ -2,8 +2,7 @@ import { Port, TypePart } from 'core/types'
 import { Widget } from 'core/widget'
 import { AppContainer } from 'catalog/html/ux/app/app/container'
 import { HtmlContainer } from 'catalog/html/core/html-container'
-import { RouterContainer } from 'catalog/html/ux/app/router/container'
-import { Breadcrumb } from 'catalog/html/ui/breadcrumb'
+import { Breadcrumb, RouterContainer, type Page } from 'catalog/html/navigation'
 import { Modal } from 'catalog/html/ui/modal'
 import { actions as http, error } from 'catalog/services/core/types'
 import { Index } from 'catalog/example/layout/basic'
@@ -19,7 +18,7 @@ class Lab extends Widget {
     super(new RouterContainer(port), [
       { child: Index, port: { input: root } },
       { child: Home, port: { input: home } },
-    ], port)
+    ] satisfies Page[], port)
   }
 }
 

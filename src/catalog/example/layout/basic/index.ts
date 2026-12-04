@@ -3,8 +3,7 @@ import { noun } from 'core/resource'
 import { Widget } from 'core/widget'
 import { HtmlContainer } from 'catalog/html/core/html-container'
 import { Label } from 'catalog/html/ui/label'
-import { Nav } from 'catalog/html/ui/nav'
-import { Doors } from 'catalog/html/ui/doors'
+import { Doors, Nav } from 'catalog/html/navigation'
 
 const basic: TypePart = { name: 'div', type: [
   { name: 'class', type: 'grid grid-rows-[auto_1fr_auto] gap-2 p-2 flex-1 border border-black' },

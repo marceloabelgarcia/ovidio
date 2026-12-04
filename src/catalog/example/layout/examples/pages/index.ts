@@ -1,0 +1,102 @@
+import { Port, TypePart } from 'core/types'
+import { Widget } from 'core/widget'
+import { HtmlContainer } from 'catalog/html/core/html-container'
+import { actions as html } from 'catalog/html/core/types'
+import { Button } from 'catalog/html/ui/button'
+import { Doors, RouterContainer, type Page } from 'catalog/html/navigation'
+import { actions as http } from 'catalog/services/core/types'
+import { example } from 'catalog/example/types'
+import * as map from 'catalog/example/map'
+import { ButtonExample } from 'catalog/html/ui/button/example'
+import { CardDemo } from 'catalog/html/example/card'
+import { TellExample } from 'catalog/html/example/tell'
+import { WaitExample } from 'catalog/html/example/wait'
+import { DemoWidget } from 'catalog/html/example/form'
+import { GetExample } from 'catalog/services/fetch/get/example'
+import { FieldsetExample } from 'catalog/example/load/fieldset'
+import { ListExample } from 'catalog/example/load/list'
+import { ShopExample } from 'catalog/example/load/shop'
+import { SqrtExample } from 'catalog/example/load/sqrt'
+import { InvoiceExample } from 'catalog/example/load/invoice'
+
+const label: TypePart = { name: 'run', type: 'label' }
+
+const released = { action: html.click, state: 'finished' } as const
+const load = { action: http.load, state: 'verb' } as const
+
+const run: Port = { input: label, relations: [{ trigger: load, triggers: [released] }] }
+
+class FieldsetPage extends Widget {
+  constructor(port: Port = {}) {
+    super(new HtmlContainer(example, port), [
+      { child: Button, port: run },
+      { child: FieldsetExample, port: { trigger: load } },
+    ], port)
+  }
+}
+
+class ListPage extends Widget {
+  constructor(port: Port = {}) {
+    super(new HtmlContainer(example, port), [
+      { child: Button, port: run },
+      { child: ListExample, port: { trigger: load } },
+    ], port)
+  }
+}
+
+class GetPage extends Widget {
+  constructor(port: Port = {}) {
+    super(new HtmlContainer(example, port), [
+      { child: Button, port: run },
+      { child: GetExample, port: { trigger: load } },
+    ], port)
+  }
+}
+
+class ShopPage extends Widget {
+  constructor(port: Port = {}) {
+    super(new HtmlContainer(example, port), [
+      { child: Button, port: run },
+      { child: ShopExample, port: { trigger: load } },
+    ], port)
+  }
+}
+
+class SqrtPage extends Widget {
+  constructor(port: Port = {}) {
+    super(new HtmlContainer(example, port), [
+      { child: Button, port: run },
+      { child: SqrtExample, port: { trigger: load } },
+    ], port)
+  }
+}
+
+class InvoicePage extends Widget {
+  constructor(port: Port = {}) {
+    super(new HtmlContainer(example, port), [
+      { child: Button, port: run },
+      { child: InvoiceExample, port: { trigger: load } },
+    ], port)
+  }
+}
+
+export class Pages extends Widget {
+  constructor(port: Port = {}) {
+    super(new RouterContainer(port), [
+      { child: Doors, port: { input: map.html } },
+      { child: Doors, port: { input: map.services } },
+      { child: Doors, port: { input: map.math } },
+      { child: ButtonExample, port: { input: map.buttonRoute } },
+      { child: CardDemo, port: { input: map.cardRoute } },
+      { child: TellExample, port: { input: map.tellRoute } },
+      { child: WaitExample, port: { input: map.waitRoute } },
+      { child: DemoWidget, port: { input: map.formRoute } },
+      { child: FieldsetPage, port: { input: map.fieldsetRoute } },
+      { child: ListPage, port: { input: map.listRoute } },
+      { child: GetPage, port: { input: map.getRoute } },
+      { child: ShopPage, port: { input: map.shopRoute } },
+      { child: SqrtPage, port: { input: map.sqrtRoute } },
+      { child: InvoicePage, port: { input: map.invoiceRoute } },
+    ] satisfies Page[], port)
+  }
+}
