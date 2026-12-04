@@ -9,3 +9,4 @@ reglas
 no escribir ningun comentario en ninguna parte
 no tocar el core, no inventar nada, solo cuando se lo pide claro y explícitamente
 el código es siempre en ingles
+Los TypePart siempre se definen en un nivel padre con hijos, sin nietos

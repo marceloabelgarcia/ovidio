@@ -8,80 +8,41 @@ import { Panel } from 'catalog/html/ux/container/panel/container'
 import type { TypePart } from 'core/types'
 
 
-export const label = 'label'
-
-
 // cómo se ve cada caja: su shape, con su element y su class
 const cardShape: TypePart = {
-  name: 'div', 
+  name: 'div',
   type: [
     { name: 'class', type: 'card bg-base-100 w-96 shadow-sm' },
   ]
 }
 const bodyShape: TypePart = {
-  name: 'div', 
+  name: 'div',
   type: [
     { name: 'class', type: 'card-body' },
   ]
 }
 const titleShape: TypePart = {
-  name: 'h2', 
+  name: 'h2',
   type: [
     { name: 'class', type: 'card-title' },
   ]
 }
 const textShape: TypePart = {
-  name: 'p', 
+  name: 'p',
   type: [
     { name: 'class', type: '' },
   ]
 }
 const actionsShape: TypePart = {
-  name: 'div', 
+  name: 'div',
   type: [
     { name: 'class', type: 'card-actions justify-end' },
   ]
 }
 const buyShape: TypePart = {
-  name: 'button', 
+  name: 'button',
   type: [
     { name: 'class', type: 'btn btn-primary' },
-  ]
-}
-
-// data
-const buttonPart: TypePart = { name: 'Buy Now', type: label }
- 
-const titlePart: TypePart = { name: 'Card Title', type: label }
-
-const textPart: TypePart = { 
-  name: 'A card component has a figure, a body part, and inside body there are title and actions parts', 
-  type: label 
-}
-
-
-
-const actionsPart: TypePart = {
-  name: 'buy', 
-  type: [buyShape, buttonPart]
-}
-
-const cardBody: TypePart = {
-  name: 'body',
-  type: [
-    bodyShape,
-    { name: 'title', type: [titleShape, titlePart] },
-    { name: 'text', type: [textShape, textPart] },
-    { name: 'actions', type: [actionsShape, actionsPart] },
-  ]
-}
-
-// lo que la card tiene: Breakdown lo recorre. Cada caja empieza por su shape
-const card: TypePart = {
-  name: 'card',
-  type: [
-    cardShape,
-    cardBody
   ]
 }
 
@@ -100,6 +61,41 @@ export class Shape extends Breakdown {
 
 export class DemoWithShape extends Widget {
   constructor(port: Port = {}) {
+    const [title, text, buy] = noun(port)!.type as TypePart[]
+
+    const cardTitle: TypePart = { name: 'title', type: [titleShape, title] }
+    const cardText: TypePart = { name: 'text', type: [textShape, text] }
+    const cardAction: TypePart = { name: 'buy', type: [buyShape, buy] }
+
+    
+    const cardActions: TypePart = {
+      name: 'actions',
+      type:
+        [
+          actionsShape,
+          cardAction
+        ]
+    }
+
+    const cardBody: TypePart = {
+      name: 'body',
+      type: [
+        bodyShape,
+        cardText,
+        cardTitle,
+        cardActions
+      ]
+    }
+
+    const card: TypePart =
+    {
+      name: 'card',
+      type: [
+        cardShape,
+        cardBody,
+      ]
+    }
+
     super(new Panel('2 · Con Breakdown y la forma en el TypePart', 'flex flex-col items-start gap-2 p-3 border border-amber-500', port),
       [
         { child: Shape, port: { input: card } },
