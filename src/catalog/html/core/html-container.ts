@@ -2,6 +2,18 @@ import { Mother } from 'core/mother'
 import { eachRelation } from 'core/resource'
 import { Action, Port, TypePart } from 'core/types'
 
+const node = (part: TypePart): HTMLElement => {
+  const el = document.createElement(part.name)
+  const children = Array.isArray(part.type) ? part.type : []
+  children.forEach((child) => {
+    if (Array.isArray(child.type)) el.append(node(child))
+    else if (child.name === 'text') el.append(child.type)
+    else if (child.name === 'html') el.insertAdjacentHTML('beforeend', child.type)
+    else el.setAttribute(child.name, child.type)
+  })
+  return el
+}
+
 /**
  * Mother HTML: ella misma es el host (element + append).
  * Es también la frontera entre mundos: sus sensores capturan lo que pasa en el HTML
@@ -13,14 +25,7 @@ export class HtmlContainer extends Mother {
 
   constructor(place: HTMLElement | TypePart, port: Port = {}) {
     super(port)
-    const shape = place as TypePart
-    if (Array.isArray(shape.type)) {
-      const [className] = shape.type
-      this.element = document.createElement(shape.name)
-      this.element.className = className.type as string
-    } else {
-      this.element = place as HTMLElement
-    }
+    this.element = place instanceof HTMLElement ? place : node(place)
     this.bindRelations()
   }
 

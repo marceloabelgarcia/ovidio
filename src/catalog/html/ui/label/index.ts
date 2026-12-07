@@ -1,16 +1,17 @@
-import { Port } from 'core/types'
+import { Port, TypePart } from 'core/types'
+import { noun } from 'core/resource'
 import { Widget } from 'core/widget'
-import { LabelContainer } from 'catalog/html/ux/form/label/container'
+import primitive from 'catalog/html/core'
 
-/**
- * Experimento: proyección fija. Muestra el name de su sustantivo, no un valor que llega
- * (eso es Display). Es el contenido que acepta un Button.
- */
+const icon: TypePart = { name: 'class', type: 'text-lg leading-none' }
+
 export class Label extends Widget {
   static classes = ['display', 'primitive']
   static accepts = ['icon', 'label']
 
   constructor(port: Port = {}) {
-    super(new LabelContainer(port), [], port)
+    const part = noun(port)
+    const look = part?.type === 'icon' ? [icon] : []
+    super(new primitive.View({ ...port, input: { name: 'span', type: [...look, { name: 'text', type: part?.name ?? '' }] } }), [], port)
   }
 }

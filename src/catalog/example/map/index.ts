@@ -3,10 +3,34 @@ import type { Route } from 'catalog/html/navigation'
 export const buttonRoute: Route = { name: '/home/html/ui/button', type: [
   { name: '🔘', type: 'icon' },
   { name: 'Button', type: 'label' },
-  { name: 'One Button, its content from its noun; in a row and in a group', type: 'description' },
+  { name: 'A Button with a Label; the click tells released', type: 'description' },
 ] }
 
-export const cardRoute: Route = { name: '/home/html/card', type: [
+export const displayRoute: Route = { name: '/home/html/ui/display', type: [
+  { name: '🖥', type: 'icon' },
+  { name: 'Display', type: 'label' },
+  { name: 'A View of the TypePart that arrives by port', type: 'description' },
+] }
+
+export const textRoute: Route = { name: '/home/html/ui/text', type: [
+  { name: '🔤', type: 'icon' },
+  { name: 'Text', type: 'label' },
+  { name: 'A View of a text', type: 'description' },
+] }
+
+export const htmlRoute: Route = { name: '/home/html/ui/html', type: [
+  { name: '🏷', type: 'icon' },
+  { name: 'Html', type: 'label' },
+  { name: 'A View of a clean html', type: 'description' },
+] }
+
+export const labelRoute: Route = { name: '/home/html/ui/label', type: [
+  { name: '🔖', type: 'icon' },
+  { name: 'Label', type: 'label' },
+  { name: 'A View of a label', type: 'description' },
+] }
+
+export const cardRoute: Route ={ name: '/home/html/card', type: [
   { name: '🃏', type: 'icon' },
   { name: 'Card', type: 'label' },
   { name: 'A daisy card, written by hand and broken down from its TypePart', type: 'description' },
@@ -71,6 +95,10 @@ export const html: Route = { name: '/home/html', type: [
   { name: 'Html', type: 'label' },
   { name: 'Widgets that paint the DOM', type: 'description' },
   buttonRoute,
+  displayRoute,
+  textRoute,
+  htmlRoute,
+  labelRoute,
   cardRoute,
   tellRoute,
   waitRoute,

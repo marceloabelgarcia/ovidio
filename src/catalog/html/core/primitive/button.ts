@@ -1,14 +1,11 @@
 import { HtmlContainer } from 'catalog/html/core/html-container'
-import { Port, Action } from 'core/types'
-import { noun } from 'core/resource'
+import { Port, Action, TypePart } from 'core/types'
+
+const btn: TypePart = { name: 'class', type: 'btn btn-primary' }
 
 export class ButtonContainer extends HtmlContainer {
   constructor(port: Port = {}) {
-    const button = document.createElement('button')
-    if (!noun(port)) button.textContent = 'Click me' // con noun, el contenido son sus hijos (el slot)
-    button.className = 'btn btn-primary'
-
-    super(button, port)
+    super({ name: 'button', type: [btn] }, port)
   }
 
   /** Escucha la acción del DOM y la cuenta conjugada: el click pasó → 'released'. El jefe la traduce. */

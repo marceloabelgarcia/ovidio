@@ -8,6 +8,10 @@ import { actions as http } from 'catalog/services/core/types'
 import { example } from 'catalog/example/types'
 import * as map from 'catalog/example/map'
 import { ButtonExample } from 'catalog/html/ui/button/example'
+import { DisplayExample } from 'catalog/html/ui/display/example'
+import { TextExample } from 'catalog/html/ui/text/example'
+import { HtmlExample } from 'catalog/html/ui/html/example'
+import { LabelExample } from 'catalog/html/ui/label/example'
 import { CardDemo } from 'catalog/html/example/card'
 import { TellExample } from 'catalog/html/example/tell'
 import { WaitExample } from 'catalog/html/example/wait'
@@ -87,6 +91,10 @@ export class Pages extends Widget {
       { child: Doors, port: { input: map.services } },
       { child: Doors, port: { input: map.math } },
       { child: ButtonExample, port: { input: map.buttonRoute } },
+      { child: DisplayExample, port: { input: map.displayRoute } },
+      { child: TextExample, port: { input: map.textRoute } },
+      { child: HtmlExample, port: { input: map.htmlRoute } },
+      { child: LabelExample, port: { input: map.labelRoute } },
       { child: CardDemo, port: { input: map.cardRoute } },
       { child: TellExample, port: { input: map.tellRoute } },
       { child: WaitExample, port: { input: map.waitRoute } },
