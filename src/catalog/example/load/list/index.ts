@@ -7,8 +7,8 @@ import { Get } from 'catalog/services/fetch/get'
 import { List } from 'catalog/html/ui/list'
 import { addresses } from './types'
 
-const load = { action: http.load, state: 'verb' } as const
-const loaded = { action: http.load, state: 'finished' } as const
+const load = { name: http.load.verb, type: http.load.verb }
+const loaded = { name: http.load.verb, type: http.load.finished }
 
 export class ListExample extends Widget {
   constructor(port: Port = {}) {

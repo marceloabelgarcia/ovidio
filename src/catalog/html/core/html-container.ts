@@ -1,6 +1,6 @@
 import { Mother } from 'core/mother'
 import { eachRelation } from 'core/resource'
-import { Action, Port, TypePart } from 'core/types'
+import { Port, Trigger, TypePart } from 'core/types'
 
 const node = (part: TypePart): HTMLElement => {
   const el = document.createElement(part.name)
@@ -41,10 +41,10 @@ export class HtmlContainer extends Mother {
   protected bindRelations(): void {
     // un sensor por acción: repetido = aviso doble
     const sensed = new Set<string>()
-    eachRelation(this.port, ({ action }) => {
-      if (sensed.has(action.verb)) return
-      sensed.add(action.verb)
-      this.sense(action)
+    eachRelation(this.port, (source) => {
+      if (sensed.has(source.name)) return
+      sensed.add(source.name)
+      this.sense(source)
     })
   }
 
@@ -53,5 +53,5 @@ export class HtmlContainer extends Mother {
    * Un evento de la realidad es un hecho: sale conjugado en participio (state 'finished').
    * Hoy action.verb tiene que ser el nombre del evento del DOM ('click', 'change').
    */
-  protected sense(_action: Action): void {}
+  protected sense(_trigger: Trigger): void {}
 }

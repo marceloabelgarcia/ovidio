@@ -25,8 +25,8 @@ import { InvoiceExample } from 'catalog/example/load/invoice'
 
 const label: TypePart = { name: 'run', type: 'label' }
 
-const released = { action: html.click, state: 'finished' } as const
-const load = { action: http.load, state: 'verb' } as const
+const released = { name: html.click.verb, type: html.click.finished }
+const load = { name: http.load.verb, type: http.load.verb }
 
 const run: Port = { input: label, relations: [{ trigger: load, triggers: [released] }] }
 

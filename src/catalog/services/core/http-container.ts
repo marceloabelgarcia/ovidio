@@ -32,18 +32,18 @@ export class HttpContainer extends Mother {
   async exchange(output: Output): Promise<void> {
     const name = noun(this.port)?.name
     const widget = this.widget
-    const action = output.event.trigger.action
-    if (!name || !widget) return
+    const action = actions[output.event.trigger.name]
+    if (!name || !widget || !action) return
 
-    this.emit({ action, state: 'progress' }, widget.ref(name))
+    this.emit({ name: action.verb, type: action.progress }, widget.ref(name))
     try {
       const res = await fetch(new Request(this.request, { method: methods[action.verb] }))
       if (!res.ok) throw new Error(`${methods[action.verb]} ${res.url} → ${res.status} ${res.statusText}`)
       widget.set(name, await res.json())
-      this.emit({ action, state: 'finished' }, widget.ref(name))
+      this.emit({ name: action.verb, type: action.finished }, widget.ref(name))
     } catch (error) {
       this.emit(
-        { action: actions.fail, state: 'finished' },
+        { name: actions.fail.verb, type: actions.fail.finished },
         { type: failure.name, value: error instanceof Error ? error.message : String(error) },
       )
     }

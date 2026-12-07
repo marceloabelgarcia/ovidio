@@ -10,9 +10,6 @@ export type Verb = {
     participle: string
 };
 
-export type State = 'progress' | 'finished' | 'verb' | 'actor'
-
-
 
 export type Action = {
     verb: Verb["name"];
@@ -22,10 +19,7 @@ export type Action = {
     [key: string]: Verb["name"] | Verb["gerund"] | Verb["participle"] | undefined
 };
 
-export type Trigger = {
-    action: Action
-    state: State
-}
+export type Trigger = TypePart
 
 /**
  * Una frase: cuando llega alguno de `triggers` (acción en una forma: orden, gerundio,
@@ -37,6 +31,14 @@ export type TriggerRelation = {
     triggers: Trigger[]
 }
 
+export type sentence = {
+    name: TypePart["name"]
+    type: [Trigger]
+}
+
+export const dancing: Trigger = { name: 'dance', type: 'dancing' }
+
+export const childDancing: sentence = { name: 'child', type: [dancing] }
 
 /** El port es siempre esto: qué entra, qué espera, qué traduce. */
 export type Port = {

@@ -14,7 +14,7 @@ import { Panel } from 'catalog/html/ux/container/panel/container'
 import { MasterContainer } from 'catalog/example/master/container'
 import { track } from './types'
 
-const changed = { action: actions.change, state: 'finished' } as const
+const changed = { name: actions.change.verb, type: actions.change.finished }
 
 const content: TypePart = { name: 'div', type: [
   { name: 'class', type: 'flex flex-col gap-2 p-2 flex-1 border border-red-500' },

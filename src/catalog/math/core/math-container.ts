@@ -1,7 +1,8 @@
 import { all, create } from 'mathjs'
 import { Mother } from 'core/mother'
 import { eachRelation, noun } from 'core/resource'
-import { Action, Output, Port, TypePart } from 'core/types'
+import { Action, Output, Port, Trigger, TypePart } from 'core/types'
+import { actions } from './types'
 
 type Operation = (...values: unknown[]) => unknown
 
@@ -40,25 +41,26 @@ export class MathContainer extends Mother {
       console.warn(`${action.verb} '${part.name}': only ${this.domain}`)
       return
     }
-    this.emit({ action, state: 'progress' }, widget.ref(part.name))
+    this.emit({ name: action.verb, type: action.progress }, widget.ref(part.name))
     widget.set(part.name, await operation(...values))
-    this.emit({ action, state: 'finished' }, widget.ref(part.name))
+    this.emit({ name: action.verb, type: action.finished }, widget.ref(part.name))
   }
 
   protected bindRelations(): void {
     const sensed = new Set<string>()
-    eachRelation(this.port, ({ action }) => {
-      if (sensed.has(action.verb)) return
-      sensed.add(action.verb)
-      this.sense(action)
+    eachRelation(this.port, (source) => {
+      if (sensed.has(source.name)) return
+      sensed.add(source.name)
+      this.sense(source)
     })
   }
 
-  protected sense(action: Action): void {
+  protected sense(trigger: Trigger): void {
     if (this.action) return
-    const operation = this.engine[action.verb]
-    if (typeof operation !== 'function') {
-      console.warn(`engine has no '${action.verb}'`)
+    const operation = this.engine[trigger.name]
+    const action = actions[trigger.name]
+    if (typeof operation !== 'function' || !action) {
+      console.warn(`engine has no '${trigger.name}'`)
       return
     }
     this.action = action

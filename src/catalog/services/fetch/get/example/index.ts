@@ -5,7 +5,7 @@ import { MasterContainer } from 'catalog/example/master/container'
 import { actions } from 'catalog/services/core/types'
 import { Get } from 'catalog/services/fetch/get'
 
-const load = { action: actions.load, state: 'verb' } as const
+const load = { name: actions.load.verb, type: actions.load.verb }
 
 export class GetExample extends Widget {
   constructor(port: Port = {}) {

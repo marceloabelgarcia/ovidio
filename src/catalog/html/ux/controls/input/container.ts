@@ -1,4 +1,4 @@
-import { Port, Action, Output } from 'core/types'
+import { Port, Trigger, Output } from 'core/types'
 import { noun } from 'core/resource'
 import { HtmlContainer } from 'catalog/html/core/html-container'
 
@@ -22,14 +22,14 @@ export class InputContainer extends HtmlContainer {
   }
 
   /** Escucha la acción del DOM y la cuenta conjugada: el valor cambió → 'changed'. El jefe la traduce. */
-  protected sense(action: Action): void {
+  protected sense(trigger: Trigger): void {
     const el = this.element as HTMLInputElement
-    el.addEventListener(action.verb, () => {
+    el.addEventListener(trigger.name, () => {
       const widget = this.widget
       if (!widget) return
       widget.set(this.name, this.value) // muta la caja: la fuente única
       // siempre la misma caja, nunca un objeto nuevo
-      this.emit({ action, state: 'finished' }, widget.ref(this.name))
+      this.emit(trigger, widget.ref(this.name))
     })
   }
 

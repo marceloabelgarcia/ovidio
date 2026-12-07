@@ -23,7 +23,7 @@ export class StoryContainer extends LogContainer {
     const resource = output.resource
     const what = !resource ? '' : resource.value === undefined ? ` ${resource.type}` : ` ${resource.type} = ${text(resource.value)}`
     const told = target instanceof Widget ? causes(target, trigger) : []
-    const did = (told.length ? told : [trigger]).map((t) => `${t.action.actor} ${triggerKey(t)}${what}`).join(' or ')
+    const did = (told.length ? told : [trigger]).map((t) => `${triggerKey(t)}${what}`).join(' or ')
     return `${name(who)}: ${did}${told.length ? ` → ${triggerKey(trigger)}` : ''}`
   }
 }

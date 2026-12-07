@@ -16,8 +16,8 @@ export class MasterContainer extends HtmlContainer {
 
   protected listen(call: 'receive' | 'distribute', output: Output, from: Widget | null): void {
     const widget = this.widget
-    if (!widget || output.event.trigger.action === actions.narrate) return
+    if (!widget || output.event.trigger.name === actions.narrate.verb) return
     widget.set(narrative.name, { call, output, from })
-    this.emit({ action: actions.narrate, state: 'finished' }, widget.ref(narrative.name))
+    this.emit({ name: actions.narrate.verb, type: actions.narrate.finished }, widget.ref(narrative.name))
   }
 }

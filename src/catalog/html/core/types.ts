@@ -29,7 +29,7 @@ export const actions: { [key: string]: Action } = {
 export const sensing = (port: Port, action: Action): Port => ({
     ...port,
     relations: [
-        { trigger: { action, state: 'finished' }, triggers: [{ action, state: 'finished' }] },
+        { trigger: { name: action.verb, type: action.finished }, triggers: [{ name: action.verb, type: action.finished }] },
         ...(port.relations ?? []),
     ],
 })

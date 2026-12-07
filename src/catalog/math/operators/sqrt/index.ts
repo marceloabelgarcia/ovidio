@@ -6,7 +6,7 @@ import { actions, numeric } from 'catalog/math/core/types'
 
 export class Sqrt extends Widget {
   constructor(port: Port = {}) {
-    const rooted = { action: actions.sqrt, state: 'finished' } as const
+    const rooted = { name: actions.sqrt.verb, type: actions.sqrt.finished }
     const own: Port = { ...port, relations: [{ trigger: rooted, triggers: [rooted] }, ...(port.relations ?? [])] }
     super(new MathContainer(numeric, own), [], own)
     const name = noun(port)?.name

@@ -6,7 +6,7 @@ import { actions, numeric } from 'catalog/math/core/types'
 
 export class Multiply extends Widget {
   constructor(port: Port = {}) {
-    const multiplied = { action: actions.multiply, state: 'finished' } as const
+    const multiplied = { name: actions.multiply.verb, type: actions.multiply.finished }
     const own: Port = { ...port, relations: [{ trigger: multiplied, triggers: [multiplied] }, ...(port.relations ?? [])] }
     super(new MathContainer(numeric, own), [], own)
     const name = noun(port)?.name

@@ -11,8 +11,8 @@ export const tax: TypePart = { name: 'tax', type: [price, rate] }
 export const total: TypePart = { name: 'total', type: [price, tax] }
 export const invoice: TypePart = { name: 'invoice', type: [price, rate, tax, total] }
 
-const multiply = { action: actions.multiply, state: 'verb' } as const
-const multiplied = { action: actions.multiply, state: 'finished' } as const
+const multiply = { name: actions.multiply.verb, type: actions.multiply.verb }
+const multiplied = { name: actions.multiply.verb, type: actions.multiply.finished }
 
 export class Invoice extends Widget {
   constructor(port: Port = {}) {

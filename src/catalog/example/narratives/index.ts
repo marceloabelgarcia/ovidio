@@ -13,7 +13,7 @@ const narratives: TypePart = { name: 'div', type: [
 const story: TypePart = { name: 'story', type: 'label' }
 const wiring: TypePart = { name: 'wiring', type: 'label' }
 
-const narrated = { action: actions.narrate, state: 'finished' } as const
+const narrated = { name: actions.narrate.verb, type: actions.narrate.finished }
 
 export class Narratives extends Widget {
   constructor(port: Port = {}) {

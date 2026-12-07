@@ -35,7 +35,7 @@ export class LabApp extends Widget {
   constructor(port: Port = {}) {
     super(new AppContainer(port), [
       { child: Screen },
-      { child: Modal, port: { input: error, trigger: { action: http.fail, state: 'finished' } } },
+      { child: Modal, port: { input: error, trigger: { name: http.fail.verb, type: http.fail.finished } } },
     ], port)
   }
 }

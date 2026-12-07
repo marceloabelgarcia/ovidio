@@ -1,3 +1,3 @@
 import { actions } from 'catalog/html/core/types'
 
-export const released = { action: actions.click, state: 'finished' } as const
+export const released = { name: actions.click.verb, type: actions.click.finished }

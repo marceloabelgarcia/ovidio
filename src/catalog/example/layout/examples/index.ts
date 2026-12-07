@@ -17,7 +17,7 @@ const sidepanel: TypePart = { name: 'aside', type: [
   { name: 'class', type: 'col-start-3 row-start-1 sticky top-2 max-h-[calc(100vh-1rem)] overflow-auto p-2 border border-amber-500' },
 ] }
 
-const narrated = { action: actions.narrate, state: 'finished' } as const
+const narrated = { name: actions.narrate.verb, type: actions.narrate.finished }
 
 export class Sidebar extends Widget {
   constructor(port: Port = {}) {

@@ -6,7 +6,7 @@ import { actions, numeric } from 'catalog/math/core/types'
 
 export class Round extends Widget {
   constructor(port: Port = {}) {
-    const rounded = { action: actions.round, state: 'finished' } as const
+    const rounded = { name: actions.round.verb, type: actions.round.finished }
     const own: Port = { ...port, relations: [{ trigger: rounded, triggers: [rounded] }, ...(port.relations ?? [])] }
     super(new MathContainer(numeric, own), [], own)
     const name = noun(port)?.name

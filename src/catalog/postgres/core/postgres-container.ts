@@ -36,17 +36,17 @@ export class PostgresContainer extends Mother {
   async exchange(output: Output): Promise<void> {
     const name = noun(this.port)?.name
     const widget = this.widget
-    const action = output.event.trigger.action
-    if (!name || !widget) return
+    const action = actions[output.event.trigger.name]
+    if (!name || !widget || !action) return
 
-    this.emit({ action, state: 'progress' }, widget.ref(name))
+    this.emit({ name: action.verb, type: action.progress }, widget.ref(name))
     try {
       const { rows } = await pool(this.source).query(this.query, [JSON.stringify(output.resource?.value ?? null)])
       widget.set(name, rows)
-      this.emit({ action, state: 'finished' }, widget.ref(name))
+      this.emit({ name: action.verb, type: action.finished }, widget.ref(name))
     } catch (error) {
       this.emit(
-        { action: actions.fail, state: 'finished' },
+        { name: actions.fail.verb, type: actions.fail.finished },
         { type: failure.name, value: error instanceof Error ? error.message : String(error) },
       )
     }

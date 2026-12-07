@@ -1,4 +1,4 @@
-import { Action, Output, Port } from 'core/types'
+import { Trigger, Output, Port } from 'core/types'
 import { noun } from 'core/resource'
 import { HtmlContainer } from 'catalog/html/core/html-container'
 
@@ -14,13 +14,13 @@ export class ToggleContainer extends HtmlContainer {
     this.name = noun(port)?.name ?? ''
   }
 
-  protected sense(action: Action): void {
+  protected sense(trigger: Trigger): void {
     const el = this.element as HTMLInputElement
-    el.addEventListener(action.verb, () => {
+    el.addEventListener(trigger.name, () => {
       const widget = this.widget
       if (!widget) return
       widget.set(this.name, el.checked)
-      this.emit({ action, state: 'finished' }, widget.ref(this.name))
+      this.emit(trigger, widget.ref(this.name))
     })
   }
 

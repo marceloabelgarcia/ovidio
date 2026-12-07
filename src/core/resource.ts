@@ -5,10 +5,8 @@ import { Output, Port, Resource, Trigger, TriggerRelation, TypePart } from './ty
 // Son dos ejes: la cadena de matrices lleva los sucesos; las cajas guardan el valor.
 
 /** Clave lógica de un trigger: la acción en ese estado (change + finished → 'changed'). */
-export const triggerKey = (trigger?: Trigger): string | undefined => {
-  const key = trigger?.action?.[trigger.state]
-  return typeof key === 'string' ? key : undefined
-}
+export const triggerKey = (trigger?: Trigger): string | undefined =>
+  typeof trigger?.type === 'string' ? trigger.type : undefined
 
 /**
  * La única forma de armar la señal: el suceso (qué, cuándo, quién) más la referencia

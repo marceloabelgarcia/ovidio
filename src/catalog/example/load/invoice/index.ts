@@ -7,9 +7,9 @@ import { actions as http } from 'catalog/services/core/types'
 import { Get } from 'catalog/services/fetch/get'
 import { Invoice, price, rate } from 'catalog/math/equations/invoice'
 
-const load = { action: http.load, state: 'verb' } as const
-const loaded = { action: http.load, state: 'finished' } as const
-const multiply = { action: actions.multiply, state: 'verb' } as const
+const load = { name: http.load.verb, type: http.load.verb }
+const loaded = { name: http.load.verb, type: http.load.finished }
+const multiply = { name: actions.multiply.verb, type: actions.multiply.verb }
 
 export class InvoiceExample extends Widget {
   constructor(port: Port = {}) {

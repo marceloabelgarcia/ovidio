@@ -19,6 +19,8 @@ export class RequestContainer extends Mother {
     const { searchParams } = new URL(this.request.url ?? '/', 'http://localhost')
     const params = Object.fromEntries([...new Set(searchParams.keys())].map((key) => [key, searchParams.getAll(key)]))
     this.widget?.set('request', params)
-    this.emit({ action: verbs[this.request.method ?? ''], state: 'verb' }, this.widget?.ref('request'))
+    const action = verbs[this.request.method ?? '']
+    if (!action) return
+    this.emit({ name: action.verb, type: action.verb }, this.widget?.ref('request'))
   }
 }

@@ -37,16 +37,16 @@ export class FetchContainer extends HttpContainer {
     const widget = this.widget
     if (!widget) return
 
-    this.emit({ action: actions.load, state: 'progress' }, widget.ref(this.name)) // 'loading'
+    this.emit({ name: actions.load.verb, type: actions.load.progress }, widget.ref(this.name)) // 'loading'
     try {
       const entries = await this.entries()
       if (!(this.name in entries)) throw new Error(`'${this.name}' no está en el catálogo`)
       widget.set(this.name, entries[this.name]) // muta la caja: fuente única
-      this.emit({ action: actions.load, state: 'finished' }, widget.ref(this.name)) // 'loaded'
+      this.emit({ name: actions.load.verb, type: actions.load.finished }, widget.ref(this.name)) // 'loaded'
     } catch (error) {
       // el error es un evento, no estado: viaja en un recurso propio y sube hasta quien lo espere
       this.emit(
-        { action: actions.fail, state: 'finished' }, // 'failed'
+        { name: actions.fail.verb, type: actions.fail.finished }, // 'failed'
         { type: failure.name, value: error instanceof Error ? error.message : String(error) },
       )
     }

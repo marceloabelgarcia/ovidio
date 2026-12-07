@@ -27,9 +27,9 @@ const broken: TypePart = { name: '500', type: [
   { name: 'type', type: 'application/json' },
 ] }
 
-const load = { action: actions.load, state: 'verb' } as const
-const loaded = { action: actions.load, state: 'finished' } as const
-const failed = { action: actions.fail, state: 'finished' } as const
+const load = { name: actions.load.verb, type: actions.load.verb }
+const loaded = { name: actions.load.verb, type: actions.load.finished }
+const failed = { name: actions.fail.verb, type: actions.fail.finished }
 
 export class Products extends Widget {
   constructor(port: Port = {}) {

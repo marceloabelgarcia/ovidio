@@ -10,7 +10,7 @@ const shop: TypePart = { name: productsRoute.name, type: [
   { name: 'accept', type: 'application/json' },
 ] }
 
-const load = { action: actions.load, state: 'verb' } as const
+const load = { name: actions.load.verb, type: actions.load.verb }
 
 export class Products extends Widget {
   constructor(port: Port = {}) {

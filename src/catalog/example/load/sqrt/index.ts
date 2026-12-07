@@ -10,9 +10,9 @@ import { Sqrt } from 'catalog/math/operators/sqrt'
 export const x: TypePart = { name: 'x', type: 'number' }
 export const root: TypePart = { name: 'root', type: [x] }
 
-const load = { action: http.load, state: 'verb' } as const
-const loaded = { action: http.load, state: 'finished' } as const
-const sqrt = { action: actions.sqrt, state: 'verb' } as const
+const load = { name: http.load.verb, type: http.load.verb }
+const loaded = { name: http.load.verb, type: http.load.finished }
+const sqrt = { name: actions.sqrt.verb, type: actions.sqrt.verb }
 
 export class SqrtExample extends Widget {
   constructor(port: Port = {}) {

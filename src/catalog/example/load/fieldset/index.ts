@@ -14,8 +14,8 @@ export class EditableFieldset extends Breakdown {
   static leaf = Input
 }
 
-const load = { action: http.load, state: 'verb' } as const
-const loaded = { action: http.load, state: 'finished' } as const
+const load = { name: http.load.verb, type: http.load.verb }
+const loaded = { name: http.load.verb, type: http.load.finished }
 
 export class FieldsetExample extends Widget {
   constructor(port: Port = {}) {

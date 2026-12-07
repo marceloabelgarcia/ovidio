@@ -13,10 +13,10 @@ export class Input extends Widget {
     // un solo port para el jefe y su lugar: el lugar escucha 'change' y lo cuenta 'changed'; el jefe lo avisa igual
     const relations: TriggerRelation[] = [
       {
-        trigger: { action: actions.change, state: 'finished' },
+        trigger: { name: actions.change.verb, type: actions.change.finished },
         triggers: [
-          { action: actions.change, state: 'finished' },
-          // { action: actions.input, state: 'finished' },
+          { name: actions.change.verb, type: actions.change.finished },
+          // { name: actions.input.verb, type: actions.input.finished },
         ],
       },
       ...(port.relations ?? []),

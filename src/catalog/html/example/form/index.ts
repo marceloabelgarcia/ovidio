@@ -22,8 +22,8 @@ export class DemoWidget extends Widget {
         port: {
           relations: [
             {
-              trigger: { action: form.submit, state: 'finished' },
-              triggers: [{ action: actions.click, state: 'finished' }],
+              trigger: { name: form.submit.verb, type: form.submit.finished },
+              triggers: [{ name: actions.click.verb, type: actions.click.finished }],
             },
           ],
         },
@@ -32,7 +32,7 @@ export class DemoWidget extends Widget {
         child: Input,
         port: {
           input: name,
-          trigger: { action: actions.change, state: 'finished' },
+          trigger: { name: actions.change.verb, type: actions.change.finished },
         }
       },
       { child: Input, port: { input: door } },
@@ -40,14 +40,14 @@ export class DemoWidget extends Widget {
         child: Input,
         port: {
           input: name,
-          trigger: { action: actions.change, state: 'finished' },
+          trigger: { name: actions.change.verb, type: actions.change.finished },
         },
       },
       {
         child: Display,
         port: {
           input: name,
-          trigger: { action: actions.change, state: 'finished' },
+          trigger: { name: actions.change.verb, type: actions.change.finished },
         },
       },
     ], {
@@ -55,8 +55,8 @@ export class DemoWidget extends Widget {
       ...port,
       relations: [
         {
-          trigger: { action: form.save, state: 'finished' },
-          triggers: [{ action: form.submit, state: 'finished' }],
+          trigger: { name: form.save.verb, type: form.save.finished },
+          triggers: [{ name: form.submit.verb, type: form.submit.finished }],
         },
         ...(port.relations ?? []),
       ],
