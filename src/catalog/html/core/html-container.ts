@@ -5,24 +5,24 @@ import { Port, Trigger, TypePart } from 'core/types'
 
 const parts = (part?: TypePart): TypePart[] => (Array.isArray(part?.type) ? part.type : [])
 
-const slots = (contract: TypePart): TypePart[] => {
-  if (contract.name === 'element') return [contract]
-  if (contract.name === 'port') return parts(contract)
-  return parts(contract).flatMap(slots)
-}
+const given = (slot: TypePart, choices: TypePart[]): TypePart | undefined =>
+  choices.find((choice) => choice.name === slot.name)
 
-const choose = (slot: TypePart, choices: TypePart[]): TypePart | undefined => {
-  const choice = choices.find((c) => c.name === slot.name)
-  return parts(slot).find((option) => option.name === choice?.type) ?? parts(slot)[0]
+const choose = (slot: TypePart, choices: TypePart[]): TypePart | undefined =>
+  parts(slot).find((option) => option.name === given(slot, choices)?.type) ?? parts(slot)[0]
+
+const fill = (slot: TypePart, choices: TypePart[]): TypePart[] => {
+  const type = Array.isArray(slot.type) ? choose(slot, choices)?.type : given(slot, choices)?.type
+  return type === undefined ? [] : [{ name: slot.name, type }]
 }
 
 const tag = (contract: TypePart, choices: TypePart[]): TypePart => {
-  const all = slots(contract)
-  const element = all.find((slot) => slot.name === 'element')
+  const slots = contract.name === 'element' ? [contract] : parts(contract)
+  const element = slots.find((slot) => slot.name === 'element')
   const chosen = element && choose(element, choices)
-  const attributes = all
+  const attributes = slots
     .filter((slot) => slot !== element)
-    .map((slot) => ({ name: slot.name, type: choose(slot, choices)?.type ?? '' }))
+    .flatMap((slot) => fill(slot, choices))
   return { name: chosen?.name ?? '', type: [...parts(chosen), ...attributes] }
 }
 
