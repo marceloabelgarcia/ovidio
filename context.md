@@ -11,9 +11,7 @@ no tocar el core, no inventar nada, solo cuando se lo pide claro y explícitamen
 el código es siempre en ingles
 Los TypePart siempre se definen en un nivel padre con hijos, sin nietos
 
-orden inductivo
-primero lo más pequeño: las primitivas y los primeros types, como el core; después lo que los combina
-una carpeta debajo de un hijo no puede usar a los hermanos de ese hijo: se corta el hilo
-lo que combina a varios hermanos no es su hermano ni su padre, es su tío: va a la par de la carpeta que los agrupa y los colecciona
-si esa carpeta no existe es porque todavía no hubo clasificación
-hacer algo en común (ports, examples) es la señal para crear el padre que agrupa; dentro de ese padre va la definición en común, al lado del grupo
+orden del catálogo
+html/core/primitive: las primitivas
+html/widget: los widgets
+html/containers: los containers que no son primitivas
