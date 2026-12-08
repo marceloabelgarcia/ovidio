@@ -21,7 +21,7 @@ export class Products extends Widget {
 
 export class ShopExample extends Widget {
   constructor(port: Port = {}) {
-    super(new MasterContainer(example, port), [
+    super(new MasterContainer({ name: 'element', type: [example] }, port), [
       { child: Products, port: { input: products, trigger: load } },
     ], port)
   }

@@ -3,14 +3,11 @@ import { Widget } from 'core/widget'
 import type { Children } from 'core/mother'
 import { noun } from 'core/resource'
 import { actions } from 'catalog/html/core/types'
-import { Button } from 'catalog/html/ui/button'
-import { Display } from 'catalog/html/ui/display'
-import { Input } from 'catalog/html/ui/input'
-import { Label } from 'catalog/html/ui/label'
-import { Link } from 'catalog/html/ui/link'
-import { Slider } from 'catalog/html/ui/slider'
-import { Toggle } from 'catalog/html/ui/toggle'
-import { Panel } from 'catalog/html/ux/container/panel/container'
+import { Input } from 'catalog/html/widget/input'
+import { Output } from 'catalog/html/widget/output'
+import { Slider } from 'catalog/html/widget/slider'
+import { Toggle } from 'catalog/html/widget/toggle'
+import { Panel } from 'catalog/html/containers/panel'
 import { MasterContainer } from 'catalog/example/master/container'
 import { track } from './types'
 
@@ -22,14 +19,16 @@ const content: TypePart = { name: 'div', type: [
 
 const section = 'flex flex-col items-start gap-2 p-3 border border-amber-500'
 
-type Declared = (new (port?: Port) => Widget) & { classes?: string[]; accepts?: string[] }
+type Piece = new (port?: Port) => Widget
 
-const pieces: Declared[] = [Button, Link, Input, Slider, Toggle, Display, Label]
+const controls: { [type: string]: Piece[] } = {
+  string: [Input],
+  number: [Input, Slider],
+  boolean: [Toggle],
+}
 
-const values = pieces.filter((P) => P.classes?.includes('value'))
-
-const resonating = (part: TypePart) =>
-  values.filter((P) => typeof part.type === 'string' && (P.accepts ?? []).includes(part.type))
+const resonating = (part: TypePart): Piece[] =>
+  typeof part.type === 'string' ? controls[part.type] ?? [] : []
 
 class PartRow extends Widget {
   constructor(port: Port = {}) {
@@ -37,7 +36,7 @@ class PartRow extends Widget {
     const children: Children = part
       ? [
           ...resonating(part).map((P) => ({ child: P, port: { input: part, trigger: changed } })),
-          { child: Display, port: { input: part, trigger: changed } },
+          { child: Output, port: { input: part, trigger: changed } },
         ]
       : []
     super(new Panel(`${part?.name} (${part?.type})`, 'flex flex-row items-center gap-3', port), children, port)
@@ -57,6 +56,6 @@ class ByType extends Widget {
 
 export class WaitExample extends Widget {
   constructor(port: Port = {}) {
-    super(new MasterContainer(content), [{ child: ByType, port: {} }], port)
+    super(new MasterContainer({ name: 'element', type: [content] }), [{ child: ByType, port: {} }], port)
   }
 }

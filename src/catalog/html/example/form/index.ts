@@ -1,9 +1,9 @@
 import { Port, TypePart } from 'core/types'
 import { Widget } from 'core/widget'
 import { actions } from 'catalog/html/core/types'
-import { Button } from 'catalog/html/ui/button'
-import { Display } from 'catalog/html/ui/display'
-import { Input } from 'catalog/html/ui/input'
+import { Button } from 'catalog/html/widget/button'
+import { Output } from 'catalog/html/widget/output'
+import { Input } from 'catalog/html/widget/input'
 import { MasterContainer } from 'catalog/example/master/container'
 import { name, door } from 'catalog/example/types'
 import { actions as form } from './triggers'
@@ -16,7 +16,7 @@ const content: TypePart = { name: 'div', type: [
 /** Contenido del demo: button + inputs. */
 export class DemoWidget extends Widget {
   constructor(port: Port = {}) {
-    super(new MasterContainer(content), [
+    super(new MasterContainer({ name: 'element', type: [content] }), [
       {
         child: Button,
         port: {
@@ -44,7 +44,7 @@ export class DemoWidget extends Widget {
         },
       },
       {
-        child: Display,
+        child: Output,
         port: {
           input: name,
           trigger: { name: actions.change.verb, type: actions.change.finished },

@@ -1,7 +1,7 @@
 import { Port, TypePart } from 'core/types'
 import { Widget } from 'core/widget'
 import { HtmlContainer } from 'catalog/html/core/html-container'
-import { Label } from 'catalog/html/ui/label'
+import { Label } from 'catalog/html/widget/label'
 import { actions, narrative } from 'catalog/example/types'
 import { Story } from 'catalog/example/story'
 import { Wiring } from 'catalog/example/wiring'
@@ -17,7 +17,7 @@ const narrated = { name: actions.narrate.verb, type: actions.narrate.finished }
 
 export class Narratives extends Widget {
   constructor(port: Port = {}) {
-    super(new HtmlContainer(narratives, port), [
+    super(new HtmlContainer({ name: 'element', type: [narratives] }, port), [
       { child: Label, port: { input: story } },
       { child: Story, port: { input: narrative, trigger: narrated } },
       { child: Label, port: { input: wiring } },

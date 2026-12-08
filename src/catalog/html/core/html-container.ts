@@ -3,11 +3,12 @@ import { eachRelation } from 'core/resource'
 import { Port, Trigger, TypePart } from 'core/types'
 
 const node = (part: TypePart): HTMLElement => {
-  const el = document.createElement(part.name)
-  const children = Array.isArray(part.type) ? part.type : []
+  const [tag] = part.type as TypePart[]
+  const el = document.createElement(tag.name)
+  const children = Array.isArray(tag.type) ? tag.type : []
   children.forEach((child) => {
-    if (Array.isArray(child.type)) el.append(node(child))
-    else if (child.name === 'text') el.append(child.type)
+    if (Array.isArray(child.type)) return
+    if (child.name === 'text') el.append(child.type)
     else if (child.name === 'html') el.insertAdjacentHTML('beforeend', child.type)
     else el.setAttribute(child.name, child.type)
   })
@@ -23,9 +24,9 @@ const node = (part: TypePart): HTMLElement => {
 export class HtmlContainer extends Mother {
   public readonly element: HTMLElement
 
-  constructor(place: HTMLElement | TypePart, port: Port = {}) {
+  constructor(place: TypePart, port: Port = {}) {
     super(port)
-    this.element = place instanceof HTMLElement ? place : node(place)
+    this.element = node(place)
     this.bindRelations()
   }
 

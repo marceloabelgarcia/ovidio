@@ -9,7 +9,7 @@ const load = { name: actions.load.verb, type: actions.load.verb }
 
 export class GetExample extends Widget {
   constructor(port: Port = {}) {
-    super(new MasterContainer(example, port), [
+    super(new MasterContainer({ name: 'element', type: [example] }, port), [
       { child: Get, port: { input: address, trigger: load } },
       { child: Get, port: { input: zip, trigger: load } },
     ], port)

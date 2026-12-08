@@ -16,7 +16,7 @@ const sqrt = { name: actions.sqrt.verb, type: actions.sqrt.verb }
 
 export class SqrtExample extends Widget {
   constructor(port: Port = {}) {
-    super(new MasterContainer(example, port), [
+    super(new MasterContainer({ name: 'element', type: [example] }, port), [
       { child: Get, port: { input: x, trigger: load, relations: [{ trigger: sqrt, triggers: [loaded] }] } },
       { child: Sqrt, port: { input: root, trigger: sqrt } },
     ], port)

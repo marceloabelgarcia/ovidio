@@ -3,9 +3,11 @@ import { Port, Trigger, TypePart } from 'core/types'
 
 const btn: TypePart = { name: 'class', type: 'btn btn-primary' }
 
+const button: TypePart = { name: 'button', type: [btn] }
+
 export class ButtonContainer extends HtmlContainer {
   constructor(port: Port = {}) {
-    super({ name: 'button', type: [btn] }, port)
+    super({ name: 'element', type: [button] }, port)
   }
 
   /** Escucha la acción del DOM y la cuenta conjugada: el click pasó → 'released'. El jefe la traduce. */

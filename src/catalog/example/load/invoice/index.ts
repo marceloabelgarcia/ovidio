@@ -13,7 +13,7 @@ const multiply = { name: actions.multiply.verb, type: actions.multiply.verb }
 
 export class InvoiceExample extends Widget {
   constructor(port: Port = {}) {
-    super(new MasterContainer(example, port), [
+    super(new MasterContainer({ name: 'element', type: [example] }, port), [
       { child: Get, port: { input: price, trigger: load, relations: [{ trigger: multiply, triggers: [loaded] }] } },
       { child: Get, port: { input: rate, trigger: load, relations: [{ trigger: multiply, triggers: [loaded] }] } },
       { child: Invoice, port: { trigger: multiply } },

@@ -2,16 +2,16 @@ import { Port, TypePart } from 'core/types'
 import { Widget } from 'core/widget'
 import { HtmlContainer } from 'catalog/html/core/html-container'
 import { actions as html } from 'catalog/html/core/types'
-import { Button } from 'catalog/html/ui/button'
+import { Button } from 'catalog/html/widget/button'
 import { Doors, RouterContainer, type Page } from 'catalog/html/navigation'
 import { actions as http } from 'catalog/services/core/types'
 import { example } from 'catalog/example/types'
 import * as map from 'catalog/example/map'
-import { ButtonExample } from 'catalog/html/ui/button/example'
-import { DisplayExample } from 'catalog/html/ui/display/example'
-import { TextExample } from 'catalog/html/ui/text/example'
-import { HtmlExample } from 'catalog/html/ui/html/example'
-import { LabelExample } from 'catalog/html/ui/label/example'
+import { ButtonExample } from 'catalog/html/widget/button/example'
+import { DisplayExample } from 'catalog/html/widget/display/example'
+import { TextExample } from 'catalog/html/widget/text/example'
+import { HtmlExample } from 'catalog/html/widget/html/example'
+import { LabelExample } from 'catalog/html/widget/label/example'
 import { CardDemo } from 'catalog/html/example/card'
 import { TellExample } from 'catalog/html/example/tell'
 import { WaitExample } from 'catalog/html/example/wait'
@@ -32,7 +32,7 @@ const run: Port = { input: label, relations: [{ trigger: load, triggers: [releas
 
 class FieldsetPage extends Widget {
   constructor(port: Port = {}) {
-    super(new HtmlContainer(example, port), [
+    super(new HtmlContainer({ name: 'element', type: [example] }, port), [
       { child: Button, port: run },
       { child: FieldsetExample, port: { trigger: load } },
     ], port)
@@ -41,7 +41,7 @@ class FieldsetPage extends Widget {
 
 class ListPage extends Widget {
   constructor(port: Port = {}) {
-    super(new HtmlContainer(example, port), [
+    super(new HtmlContainer({ name: 'element', type: [example] }, port), [
       { child: Button, port: run },
       { child: ListExample, port: { trigger: load } },
     ], port)
@@ -50,7 +50,7 @@ class ListPage extends Widget {
 
 class GetPage extends Widget {
   constructor(port: Port = {}) {
-    super(new HtmlContainer(example, port), [
+    super(new HtmlContainer({ name: 'element', type: [example] }, port), [
       { child: Button, port: run },
       { child: GetExample, port: { trigger: load } },
     ], port)
@@ -59,7 +59,7 @@ class GetPage extends Widget {
 
 class ShopPage extends Widget {
   constructor(port: Port = {}) {
-    super(new HtmlContainer(example, port), [
+    super(new HtmlContainer({ name: 'element', type: [example] }, port), [
       { child: Button, port: run },
       { child: ShopExample, port: { trigger: load } },
     ], port)
@@ -68,7 +68,7 @@ class ShopPage extends Widget {
 
 class SqrtPage extends Widget {
   constructor(port: Port = {}) {
-    super(new HtmlContainer(example, port), [
+    super(new HtmlContainer({ name: 'element', type: [example] }, port), [
       { child: Button, port: run },
       { child: SqrtExample, port: { trigger: load } },
     ], port)
@@ -77,7 +77,7 @@ class SqrtPage extends Widget {
 
 class InvoicePage extends Widget {
   constructor(port: Port = {}) {
-    super(new HtmlContainer(example, port), [
+    super(new HtmlContainer({ name: 'element', type: [example] }, port), [
       { child: Button, port: run },
       { child: InvoiceExample, port: { trigger: load } },
     ], port)

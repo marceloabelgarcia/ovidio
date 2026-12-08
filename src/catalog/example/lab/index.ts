@@ -1,9 +1,9 @@
 import { Port, TypePart } from 'core/types'
 import { Widget } from 'core/widget'
-import { AppContainer } from 'catalog/html/ux/app/app/container'
+import { AppContainer } from 'catalog/html/containers/app'
 import { HtmlContainer } from 'catalog/html/core/html-container'
 import { Breadcrumb, RouterContainer, type Page } from 'catalog/html/navigation'
-import { Modal } from 'catalog/html/ui/modal'
+import { Modal } from 'catalog/html/widget/modal'
 import { actions as http, error } from 'catalog/services/core/types'
 import { Index } from 'catalog/example/layout/basic'
 import { home, root } from 'catalog/example/map'
@@ -24,7 +24,7 @@ class Lab extends Widget {
 
 class Screen extends Widget {
   constructor(port: Port = {}) {
-    super(new HtmlContainer(lab, port), [
+    super(new HtmlContainer({ name: 'element', type: [lab] }, port), [
       { child: Breadcrumb, port: { input: root } },
       { child: Lab },
     ], port)

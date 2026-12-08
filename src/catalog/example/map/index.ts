@@ -1,30 +1,30 @@
 import type { Route } from 'catalog/html/navigation'
 
-export const buttonRoute: Route = { name: '/home/html/ui/button', type: [
+export const buttonRoute: Route = { name: '/home/html/widget/button', type: [
   { name: '🔘', type: 'icon' },
   { name: 'Button', type: 'label' },
   { name: 'A Button with a Label; the click tells released', type: 'description' },
 ] }
 
-export const displayRoute: Route = { name: '/home/html/ui/display', type: [
+export const displayRoute: Route = { name: '/home/html/widget/display', type: [
   { name: '🖥', type: 'icon' },
   { name: 'Display', type: 'label' },
   { name: 'A View of the TypePart that arrives by port', type: 'description' },
 ] }
 
-export const textRoute: Route = { name: '/home/html/ui/text', type: [
+export const textRoute: Route = { name: '/home/html/widget/text', type: [
   { name: '🔤', type: 'icon' },
   { name: 'Text', type: 'label' },
   { name: 'A View of a text', type: 'description' },
 ] }
 
-export const htmlRoute: Route = { name: '/home/html/ui/html', type: [
+export const htmlRoute: Route = { name: '/home/html/widget/html', type: [
   { name: '🏷', type: 'icon' },
   { name: 'Html', type: 'label' },
   { name: 'A View of a clean html', type: 'description' },
 ] }
 
-export const labelRoute: Route = { name: '/home/html/ui/label', type: [
+export const labelRoute: Route = { name: '/home/html/widget/label', type: [
   { name: '🔖', type: 'icon' },
   { name: 'Label', type: 'label' },
   { name: 'A View of a label', type: 'description' },
@@ -54,13 +54,13 @@ export const formRoute: Route = { name: '/home/html/form', type: [
   { name: 'A button and inputs that follow each other on change', type: 'description' },
 ] }
 
-export const fieldsetRoute: Route = { name: '/home/html/ui/fieldset', type: [
+export const fieldsetRoute: Route = { name: '/home/html/widget/fieldset', type: [
   { name: '🗂', type: 'icon' },
   { name: 'Fieldset', type: 'label' },
   { name: 'An address loaded by Get, shown and editable', type: 'description' },
 ] }
 
-export const listRoute: Route = { name: '/home/html/ui/list', type: [
+export const listRoute: Route = { name: '/home/html/widget/list', type: [
   { name: '📋', type: 'icon' },
   { name: 'List', type: 'label' },
   { name: 'Addresses loaded by Get, a fieldset for each one', type: 'description' },

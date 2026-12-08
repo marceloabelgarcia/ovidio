@@ -2,7 +2,7 @@ import { Port, TypePart } from 'core/types'
 import { noun } from 'core/resource'
 import { Widget } from 'core/widget'
 import { HtmlContainer } from 'catalog/html/core/html-container'
-import { Label } from 'catalog/html/ui/label'
+import { Label } from 'catalog/html/widget/label'
 import { Doors, Nav } from 'catalog/html/navigation'
 
 const basic: TypePart = { name: 'div', type: [
@@ -22,25 +22,25 @@ const signature: TypePart = { name: 'footer', type: 'label' }
 
 class Header extends Widget {
   constructor(port: Port = {}) {
-    super(new HtmlContainer(header, port), [{ child: Nav, port: { input: noun(port) } }], port)
+    super(new HtmlContainer({ name: 'element', type: [header] }, port), [{ child: Nav, port: { input: noun(port) } }], port)
   }
 }
 
 class Main extends Widget {
   constructor(port: Port = {}) {
-    super(new HtmlContainer(main, port), [{ child: Doors, port: { input: noun(port) } }], port)
+    super(new HtmlContainer({ name: 'element', type: [main] }, port), [{ child: Doors, port: { input: noun(port) } }], port)
   }
 }
 
 class Footer extends Widget {
   constructor(port: Port = {}) {
-    super(new HtmlContainer(footer, port), [{ child: Label, port: { input: signature } }], port)
+    super(new HtmlContainer({ name: 'element', type: [footer] }, port), [{ child: Label, port: { input: signature } }], port)
   }
 }
 
 export class Index extends Widget {
   constructor(port: Port = {}) {
-    super(new HtmlContainer(basic, port), [
+    super(new HtmlContainer({ name: 'element', type: [basic] }, port), [
       { child: Header, port: { input: noun(port) } },
       { child: Main, port: { input: noun(port) } },
       { child: Footer },

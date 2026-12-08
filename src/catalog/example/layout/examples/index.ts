@@ -21,19 +21,19 @@ const narrated = { name: actions.narrate.verb, type: actions.narrate.finished }
 
 export class Sidebar extends Widget {
   constructor(port: Port = {}) {
-    super(new HtmlContainer(sidebar, port), [{ child: Nav, port: { input: noun(port) } }], port)
+    super(new HtmlContainer({ name: 'element', type: [sidebar] }, port), [{ child: Nav, port: { input: noun(port) } }], port)
   }
 }
 
 export class Sidepanel extends Widget {
   constructor(port: Port = {}) {
-    super(new HtmlContainer(sidepanel, port), [{ child: Narratives, port: { trigger: narrated } }], port)
+    super(new HtmlContainer({ name: 'element', type: [sidepanel] }, port), [{ child: Narratives, port: { trigger: narrated } }], port)
   }
 }
 
 export class Examples extends Widget {
   constructor(port: Port = {}) {
-    super(new HtmlContainer(examples, port), [
+    super(new HtmlContainer({ name: 'element', type: [examples] }, port), [
       { child: Sidebar, port: { input: noun(port) } },
       { child: Pages },
       { child: Sidepanel, port: { trigger: narrated } },

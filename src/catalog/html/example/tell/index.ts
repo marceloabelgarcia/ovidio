@@ -1,8 +1,8 @@
 import { Port, TypePart } from 'core/types'
 import { Widget } from 'core/widget'
 import { actions, sensing } from 'catalog/html/core/types'
-import { Button } from 'catalog/html/ui/button'
-import { Input } from 'catalog/html/ui/input'
+import { Button } from 'catalog/html/widget/button'
+import { Input } from 'catalog/html/widget/input'
 import { MasterContainer } from 'catalog/example/master/container'
 import { name } from 'catalog/example/types'
 
@@ -14,7 +14,7 @@ const press: TypePart = { name: 'Press', type: 'label' }
 
 export class TellExample extends Widget {
   constructor(port: Port = {}) {
-    super(new MasterContainer(content), [
+    super(new MasterContainer({ name: 'element', type: [content] }), [
       { child: Button, port: sensing({ input: press }, actions.click) },
       { child: Input, port: { input: name } },
     ], port)
