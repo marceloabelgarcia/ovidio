@@ -1,7 +1,7 @@
-import { Output, Port, Resource, Trigger } from './types'
-import type { Widget } from './widget'
-import { signal, triggerKey } from './resource'
-import { Matrix } from './matrix'
+import { Output, Port, Resource, Trigger } from '../types'
+import type { Widget } from '../widget'
+import { signal, triggerKey } from '../resource'
+import { Matrix } from '../matrix'
 
 export type Child = {
   child: new (port?: Port) => Widget

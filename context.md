@@ -12,6 +12,10 @@ el código es siempre en ingles
 Los TypePart siempre se definen en un nivel padre con hijos, sin nietos
 
 orden del catálogo
-html/core/primitive: las primitivas
-html/widget: los widgets
-html/containers: los containers que no son primitivas
+html -> catalogo de niveles con responsabilidad html
+html/core -> core de responsabilidad html
+html/core/primitives ->
+contenedores que cruzan la frontera con html, y sirven de contenedores para los widgets
+html/containers: -> contenedores con un nivel de recursividad, exclusivos en responsabilidad
+html/widgets: -> los widgets que se componente con un contenedor, ya sea primitive o de containers
+
