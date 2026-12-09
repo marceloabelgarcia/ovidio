@@ -4,7 +4,7 @@ import { MasterContainer } from 'catalog/example/master/container'
 import { example } from 'catalog/example/types'
 import { Log } from 'catalog/html/widgets/log'
 import { Button, HtmlButton, released } from './'
-import { BoxContainer, BoxContainer2 } from 'catalog/html/containers/box'
+import { BoxContainer } from 'catalog/html/containers/box'
 
  const submit: Action = {
   verb: 'submit',
@@ -95,7 +95,7 @@ const logsPort: Port = {
 
 class Logs extends Widget {
   constructor(port: Port = {}) {
-    super(new BoxContainer2(port), [
+    super(new BoxContainer(port), [
       {
         child: Log, port: {
           input: target,

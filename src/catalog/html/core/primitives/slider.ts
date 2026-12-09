@@ -1,6 +1,6 @@
 import { Trigger, Output, Port, TypePart } from 'core/types'
 import { noun } from 'core/resource'
-import { HtmlContainer } from 'catalog/html/core/html-container'
+import { HtmlBreakdown } from 'catalog/html/core/html-container'
 
 const range: TypePart = { name: 'input', type: [
   { name: 'type', type: 'range' },
@@ -11,7 +11,7 @@ const range: TypePart = { name: 'input', type: [
  * <input type="range"> de daisyUI: capta un número en un rango. Su caja guarda un number.
  * El TypePart no dice el rango: queda el del navegador (0 a 100).
  */
-export class SliderContainer extends HtmlContainer {
+export class SliderContainer extends HtmlBreakdown {
   readonly name: string
 
   constructor(port: Port = {}) {

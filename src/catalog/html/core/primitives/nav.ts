@@ -1,4 +1,4 @@
-import { HtmlContainer } from 'catalog/html/core/html-container'
+import { HtmlBreakdown } from 'catalog/html/core/html-container'
 import { Port, TypePart } from 'core/types'
 
 const nav: TypePart = { name: 'nav', type: [
@@ -9,7 +9,7 @@ const nav: TypePart = { name: 'nav', type: [
  * <nav> con aspecto de pestañas: su clase dice cómo se ven sus hijos, sin tocarlos.
  * La actual se marca por lo que el hijo dice en HTML (`aria-current="page"`).
  */
-export class NavContainer extends HtmlContainer {
+export class NavContainer extends HtmlBreakdown {
   constructor(port: Port = {}) {
     super({ name: 'element', type: [nav] }, port)
   }

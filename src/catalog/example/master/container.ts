@@ -1,9 +1,9 @@
-import { HtmlContainer } from 'catalog/html/core/html-container'
+import { HtmlBreakdown } from 'catalog/html/core/html-container'
 import { actions, narrative } from 'catalog/example/types'
 import { Output } from 'core/types'
 import type { Widget } from 'core/widget'
 
-export class MasterContainer extends HtmlContainer {
+export class MasterContainer extends HtmlBreakdown {
   receive(output: Output, from: Widget | null = null): void {
     this.listen('receive', output, from)
     super.receive(output, from)

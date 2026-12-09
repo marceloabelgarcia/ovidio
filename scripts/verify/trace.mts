@@ -9,7 +9,7 @@
 // Si el orden del catálogo mueve html-container, hay que actualizar su import.
 import { Widget } from '../../src/core/widget'
 import { Mother } from '../../src/core/mother'
-import { HtmlContainer } from '../../src/catalog/html/core/html-container'
+import { HtmlBreakdown } from '../../src/catalog/html/core/html-container'
 import { triggerKey } from '../../src/core/resource'
 import type { Port, Output, Action, TriggerRelation, TypePart, Trigger } from '../../src/core/types'
 
@@ -44,7 +44,7 @@ type FakeEl = { fire: (() => void)[] }
 const fakeEl = (): FakeEl => ({ fire: [] })
 const fire = (m: Mother) => ((m as HtmlContainer).element as unknown as FakeEl).fire.forEach((f) => f())
 /** Imita ButtonContainer: hereda el bindRelations real de HtmlContainer; el sensor cuenta conjugado. */
-class BtnMother extends HtmlContainer {
+class BtnMother extends HtmlBreakdown {
   constructor(port: Port) { super(fakeEl() as unknown as Text, port) }
   protected sense(action: Action): void {
     trace.push(`  dom-bind ${action.verb}`)
@@ -52,7 +52,7 @@ class BtnMother extends HtmlContainer {
   }
 }
 /** Imita InputContainer: escribe la caja y la cuenta conjugada; execute copia si es su tipo. */
-class InMother extends HtmlContainer {
+class InMother extends HtmlBreakdown {
   value = ''
   constructor(public name: string, port: Port) { super(fakeEl() as unknown as Text, port) }
   protected sense(action: Action): void {

@@ -1,4 +1,4 @@
-import { HtmlContainer } from 'catalog/html/core/html-container'
+import { HtmlBreakdown } from 'catalog/html/core/html-container'
 import { Output, Port, TypePart } from 'core/types'
 
 const dialog: TypePart = { name: 'dialog', type: [
@@ -11,7 +11,7 @@ const dialog: TypePart = { name: 'dialog', type: [
  * bloquea el resto de la página. Se abre cuando su widget recibe una orden.
  * El backdrop de daisyUI es suyo: es cómo se cierra al tocar afuera. Lo de adentro son sus hijos.
  */
-export class DialogContainer extends HtmlContainer {
+export class DialogContainer extends HtmlBreakdown {
   constructor(port: Port = {}) {
     super({ name: 'element', type: [dialog] }, port)
   }

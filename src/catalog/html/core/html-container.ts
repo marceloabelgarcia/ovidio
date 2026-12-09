@@ -26,13 +26,57 @@ const tag = (contract: TypePart, choices: TypePart[]): TypePart => {
   return { name: chosen?.name ?? '', type: [...parts(chosen), ...attributes] }
 }
 
+
+export class HtmlContainer extends Mother {
+  public readonly element: HTMLElement
+
+  constructor(place: TypePart, port: Port = {}) {
+    super(port)
+    const shape = tag(place, parts(noun(port)))
+    this.element = document.createElement(shape.name)
+    parts(shape).forEach((part) => {
+      if (!Array.isArray(part.type)) this.leaf(part)
+    })
+    this.bindRelations()
+  }
+
+  append(child: Mother): void {
+    if (!(child instanceof HtmlContainer)) return
+    this.element.appendChild(child.element)
+  }
+
+  protected leaf(part: TypePart): void {
+    const value = String(part.type)
+    if (part.name === 'text') this.element.append(value)
+    else if (part.name === 'html') this.element.insertAdjacentHTML('beforeend', value)
+    else this.element.setAttribute(part.name, value)
+  }
+
+  protected bindRelations(): void {
+    const sensed = new Set<string>()
+    eachRelation(this.port, (source) => {
+      if (sensed.has(source.name)) return
+      sensed.add(source.name)
+      this.sense(source)
+    })
+  }
+
+  protected sense(_trigger: Trigger): void {}
+}
+
+
+
+
+
+
+
 /**
  * Mother HTML: ella misma es el host (element + append).
  * Es también la frontera entre mundos: sus sensores capturan lo que pasa en el HTML
  * (teclado, mouse, pantalla…) y lo cuentan como gramática con `emit` (entra a la cadena
  * como hecho); sus `execute` lo proyectan de vuelta al HTML (sale como acción).
  */
-export class HtmlContainer extends BreakdownMother {
+export class HtmlBreakdown extends BreakdownMother {
   public readonly element: HTMLElement
 
   constructor(place: TypePart, port: Port = {}) {
@@ -44,12 +88,12 @@ export class HtmlContainer extends BreakdownMother {
   }
 
   append(child: Mother): void {
-    if (!(child instanceof HtmlContainer)) return
+    if (!(child instanceof HtmlBreakdown)) return
     this.element.appendChild(child.element)
   }
 
   protected branch(part: TypePart): Mother {
-    return new HtmlContainer(part)
+    return new HtmlBreakdown(part)
   }
 
   protected leaf(part: TypePart): void {

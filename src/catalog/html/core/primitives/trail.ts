@@ -1,4 +1,4 @@
-import { HtmlContainer } from 'catalog/html/core/html-container'
+import { HtmlBreakdown } from 'catalog/html/core/html-container'
 import type { Children } from 'core/mother'
 import type { Widget } from 'core/widget'
 import { Port, TypePart } from 'core/types'
@@ -6,7 +6,7 @@ import { noun } from 'core/resource'
 
 const ul: TypePart = { name: 'ul', type: [] }
 
-export class TrailContainer extends HtmlContainer {
+export class TrailContainer extends HtmlBreakdown {
   private readonly path = location.pathname.replace(/\/$/, '') || '/'
 
   constructor(port: Port = {}) {

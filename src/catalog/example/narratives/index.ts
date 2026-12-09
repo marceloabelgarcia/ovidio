@@ -1,6 +1,6 @@
 import { Port, TypePart } from 'core/types'
 import { Widget } from 'core/widget'
-import { HtmlContainer } from 'catalog/html/core/html-container'
+import { HtmlBreakdown } from 'catalog/html/core/html-container'
 import { Label } from 'catalog/html/widget/label'
 import { actions, narrative } from 'catalog/example/types'
 import { Story } from 'catalog/example/story'
