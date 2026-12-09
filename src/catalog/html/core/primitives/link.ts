@@ -1,4 +1,4 @@
-import { HtmlBreakdown } from 'catalog/html/core/html-container'
+import { HtmlContainer } from 'catalog/html/core/html-container'
 import { Port, TypePart } from 'core/types'
 import { noun } from 'core/resource'
 
@@ -7,7 +7,7 @@ import { noun } from 'core/resource'
  * Lee su realidad, la URL, como RouterContainer: si es la página actual lo dice en HTML
  * (`aria-current`). Cómo se ve lo decide su padre.
  */
-export class LinkContainer extends HtmlBreakdown {
+export class LinkContainer extends HtmlContainer {
   constructor(port: Port = {}) {
     const part = noun(port)
     const path = location.pathname.replace(/\/$/, '') || '/'

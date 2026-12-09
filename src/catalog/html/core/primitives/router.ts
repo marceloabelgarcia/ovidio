@@ -1,4 +1,4 @@
-import { HtmlBreakdown } from 'catalog/html/core/html-container'
+import { HtmlContainer } from 'catalog/html/core/html-container'
 import type { Children } from 'core/mother'
 import type { Widget } from 'core/widget'
 import { Port, TypePart } from 'core/types'
@@ -14,7 +14,7 @@ const contents: TypePart = { name: 'div', type: [
  * Sin coincidencia no se monta nada. Navegar = cargar otra URL (no hay desmontar).
  * No es una señal: en la construcción, la realidad (la URL) decide la forma de la cadena.
  */
-export class RouterContainer extends HtmlBreakdown {
+export class RouterContainer extends HtmlContainer {
   private readonly path = location.pathname.replace(/\/$/, '') || '/'
 
   constructor(port: Port = {}) {

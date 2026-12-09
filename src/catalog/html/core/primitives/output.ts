@@ -1,4 +1,4 @@
-import { HtmlBreakdown } from 'catalog/html/core/html-container'
+import { HtmlContainer } from 'catalog/html/core/html-container'
 import { Output, Port, TypePart } from 'core/types'
 import { noun } from 'core/resource'
 
@@ -11,7 +11,7 @@ const show = (el: HTMLElement, content?: unknown): void => {
 }
 
 /** <output>: muestra el valor de su sustantivo; lo que llegue de otro tipo no lo toca. */
-export class OutputContainer extends HtmlBreakdown {
+export class OutputContainer extends HtmlContainer {
   /** El tipo que muestra: el name de su sustantivo. */
   readonly name: string
 

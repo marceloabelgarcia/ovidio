@@ -1,4 +1,4 @@
-import { HtmlBreakdown } from 'catalog/html/core/html-container'
+import { HtmlContainer } from 'catalog/html/core/html-container'
 import { Port, TypePart } from 'core/types'
 
 const fieldset: TypePart = { name: 'fieldset', type: [
@@ -6,7 +6,7 @@ const fieldset: TypePart = { name: 'fieldset', type: [
 ] }
 
 /** <fieldset> con su <legend> = el name del TypePart. */
-export class FieldsetContainer extends HtmlBreakdown {
+export class FieldsetContainer extends HtmlContainer {
   constructor(port: Port = {}) {
     super({ name: 'element', type: [fieldset] }, port)
   }

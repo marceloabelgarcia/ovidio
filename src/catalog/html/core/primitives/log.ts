@@ -1,4 +1,4 @@
-import { HtmlBreakdown } from 'catalog/html/core/html-container'
+import { HtmlContainer } from 'catalog/html/core/html-container'
 import { noun } from 'core/resource'
 import { Output, Port, TypePart } from 'core/types'
 
@@ -15,7 +15,7 @@ const ol: TypePart = { name: 'ol', type: [
   { name: 'class', type: 'font-mono text-xs flex flex-col gap-0.5 min-h-10 p-2 border border-dashed border-neutral-400' },
 ] }
 
-export class LogContainer extends HtmlBreakdown {
+export class LogContainer extends HtmlContainer {
   readonly name: string
 
   constructor(port: Port = {}) {

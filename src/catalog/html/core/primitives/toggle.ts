@@ -1,6 +1,6 @@
 import { Trigger, Output, Port, TypePart } from 'core/types'
 import { noun } from 'core/resource'
-import { HtmlBreakdown } from 'catalog/html/core/html-container'
+import { HtmlContainer } from 'catalog/html/core/html-container'
 
 const checkbox: TypePart = { name: 'input', type: [
   { name: 'type', type: 'checkbox' },
@@ -8,7 +8,7 @@ const checkbox: TypePart = { name: 'input', type: [
 ] }
 
 /** <input type="checkbox"> de daisyUI: capta un sí o un no. Su caja guarda un boolean. */
-export class ToggleContainer extends HtmlBreakdown {
+export class ToggleContainer extends HtmlContainer {
   readonly name: string
 
   constructor(port: Port = {}) {

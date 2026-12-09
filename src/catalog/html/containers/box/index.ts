@@ -1,4 +1,4 @@
-import { HtmlContainer, HtmlBreakdown } from 'catalog/html/core/html-container'
+import { HtmlContainer } from 'catalog/html/core/html-container'
 import { viewPort } from 'catalog/html/core/primitives/view';
 import { Port, TypePart } from 'core/types'
 
@@ -10,7 +10,7 @@ export const boxPort: TypePart = {
     type: [flexCol, flexRow]
 }
 
-export class BoxContainer extends HtmlBreakdown {
+export class BoxContainer extends HtmlContainer {
     constructor(port: Port = {}) {
         super(
             {

@@ -1,4 +1,4 @@
-import { HtmlContainer, HtmlBreakdown } from 'catalog/html/core/html-container'
+import { HtmlContainer } from 'catalog/html/core/html-container'
 import { div, html, span, text } from 'catalog/html/core/type-part'
 import { Port, TypePart } from 'core/types'
 
@@ -9,7 +9,7 @@ export const viewPort: TypePart = {
   type: [div, span]
 }
 
-export class ViewContainer extends HtmlBreakdown {
+export class ViewContainer extends HtmlContainer {
   constructor(port: Port = {}, ...slots: TypePart[]) {
     super({
       name: 'view-container',

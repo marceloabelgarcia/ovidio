@@ -1,9 +1,9 @@
-import { HtmlBreakdown, HtmlContainer } from 'catalog/html/core/html-container'
+import { HtmlContainer } from 'catalog/html/core/html-container'
 import { button } from 'catalog/html/core/type-part'
 import { Port, Trigger } from 'core/types'
 
 
-export class ButtonContainer extends HtmlBreakdown {
+export class ButtonContainer extends HtmlContainer {
   constructor(port: Port = {}) {
     super(
       { name: 'element', 

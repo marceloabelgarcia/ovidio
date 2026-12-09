@@ -1,7 +1,7 @@
 import { Port, TypePart } from 'core/types'
 import { Widget } from 'core/widget'
 import { AppContainer } from 'catalog/html/containers/app'
-import { HtmlBreakdown } from 'catalog/html/core/html-container'
+import { HtmlContainer } from 'catalog/html/core/html-container'
 import { Breadcrumb, RouterContainer, type Page } from 'catalog/html/navigation'
 import { Modal } from 'catalog/html/widget/modal'
 import { actions as http, error } from 'catalog/services/core/types'

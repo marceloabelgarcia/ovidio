@@ -1,7 +1,7 @@
 import { Port, TypePart } from 'core/types'
 import { noun } from 'core/resource'
 import { Widget } from 'core/widget'
-import { HtmlBreakdown } from 'catalog/html/core/html-container'
+import { HtmlContainer } from 'catalog/html/core/html-container'
 import { TrailContainer } from 'catalog/html/containers/trail'
 import { Link } from 'catalog/html/widget/link'
 

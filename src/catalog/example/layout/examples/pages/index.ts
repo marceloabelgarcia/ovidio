@@ -1,6 +1,6 @@
 import { Port, TypePart } from 'core/types'
 import { Widget } from 'core/widget'
-import { HtmlBreakdown } from 'catalog/html/core/html-container'
+import { HtmlContainer } from 'catalog/html/core/html-container'
 import { actions as html } from 'catalog/html/core/types'
 import { Button } from 'catalog/html/widget/button'
 import { Doors, RouterContainer, type Page } from 'catalog/html/navigation'

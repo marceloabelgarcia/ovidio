@@ -1,8 +1,8 @@
 import { Port, Trigger, Output, TypePart } from 'core/types'
 import { noun } from 'core/resource'
-import { HtmlBreakdown } from 'catalog/html/core/html-container'
+import { HtmlContainer } from 'catalog/html/core/html-container'
 
-export class InputContainer extends HtmlBreakdown {
+export class InputContainer extends HtmlContainer {
   readonly name: string
 
   constructor(port: Port = {}) {
