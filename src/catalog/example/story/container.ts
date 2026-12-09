@@ -9,8 +9,8 @@ const name = (widget?: Widget | null): string => widget?.constructor.name ?? '-'
 
 const causes = (widget: Widget, told: Trigger): Trigger[] => {
   const found: Trigger[] = []
-  eachRelation(widget.port, (source, relation) => {
-    if (triggerKey(relation.trigger) === triggerKey(told)) found.push(source)
+  eachRelation(widget.port, (source, sentence) => {
+    if (triggerKey(sentence) === triggerKey(told)) found.push(source)
   })
   return found
 }

@@ -13,11 +13,12 @@ export const root: TypePart = { name: 'root', type: [x] }
 const load = { name: http.load.verb, type: http.load.verb }
 const loaded = { name: http.load.verb, type: http.load.finished }
 const sqrt = { name: actions.sqrt.verb, type: actions.sqrt.verb }
+const sqrtWhenLoaded = { name: sqrt.name, type: [loaded] }
 
 export class SqrtExample extends Widget {
   constructor(port: Port = {}) {
     super(new MasterContainer({ name: 'element', type: [example] }, port), [
-      { child: Get, port: { input: x, trigger: load, relations: [{ trigger: sqrt, triggers: [loaded] }] } },
+      { child: Get, port: { input: x, trigger: load, relations: { name: 'relation', type: [sqrtWhenLoaded] } } },
       { child: Sqrt, port: { input: root, trigger: sqrt } },
     ], port)
   }

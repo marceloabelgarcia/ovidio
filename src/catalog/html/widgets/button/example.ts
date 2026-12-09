@@ -23,25 +23,53 @@ export const nothing: Trigger = {
   type: 'nothing'
 }
 
-const examplePort: Port = {
-  input: {
-    name: 'user',
-    type: 'Guardar'
-  },
-  relations: [
-    {
-      trigger: nothing,
-      triggers: [released]
-    }
-  ]
-}
-
-const relation: TypePart = {
+const relations2: TypePart = {
   name: 'relation',
   type: [
     {
       name: 'nothing',
       type: [released]
+    }
+  ]
+}
+
+const examplePort: Port = {
+  input: {
+    name: 'user',
+    type: 'Guardar'
+  },
+  relations: relations2
+}
+
+const submitWhenReleased: TypePart = {
+  name: order.name,
+  type: [released]
+}
+
+
+
+const change: TypePart = { name: 'change', type: 'verb' }
+const changed: TypePart = { name: 'changed', type: 'finished' }
+const changing: TypePart = { name: 'changing', type: 'progress' }
+
+
+const change2: TypePart = {
+  name: 'user',
+  type: [
+    change,
+    changing,
+    changed
+  ]
+}
+
+ 
+
+const trigger2: TypePart = {
+  name: 'trigger',
+  type: [
+    {
+      name: 'show',
+      type: [changed]
     }
   ]
 }
@@ -52,10 +80,7 @@ const strongPort: Port = {
     name: 'user',
     type: 'Hola <strong>mundo</strong>, <em>Guardar</em>'
   },
-  relations: [{
-    trigger: order,
-    triggers: [released]
-  }]
+  relations: { name: 'relation', type: [submitWhenReleased] }
 }
 
 const target: TypePart = {

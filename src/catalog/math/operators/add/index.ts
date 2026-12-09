@@ -7,7 +7,9 @@ import { actions, numeric } from 'catalog/math/core/types'
 export class Add extends Widget {
   constructor(port: Port = {}) {
     const added = { name: actions.add.verb, type: actions.add.finished }
-    const own: Port = { ...port, relations: [{ trigger: added, triggers: [added] }, ...(port.relations ?? [])] }
+    const identity = { name: actions.add.finished, type: [added] }
+    const relations = Array.isArray(port.relations?.type) ? port.relations.type : []
+    const own: Port = { ...port, relations: { name: 'relation', type: [identity, ...relations] } }
     super(new MathContainer(numeric, own), [], own)
     const name = noun(port)?.name
     if (name) this.set(name, undefined)

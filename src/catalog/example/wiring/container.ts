@@ -20,8 +20,8 @@ export class WiringContainer extends LogContainer {
     course.push(woken.length ? `wakes ${woken.map(name).join(', ')}` : 'nobody waits')
     if (call === 'receive') {
       const exits: Trigger[] = []
-      eachRelation(level.port, (source, relation) => {
-        if (triggerKey(source) === key) exits.push(relation.trigger)
+      eachRelation(level.port, (source, sentence) => {
+        if (triggerKey(source) === key) exits.push(sentence)
       })
       if (exits.length) course.push(`${name(level)} tells ${exits.map(triggerKey).join(', ')}`)
       else if (level.parent) course.push('up')

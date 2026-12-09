@@ -10,12 +10,13 @@ import { Invoice, price, rate } from 'catalog/math/equations/invoice'
 const load = { name: http.load.verb, type: http.load.verb }
 const loaded = { name: http.load.verb, type: http.load.finished }
 const multiply = { name: actions.multiply.verb, type: actions.multiply.verb }
+const multiplyWhenLoaded = { name: multiply.name, type: [loaded] }
 
 export class InvoiceExample extends Widget {
   constructor(port: Port = {}) {
     super(new MasterContainer({ name: 'element', type: [example] }, port), [
-      { child: Get, port: { input: price, trigger: load, relations: [{ trigger: multiply, triggers: [loaded] }] } },
-      { child: Get, port: { input: rate, trigger: load, relations: [{ trigger: multiply, triggers: [loaded] }] } },
+      { child: Get, port: { input: price, trigger: load, relations: { name: 'relation', type: [multiplyWhenLoaded] } } },
+      { child: Get, port: { input: rate, trigger: load, relations: { name: 'relation', type: [multiplyWhenLoaded] } } },
       { child: Invoice, port: { trigger: multiply } },
     ], port)
   }

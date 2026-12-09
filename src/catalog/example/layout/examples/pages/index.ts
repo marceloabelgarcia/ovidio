@@ -28,7 +28,9 @@ const label: TypePart = { name: 'run', type: 'label' }
 const released = { name: html.click.verb, type: html.click.finished }
 const load = { name: http.load.verb, type: http.load.verb }
 
-const run: Port = { input: label, relations: [{ trigger: load, triggers: [released] }] }
+const loadWhenReleased = { name: load.name, type: [released] }
+
+const run: Port = { input: label, relations: { name: 'relation', type: [loadWhenReleased] } }
 
 class FieldsetPage extends Widget {
   constructor(port: Port = {}) {

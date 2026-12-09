@@ -39,9 +39,9 @@ export class Widget {
 
       // el encargo: cuándo molestarlo (lo que llega) y con qué frase lo cuenta (sus relations)
       const entrusted: [string, Trigger][] = []
-      eachRelation(port, (source, relation) => {
+      eachRelation(port, (source, sentence) => {
         const key = triggerKey(source)
-        if (key) entrusted.push([key, relation.trigger])
+        if (key) entrusted.push([key, sentence])
       })
       // el cableado del nivel llega armado al lugar: sus obreros + su encargo
       mother.wire(this.children, entrusted)
