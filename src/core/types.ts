@@ -34,7 +34,7 @@ export const childDancing: sentence = { name: 'child', type: [dancing] }
 export type Port = {
     input?: TypePart
     relations?: TypePart
-    trigger?: Trigger
+    trigger?: TypePart
 }
 
 export type Event = {

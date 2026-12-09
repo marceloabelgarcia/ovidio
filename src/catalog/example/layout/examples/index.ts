@@ -18,6 +18,7 @@ const sidepanel: TypePart = { name: 'aside', type: [
 ] }
 
 const narrated = { name: actions.narrate.verb, type: actions.narrate.finished }
+const showWhenNarrated = { name: 'show', type: [narrated] }
 
 export class Sidebar extends Widget {
   constructor(port: Port = {}) {
@@ -27,7 +28,7 @@ export class Sidebar extends Widget {
 
 export class Sidepanel extends Widget {
   constructor(port: Port = {}) {
-    super(new HtmlContainer({ name: 'element', type: [sidepanel] }, port), [{ child: Narratives, port: { trigger: narrated } }], port)
+    super(new HtmlContainer({ name: 'element', type: [sidepanel] }, port), [{ child: Narratives, port: { trigger: { name: 'trigger', type: [showWhenNarrated] } } }], port)
   }
 }
 
@@ -36,7 +37,7 @@ export class Examples extends Widget {
     super(new HtmlContainer({ name: 'element', type: [examples] }, port), [
       { child: Sidebar, port: { input: noun(port) } },
       { child: Pages },
-      { child: Sidepanel, port: { trigger: narrated } },
+      { child: Sidepanel, port: { trigger: { name: 'trigger', type: [showWhenNarrated] } } },
     ], port)
   }
 }

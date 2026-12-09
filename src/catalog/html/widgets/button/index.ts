@@ -23,14 +23,20 @@ export const clicked: TypePart = {
   type: [released]
 }
 
+export const relations: TypePart = 
+  { 
+    name: 'relation', 
+    type: [clicked] 
+  }
+
 export const buttonPort = {
   input: text,
-  relations: { name: 'relation', type: [clicked] }
+  relations
 } satisfies Port
 
 export const htmlButtonPort = {
   input: html,
-  relations: { name: 'relation', type: [clicked] }
+  relations
 } satisfies Port
 
 

@@ -30,6 +30,9 @@ const broken: TypePart = { name: '500', type: [
 const load = { name: actions.load.verb, type: actions.load.verb }
 const loaded = { name: actions.load.verb, type: actions.load.finished }
 const failed = { name: actions.fail.verb, type: actions.fail.finished }
+const loadWhenLoad = { name: load.name, type: [load] }
+const replyWhenLoaded = { name: 'reply', type: [loaded] }
+const replyWhenFailed = { name: 'reply', type: [failed] }
 
 export class Products extends Widget {
   constructor(port: Port = {}) {
@@ -41,8 +44,8 @@ export class Products extends Widget {
 export class ProductsRoute extends Widget {
   constructor(port: Port = {}) {
     super(new RequestContainer(port), [
-      { child: Products, port: { input: products, trigger: load } },
-      { child: Reply, port: { input: products, trigger: loaded } },
+      { child: Products, port: { input: products, trigger: { name: 'trigger', type: [loadWhenLoad] } } },
+      { child: Reply, port: { input: products, trigger: { name: 'trigger', type: [replyWhenLoaded] } } },
     ], port)
   }
 }
@@ -63,9 +66,9 @@ export class Broken extends Widget {
 export class WordsRoute extends Widget {
   constructor(port: Port = {}) {
     super(new RequestContainer(port), [
-      { child: Words, port: { input: words, trigger: load } },
-      { child: Reply, port: { input: words, trigger: loaded } },
-      { child: Broken, port: { input: error, trigger: failed } },
+      { child: Words, port: { input: words, trigger: { name: 'trigger', type: [loadWhenLoad] } } },
+      { child: Reply, port: { input: words, trigger: { name: 'trigger', type: [replyWhenLoaded] } } },
+      { child: Broken, port: { input: error, trigger: { name: 'trigger', type: [replyWhenFailed] } } },
     ], port)
   }
 }

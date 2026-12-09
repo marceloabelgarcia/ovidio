@@ -14,14 +14,15 @@ const story: TypePart = { name: 'story', type: 'label' }
 const wiring: TypePart = { name: 'wiring', type: 'label' }
 
 const narrated = { name: actions.narrate.verb, type: actions.narrate.finished }
+const showWhenNarrated = { name: 'show', type: [narrated] }
 
 export class Narratives extends Widget {
   constructor(port: Port = {}) {
     super(new HtmlContainer({ name: 'element', type: [narratives] }, port), [
       { child: Label, port: { input: story } },
-      { child: Story, port: { input: narrative, trigger: narrated } },
+      { child: Story, port: { input: narrative, trigger: { name: 'trigger', type: [showWhenNarrated] } } },
       { child: Label, port: { input: wiring } },
-      { child: Wiring, port: { input: narrative, trigger: narrated } },
+      { child: Wiring, port: { input: narrative, trigger: { name: 'trigger', type: [showWhenNarrated] } } },
     ], port)
   }
 }

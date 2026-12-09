@@ -11,6 +11,7 @@ const shop: TypePart = { name: productsRoute.name, type: [
 ] }
 
 const load = { name: actions.load.verb, type: actions.load.verb }
+const loadWhenLoad = { name: load.name, type: [load] }
 
 export class Products extends Widget {
   constructor(port: Port = {}) {
@@ -22,7 +23,7 @@ export class Products extends Widget {
 export class ShopExample extends Widget {
   constructor(port: Port = {}) {
     super(new MasterContainer({ name: 'element', type: [example] }, port), [
-      { child: Products, port: { input: products, trigger: load } },
+      { child: Products, port: { input: products, trigger: { name: 'trigger', type: [loadWhenLoad] } } },
     ], port)
   }
 }

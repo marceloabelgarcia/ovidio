@@ -13,13 +13,15 @@ export const invoice: TypePart = { name: 'invoice', type: [price, rate, tax, tot
 
 const multiply = { name: actions.multiply.verb, type: actions.multiply.verb }
 const multiplied = { name: actions.multiply.verb, type: actions.multiply.finished }
+const multiplyWhenMultiply = { name: actions.multiply.verb, type: [multiply] }
+const addWhenMultiplied = { name: actions.add.verb, type: [multiplied] }
 
 export class Invoice extends Widget {
   constructor(port: Port = {}) {
     const own: Port = { ...port, input: invoice }
     super(new MathContainer(numeric, own), [
-      { child: Multiply, port: { input: tax, trigger: multiply } },
-      { child: Add, port: { input: total, trigger: multiplied } },
+      { child: Multiply, port: { input: tax, trigger: { name: 'trigger', type: [multiplyWhenMultiply] } } },
+      { child: Add, port: { input: total, trigger: { name: 'trigger', type: [addWhenMultiplied] } } },
     ], own)
   }
 }

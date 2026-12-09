@@ -1,6 +1,6 @@
 import { LogContainer } from 'catalog/html/containers/log'
 import type { Heard } from 'catalog/example/types'
-import { eachRelation, triggerKey } from 'core/resource'
+import { eachRelation, eachTrigger, triggerKey } from 'core/resource'
 import { Output, Trigger } from 'core/types'
 import type { Mother } from 'core/mother'
 import type { Widget } from 'core/widget'
@@ -16,7 +16,11 @@ export class WiringContainer extends LogContainer {
     const verb = call === 'distribute' ? 'orders' : !from ? 'emits' : from === output.event.target ? 'tells' : 'passes'
     const course = [`${subject} ${verb} ${key}`]
     if (!level) return course.join(' · ')
-    const woken = level.children.filter((child) => child !== from && triggerKey(child.port.trigger) === key)
+    const woken = level.children.filter((child) => {
+      const keys: (string | undefined)[] = []
+      eachTrigger(child.port, (source) => keys.push(triggerKey(source)))
+      return child !== from && keys.includes(key)
+    })
     course.push(woken.length ? `wakes ${woken.map(name).join(', ')}` : 'nobody waits')
     if (call === 'receive') {
       const exits: Trigger[] = []

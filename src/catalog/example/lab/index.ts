@@ -13,6 +13,9 @@ const lab: TypePart = { name: 'div', type: [
   { name: 'class', type: 'flex flex-col gap-2 p-2 min-h-screen' },
 ] }
 
+const failed = { name: http.fail.verb, type: http.fail.finished }
+const openWhenFailed = { name: 'open', type: [failed] }
+
 class Lab extends Widget {
   constructor(port: Port = {}) {
     super(new RouterContainer(port), [
@@ -35,7 +38,7 @@ export class LabApp extends Widget {
   constructor(port: Port = {}) {
     super(new AppContainer(port), [
       { child: Screen },
-      { child: Modal, port: { input: error, trigger: { name: http.fail.verb, type: http.fail.finished } } },
+      { child: Modal, port: { input: error, trigger: { name: 'trigger', type: [openWhenFailed] } } },
     ], port)
   }
 }

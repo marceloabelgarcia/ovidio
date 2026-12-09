@@ -16,13 +16,15 @@ export class EditableFieldset extends Breakdown {
 
 const load = { name: http.load.verb, type: http.load.verb }
 const loaded = { name: http.load.verb, type: http.load.finished }
+const loadWhenLoad = { name: load.name, type: [load] }
+const showWhenLoaded = { name: 'show', type: [loaded] }
 
 export class FieldsetExample extends Widget {
   constructor(port: Port = {}) {
     super(new MasterContainer({ name: 'element', type: [example] }, port), [
-      { child: Get, port: { input: address, trigger: load } },
-      { child: Fieldset, port: { input: address, trigger: loaded } },
-      { child: EditableFieldset, port: { input: address, trigger: loaded } },
+      { child: Get, port: { input: address, trigger: { name: 'trigger', type: [loadWhenLoad] } } },
+      { child: Fieldset, port: { input: address, trigger: { name: 'trigger', type: [showWhenLoaded] } } },
+      { child: EditableFieldset, port: { input: address, trigger: { name: 'trigger', type: [showWhenLoaded] } } },
     ], port)
   }
 }

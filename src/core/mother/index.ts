@@ -1,6 +1,6 @@
 import { Output, Port, Resource, Trigger } from '../types'
 import type { Widget } from '../widget'
-import { signal, triggerKey } from '../resource'
+import { eachTrigger, signal, triggerKey } from '../resource'
 import { Matrix } from '../matrix'
 
 export type Child = {
@@ -50,8 +50,10 @@ export abstract class Mother {
   wire(children: Widget[], entrusted: Iterable<[string, Trigger]>): void {
     const waiting: [string, Widget][] = []
     for (const child of children) {
-      const key = triggerKey(child.port?.trigger)
-      if (key) waiting.push([key, child])
+      eachTrigger(child.port, (source) => {
+        const key = triggerKey(source)
+        if (key) waiting.push([key, child])
+      })
     }
     this.matrix = new Matrix(waiting, entrusted)
   }

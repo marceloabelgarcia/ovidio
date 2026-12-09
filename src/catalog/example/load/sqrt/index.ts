@@ -14,12 +14,14 @@ const load = { name: http.load.verb, type: http.load.verb }
 const loaded = { name: http.load.verb, type: http.load.finished }
 const sqrt = { name: actions.sqrt.verb, type: actions.sqrt.verb }
 const sqrtWhenLoaded = { name: sqrt.name, type: [loaded] }
+const loadWhenLoad = { name: load.name, type: [load] }
+const sqrtWhenSqrt = { name: sqrt.name, type: [sqrt] }
 
 export class SqrtExample extends Widget {
   constructor(port: Port = {}) {
     super(new MasterContainer({ name: 'element', type: [example] }, port), [
-      { child: Get, port: { input: x, trigger: load, relations: { name: 'relation', type: [sqrtWhenLoaded] } } },
-      { child: Sqrt, port: { input: root, trigger: sqrt } },
+      { child: Get, port: { input: x, trigger: { name: 'trigger', type: [loadWhenLoad] }, relations: { name: 'relation', type: [sqrtWhenLoaded] } } },
+      { child: Sqrt, port: { input: root, trigger: { name: 'trigger', type: [sqrtWhenSqrt] } } },
     ], port)
   }
 }

@@ -29,6 +29,7 @@ const released = { name: html.click.verb, type: html.click.finished }
 const load = { name: http.load.verb, type: http.load.verb }
 
 const loadWhenReleased = { name: load.name, type: [released] }
+const loadWhenLoad = { name: load.name, type: [load] }
 
 const run: Port = { input: label, relations: { name: 'relation', type: [loadWhenReleased] } }
 
@@ -36,7 +37,7 @@ class FieldsetPage extends Widget {
   constructor(port: Port = {}) {
     super(new HtmlContainer({ name: 'element', type: [example] }, port), [
       { child: Button, port: run },
-      { child: FieldsetExample, port: { trigger: load } },
+      { child: FieldsetExample, port: { trigger: { name: 'trigger', type: [loadWhenLoad] } } },
     ], port)
   }
 }
@@ -45,7 +46,7 @@ class ListPage extends Widget {
   constructor(port: Port = {}) {
     super(new HtmlContainer({ name: 'element', type: [example] }, port), [
       { child: Button, port: run },
-      { child: ListExample, port: { trigger: load } },
+      { child: ListExample, port: { trigger: { name: 'trigger', type: [loadWhenLoad] } } },
     ], port)
   }
 }
@@ -54,7 +55,7 @@ class GetPage extends Widget {
   constructor(port: Port = {}) {
     super(new HtmlContainer({ name: 'element', type: [example] }, port), [
       { child: Button, port: run },
-      { child: GetExample, port: { trigger: load } },
+      { child: GetExample, port: { trigger: { name: 'trigger', type: [loadWhenLoad] } } },
     ], port)
   }
 }
@@ -63,7 +64,7 @@ class ShopPage extends Widget {
   constructor(port: Port = {}) {
     super(new HtmlContainer({ name: 'element', type: [example] }, port), [
       { child: Button, port: run },
-      { child: ShopExample, port: { trigger: load } },
+      { child: ShopExample, port: { trigger: { name: 'trigger', type: [loadWhenLoad] } } },
     ], port)
   }
 }
@@ -72,7 +73,7 @@ class SqrtPage extends Widget {
   constructor(port: Port = {}) {
     super(new HtmlContainer({ name: 'element', type: [example] }, port), [
       { child: Button, port: run },
-      { child: SqrtExample, port: { trigger: load } },
+      { child: SqrtExample, port: { trigger: { name: 'trigger', type: [loadWhenLoad] } } },
     ], port)
   }
 }
@@ -81,7 +82,7 @@ class InvoicePage extends Widget {
   constructor(port: Port = {}) {
     super(new HtmlContainer({ name: 'element', type: [example] }, port), [
       { child: Button, port: run },
-      { child: InvoiceExample, port: { trigger: load } },
+      { child: InvoiceExample, port: { trigger: { name: 'trigger', type: [loadWhenLoad] } } },
     ], port)
   }
 }

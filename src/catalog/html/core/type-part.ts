@@ -4,13 +4,13 @@ import { TypePart } from 'core/types'
 export const string = 'string'
 
 export const text: TypePart = {
-  name: 'text',
-  type: string
+    name: 'text',
+    type: string
 }
 
 export const html: TypePart = {
-  name: 'html',
-  type: string
+    name: 'html',
+    type: string
 }
 
 export const div: TypePart = {
@@ -24,15 +24,8 @@ export const span: TypePart = {
 }
 
 
-export const button: TypePart = {
-    name: 'button',
-    type: [
-        {
-            name: 'class',
-            type: 'button'
-        }
-    ]
-}
+export const button: TypePart =
+    { name: 'button', type: [{ name: 'class', type: 'btn btn-primary' }] }
 
 export const input: TypePart = {
     name: 'input',

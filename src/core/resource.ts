@@ -20,19 +20,29 @@ export const signal = (trigger: Trigger, target: unknown, resource?: Resource): 
 /** El sustantivo del port: su `input`, siempre un TypePart. Un port sin input no tiene sustantivo. */
 export const noun = (port?: Port): TypePart | undefined => port?.input
 
+const eachWord = (
+  part: TypePart | undefined,
+  fn: (source: Trigger, word: Trigger) => void,
+): void => {
+  const words = part?.type
+  if (!Array.isArray(words)) return
+  for (const word of words) {
+    if (!Array.isArray(word.type)) continue
+    const said = { name: word.name, type: word.name }
+    for (const source of word.type) fn(source, said)
+  }
+}
+
 /** Recorre port.relations: cada fuente que escucha (acción + forma), con la relation que la traduce. */
 export const eachRelation = (
   port: Port,
   fn: (source: Trigger, sentence: Trigger) => void,
-): void => {
-  const relations = port.relations?.type
-  if (!Array.isArray(relations)) return
-  for (const relation of relations) {
-    if (!Array.isArray(relation.type)) continue
-    const sentence = { name: relation.name, type: relation.name }
-    for (const source of relation.type) fn(source, sentence)
-  }
-}
+): void => eachWord(port.relations, fn)
+
+export const eachTrigger = (
+  port: Port,
+  fn: (source: Trigger, action: Trigger) => void,
+): void => eachWord(port.trigger, fn)
 
 /**
  * Memoria de referencias por tipo (no valores): la fuente vive en la primitiva.
