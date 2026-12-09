@@ -18,12 +18,3 @@ export class ViewContainer extends HtmlContainer {
   }
 }
 
-export class ViewContainer2 extends HtmlContainer {
-  constructor(port: Port = {}, ...slots: TypePart[]) {
-    super({
-      name: 'view-container',
-      type: [viewPort, text, html, ...slots]
-    }, port)
-  }
-}
-

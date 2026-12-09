@@ -22,15 +22,5 @@ export class BoxContainer extends HtmlContainer {
 }
 
 
-export class BoxContainer2 extends HtmlContainer {
-    constructor(port: Port = {}) {
-        super(
-            {
-                name: 'box-container',
-                type: [viewPort, boxPort]
-            }
-            , port)
-    }
-}
 
 
