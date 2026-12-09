@@ -16,6 +16,7 @@ export class ButtonContainer extends HtmlContainer {
     el.addEventListener(trigger.name, ($event) => {
       // pendiente (etapa catálogos): el valor es un elemento del DOM, la realidad viajando
       // dentro de la cadena; y 'button' no es un TypePart
+
       this.emit(trigger, { type: 'button', value: $event.target })
     })
   }

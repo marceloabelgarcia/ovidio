@@ -1,5 +1,5 @@
 import { HtmlContainer } from 'catalog/html/core/html-container'
-import { div, span, text } from 'catalog/html/core/type-part'
+import { div, html, span, text } from 'catalog/html/core/type-part'
 import { Port, TypePart } from 'core/types'
 
 
@@ -13,7 +13,7 @@ export class ViewContainer extends HtmlContainer {
   constructor(port: Port = {}) {
     super({
       name: 'view-container',
-      type: [viewPort, text]
+      type: [viewPort, text, html]
     }, port)
   }
 }

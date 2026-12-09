@@ -8,6 +8,11 @@ export const text: TypePart = {
   type: string
 }
 
+export const html: TypePart = {
+  name: 'html',
+  type: string
+}
+
 export const div: TypePart = {
     name: 'div',
     type: []

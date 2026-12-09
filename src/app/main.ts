@@ -1,5 +1,12 @@
 import './style.css'
-import { LabApp } from 'catalog/example/lab'
+import { Widget } from 'core/widget'
+import { AppContainer } from 'catalog/html/core/primitives/app'
+import { ButtonExample } from 'catalog/html/widgets/button/example'
+import { TextExample } from 'catalog/html/widgets/text/example'
+import { HtmlExample } from 'catalog/html/widgets/html/example'
 
-// la raíz es cerrada: #app lo pone AppContainer y la ruta la decide RouterContainer
-new LabApp()
+new Widget(new AppContainer(), [
+  { child: TextExample },
+  { child: HtmlExample },
+  { child: ButtonExample },
+])

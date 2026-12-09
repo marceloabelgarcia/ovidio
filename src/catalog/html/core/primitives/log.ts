@@ -32,6 +32,6 @@ export class LogContainer extends HtmlContainer {
   }
 
   protected line(output: Output): string {
-    return text(output.resource?.value)
+    return text(output.event.trigger)
   }
 }
