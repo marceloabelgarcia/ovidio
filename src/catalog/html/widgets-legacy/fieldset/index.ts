@@ -1,6 +1,6 @@
 import { Breakdown } from 'core/breakdown'
-import { Output } from 'catalog/html/widget/output'
-import { FieldsetContainer } from 'catalog/html/containers/fieldset'
+import { Output } from 'catalog/html/widgets-legacy/output'
+import { FieldsetContainer } from 'catalog/html/core/primitives/fieldset'
 
 /**
  * Desglose por TypePart en un <fieldset>. Cada nivel conoce solo sus partes directas (de a pares):

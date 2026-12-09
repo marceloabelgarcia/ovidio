@@ -1,4 +1,4 @@
-import { LogContainer } from 'catalog/html/containers/log'
+import { LogContainer } from 'catalog/html/core/primitives/log'
 import type { Heard } from 'catalog/example/types'
 import { eachRelation, eachTrigger, triggerKey } from 'core/resource'
 import { Output, Trigger } from 'core/types'

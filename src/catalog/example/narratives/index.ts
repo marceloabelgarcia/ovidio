@@ -1,7 +1,7 @@
 import { Port, TypePart } from 'core/types'
 import { Widget } from 'core/widget'
 import { HtmlContainer } from 'catalog/html/core/html-container'
-import { Label } from 'catalog/html/widget/label'
+import { Label } from 'catalog/html/widgets-legacy/label'
 import { actions, narrative } from 'catalog/example/types'
 import { Story } from 'catalog/example/story'
 import { Wiring } from 'catalog/example/wiring'

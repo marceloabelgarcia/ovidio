@@ -2,8 +2,8 @@ import { Port } from 'core/types'
 import { noun } from 'core/resource'
 import type { Children } from 'core/mother'
 import { Widget } from 'core/widget'
-import { Label } from 'catalog/html/widget/label'
-import { LinkContainer } from 'catalog/html/containers/link'
+import { Label } from 'catalog/html/widgets-legacy/label'
+import { LinkContainer } from 'catalog/html/core/primitives/link'
 
 /**
  * Experimento: control de navegación. Su sustantivo es una ruta.

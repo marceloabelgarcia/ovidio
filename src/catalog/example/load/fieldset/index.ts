@@ -5,9 +5,9 @@ import { address, example } from 'catalog/example/types'
 import { MasterContainer } from 'catalog/example/master/container'
 import { actions as http } from 'catalog/services/core/types'
 import { Get } from 'catalog/services/fetch/get'
-import { Fieldset } from 'catalog/html/widget/fieldset'
-import { Input } from 'catalog/html/widget/input'
-import { FieldsetContainer } from 'catalog/html/containers/fieldset'
+import { Fieldset } from 'catalog/html/widgets-legacy/fieldset'
+import { Input } from 'catalog/html/widgets-legacy/input'
+import { FieldsetContainer } from 'catalog/html/core/primitives/fieldset'
 
 export class EditableFieldset extends Breakdown {
   static place = FieldsetContainer

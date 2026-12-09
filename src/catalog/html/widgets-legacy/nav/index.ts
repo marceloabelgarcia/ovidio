@@ -1,8 +1,8 @@
 import { Port } from 'core/types'
 import { noun } from 'core/resource'
 import { Widget } from 'core/widget'
-import { Link } from 'catalog/html/widget/link'
-import { NavContainer } from 'catalog/html/containers/nav'
+import { Link } from 'catalog/html/widgets-legacy/link'
+import { NavContainer } from 'catalog/html/core/primitives/nav'
 
 /**
  * Experimento: la navegación. Su sustantivo es la lista de rutas; cada parte que Link

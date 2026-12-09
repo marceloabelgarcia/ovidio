@@ -2,7 +2,7 @@ import { Port } from 'core/types'
 import { noun } from 'core/resource'
 import { Widget } from 'core/widget'
 import { actions } from 'catalog/html/core/types'
-import { InputContainer } from 'catalog/html/containers/input'
+import { InputContainer } from 'catalog/html/core/primitives/input'
 
 export class Input extends Widget {
   constructor(port: Port = {}) {

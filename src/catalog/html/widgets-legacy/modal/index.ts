@@ -1,11 +1,11 @@
 import { Port, TypePart } from 'core/types'
 import { Widget } from 'core/widget'
-import { DialogContainer } from 'catalog/html/containers/dialog'
-import { FormContainer } from 'catalog/html/containers/form'
+import { DialogContainer } from 'catalog/html/core/primitives/dialog'
+import { FormContainer } from 'catalog/html/core/primitives/form'
 import { HtmlContainer } from 'catalog/html/core/html-container'
-import { Button } from 'catalog/html/widget/button'
-import { Output } from 'catalog/html/widget/output'
-import { Label } from 'catalog/html/widget/label'
+import { Button } from 'catalog/html/widgets-legacy/button'
+import { Output } from 'catalog/html/widgets-legacy/output'
+import { Label } from 'catalog/html/widgets-legacy/label'
 
 /** El contenido del botón que cierra: el name como texto visible, como en los buttons de controls. */
 const close: TypePart = { name: 'Cerrar', type: 'label' }

@@ -4,7 +4,7 @@ import { example } from 'catalog/example/types'
 import { MasterContainer } from 'catalog/example/master/container'
 import { actions as http } from 'catalog/services/core/types'
 import { Get } from 'catalog/services/fetch/get'
-import { List } from 'catalog/html/widget/list'
+import { List } from 'catalog/html/widgets-legacy/list'
 import { addresses } from './types'
 
 const load = { name: http.load.verb, type: http.load.verb }

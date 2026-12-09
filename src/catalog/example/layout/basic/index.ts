@@ -2,7 +2,7 @@ import { Port, TypePart } from 'core/types'
 import { noun } from 'core/resource'
 import { Widget } from 'core/widget'
 import { HtmlContainer } from 'catalog/html/core/html-container'
-import { Label } from 'catalog/html/widget/label'
+import { Label } from 'catalog/html/widgets-legacy/label'
 import { Doors, Nav } from 'catalog/html/navigation'
 
 const basic: TypePart = { name: 'div', type: [

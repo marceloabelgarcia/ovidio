@@ -2,8 +2,8 @@ import { Port, TypePart } from 'core/types'
 import { noun } from 'core/resource'
 import { Widget } from 'core/widget'
 import { HtmlContainer } from 'catalog/html/core/html-container'
-import { LinkContainer } from 'catalog/html/containers/link'
-import { Label } from 'catalog/html/widget/label'
+import { LinkContainer } from 'catalog/html/core/primitives/link'
+import { Label } from 'catalog/html/widgets-legacy/label'
 
 const doors: TypePart = { name: 'div', type: [
   { name: 'class', type: 'flex flex-col gap-3 w-full max-w-xl p-3 *:flex *:items-center *:gap-4 *:p-4 *:rounded-box *:bg-base-100 *:shadow-sm *:hover:shadow-md [&>a>span]:text-4xl [&>a>span]:w-12 [&>a>span]:text-center' },

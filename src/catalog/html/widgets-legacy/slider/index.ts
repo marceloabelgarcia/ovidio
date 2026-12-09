@@ -2,7 +2,7 @@ import { Port } from 'core/types'
 import { noun } from 'core/resource'
 import { Widget } from 'core/widget'
 import { actions, sensing } from 'catalog/html/core/types'
-import { SliderContainer } from 'catalog/html/containers/slider'
+import { SliderContainer } from 'catalog/html/core/primitives/slider'
 
 /** Experimento: control que capta un número en un rango (el mismo dato que Input number, otro gesto). */
 export class Slider extends Widget {

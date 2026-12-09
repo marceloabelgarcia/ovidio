@@ -2,7 +2,7 @@ import { Output, Port, TypePart } from 'core/types'
 import { noun } from 'core/resource'
 import { Widget } from 'core/widget'
 import { HtmlContainer } from 'catalog/html/core/html-container'
-import { Fieldset } from 'catalog/html/widget/fieldset'
+import { Fieldset } from 'catalog/html/widgets-legacy/fieldset'
 
 const column: TypePart = { name: 'div', type: [
   { name: 'class', type: 'flex flex-col gap-2' },
