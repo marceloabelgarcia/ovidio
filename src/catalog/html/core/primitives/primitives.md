@@ -10,11 +10,11 @@ Revisado contra context.md: el orden de las realidades, la frase de una primitiv
 | view | aloja | ninguno, es estructura | Box, solo su contrato | sana. La clase `ViewContainer` no la usa nadie |
 | inner | inner | ninguno, es contenido | Text, Html, las opciones de Radio | sana |
 | button | aloja (Text o Html) | trigger de nacimiento | Button, HtmlButton | sana. Le sobran un comentario y un `console.log` |
-| field | hoja: termina el árbol | almacén: string, number | Input | sana. `append` abierto; `execute` sin probar |
-| toggle | hoja: termina el árbol | almacén: boolean | Toggle | sana. `append` abierto; `execute` sin probar; el nombre está pendiente |
+| field | hoja: termina el árbol | almacén: string, number | Input | sana. `execute` sin probar |
+| toggle | hoja: termina el árbol | almacén: boolean | Toggle | sana. `execute` sin probar; el nombre está pendiente |
 | radio | inner: las opciones | almacén: un string elegido de una lista | Radio | sana. `execute` sin probar |
 | fieldset | aloja | ninguno, es estructura | solo legacy | forma nueva, pero ningún ejemplo nuevo la prueba |
-| app | base: cuelga el árbol en `#app` | ninguno | `main.ts` | vieja: tag a mano, comentario, error en castellano |
+| app | base: cuelga el árbol en `#app` | ninguno | `main.ts` | sana |
 | log | hoja | execute | Log, en todos los ejemplos | vieja. Por ahora es una herramienta |
 
 "Sana" quiere decir tres cosas:
@@ -95,7 +95,6 @@ Lo que no es parejo:
 **Repetidas o que chocan:**
 - `click` está dos veces: en `html/core/types` y en `widgets/button`, con los mismos valores. El código nuevo no usa `actions.click`.
 - `text` nombra dos cosas: un TypePart en `type-part` y una función de formato en `log.ts`.
-- `div` está definido otra vez, a mano, en `app.ts`.
 - Varios atributos del input van escritos como literales: `'type'` (en field, toggle y radio), `'name'` y `'value'` (en radio) y `'class'` (en log y en `example`). A `type-part` le falta la palabra del atributo `type` del input.
 - `label` vive en `radio.ts`. Si otra primitiva lo necesita, sube a `type-part`.
 - `element.type` es la lista de todos los tags, pero nadie la lee como lista: solo se usa `element.name`.
@@ -103,10 +102,8 @@ Lo que no es parejo:
 
 ## lo que no cierra con context.md
 
-- **Comentarios:** hay en `app.ts`, `button.ts` y `html/core/types.ts`. En `html-container.ts`, la clase legacy `HtmlBreakdown` también tiene.
-- **Código en inglés:** el error de `app.ts` está en castellano (`'#app no encontrado'`).
+- **Comentarios:** hay en `button.ts` y `html/core/types.ts`. En `html-container.ts`, la clase legacy `HtmlBreakdown` también tiene.
 - **Debug:** quedan `console.log` en `button.sense` y en `log.execute`.
-- **Un lugar no mezcla alojar con inner, y una hoja no aloja:** inner y radio cierran `append`, pero field y toggle no, aunque un input termina el árbol.
 - **El ejemplo es el inner del catálogo, pero su lugar viene del árbol viejo:** todos los ejemplos nuevos se montan en `MasterContainer`, de `catalog/example/master`. Ese container emite `narrated` en cada `receive` y `distribute`.
 - **El contrato se hereda, la clase no:** Box hereda el contrato de view, pero extiende `HtmlContainer`. `ViewContainer` queda sin uso.
 
@@ -123,18 +120,17 @@ Lo que no es parejo:
 - `e911cff` y `872a21e`: radio. El grupo guarda el valor, las opciones son estructura, y el form queda para quien lo use.
 - `cb0dcbd`: sale `InputContainer`; lo reemplaza `FieldContainer`.
 - `1bc7d53`: `primitives-legacy`, con dialog, form, link, nav, output, panel, router, slider y trail.
+- `9060108`: app al contrato (`appElement`, `appContainer`); field y toggle cierran `append`, porque un input termina el árbol.
 
 ## pendientes
 
 En el orden que propongo:
 
-1. **app al contrato.** Es la raíz del árbol, y es chica.
-2. **Cerrar `append` en field y toggle.**
-3. **Que Input, Toggle y Radio exporten su vocabulario** (`changed`, su port), igual que Button.
-4. **Decidir qué son los hijos del sustantivo cuando hay una lista.** Esto también lo necesita select.
-5. **El lugar de los ejemplos:** que salga del catálogo nuevo (por ejemplo, un Box flex-col) en vez de `MasterContainer`.
-6. **Probar `execute`** con un ejemplo donde un hermano escriba la caja. Por ejemplo, que Cargar lleve un valor.
-7. **Limpiar:** los comentarios, los `console.log`, el error en castellano, el `click` repetido, el `text` que choca y la palabra del atributo `type`.
-8. **fieldset:** probarlo en un ejemplo nuevo, o hacerlo una elección de view, porque es estructura sin comportamiento.
-9. **select,** el siguiente del almacén.
-10. **log:** cuando deje de ser herramienta.
+1. **Que Input, Toggle y Radio exporten su vocabulario** (`changed`, su port), igual que Button.
+2. **Decidir qué son los hijos del sustantivo cuando hay una lista.** Esto también lo necesita select.
+3. **El lugar de los ejemplos:** que salga del catálogo nuevo (por ejemplo, un Box flex-col) en vez de `MasterContainer`.
+4. **Probar `execute`** con un ejemplo donde un hermano escriba la caja. Por ejemplo, que Cargar lleve un valor.
+5. **Limpiar:** los comentarios, los `console.log`, el `click` repetido, el `text` que choca y la palabra del atributo `type`.
+6. **fieldset:** probarlo en un ejemplo nuevo, o hacerlo una elección de view, porque es estructura sin comportamiento.
+7. **select,** el siguiente del almacén.
+8. **log:** cuando deje de ser herramienta.
