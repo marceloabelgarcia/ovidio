@@ -1,5 +1,5 @@
 import { HtmlContainer } from 'catalog/html/core/html-container'
-import { div, html, span, text } from 'catalog/html/core/type-part'
+import { div, span } from 'catalog/html/core/type-part'
 import { Port, TypePart } from 'core/types'
 
 
@@ -9,12 +9,13 @@ export const viewPort: TypePart = {
   type: [div, span]
 }
 
-export class ViewContainer extends HtmlContainer {
-  constructor(port: Port = {}, ...slots: TypePart[]) {
-    super({
-      name: 'view-container',
-      type: [viewPort, text, html, ...slots]
-    }, port)
-  }
+const viewContainer: TypePart = {
+  name: 'view-container',
+  type: [viewPort]
 }
 
+export class ViewContainer extends HtmlContainer {
+  constructor(port: Port = {}) {
+    super(viewContainer, port)
+  }
+}

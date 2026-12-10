@@ -46,10 +46,7 @@ export class HtmlContainer extends Mother {
   }
 
   protected leaf(part: TypePart): void {
-    const value = String(part.type)
-    if (part.name === 'text') this.element.append(value)
-    else if (part.name === 'html') this.element.insertAdjacentHTML('beforeend', value)
-    else this.element.setAttribute(part.name, value)
+    this.element.setAttribute(part.name, String(part.type))
   }
 
   protected bindRelations(): void {

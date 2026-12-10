@@ -19,3 +19,26 @@ contenedores que cruzan la frontera con html, y sirven de contenedores para los 
 html/containers: -> contenedores con un nivel de recursividad, exclusivos en responsabilidad
 html/widgets: -> los widgets que se componente con un contenedor, ya sea primitive o de containers
 
+orden de las realidades
+cada realidad (dom, node server, postgres, math...) se ordena igual, por niveles:
+base -> el container donde vive lo físico: el element, el http server, el pool, el engine
+aloja -> donde nace el runtime de los hijos: en dom es colgar un element dentro de otro, en node es nacer dentro del runtime del padre
+inner -> lo que el lugar lleva adentro, en el lenguaje de su frontera, y termina el árbol: text y html en dom, el body de una respuesta, el sql de un query
+un mismo lugar no mezcla alojar con inner
+
+la frase de una primitiva
+el sustantivo es quien hace la acción (en ui es el usuario)
+la primitiva ejecuta una acción, coherente con lo que significa, y la cuenta conjugada
+el container es lo físico donde sucede
+el port.input es lo que se carga, la caja
+el sensor conecta los dos mundos: del sensor hacia afuera es lo que sucede fuera del alcance del lenguaje del nivel (mother); hacia adentro se cuenta con el lenguaje conocido
+
+el contrato
+el contrato de un lugar define el alcance de su port
+nace en la primitiva, desde un lenguaje común del core de su frontera (html/core)
+los typepart se crean como primitivas y se combinan igual que containers y widgets: cada combinación da algo nuevo que se puede volver a combinar con otro contrato
+el contrato se va heredando, y cada nivel exporta su vocabulario con el tipado adecuado, para que quien lo importa tenga parte resuelta
+los widgets extienden el contrato con input, trigger y relations
+un widget es un nivel: el padre con sus hijos y la mother que los contiene, donde nació el runtime
+el example es el inner del catálogo: donde se manifiesta el caso de uso de esa combinación
+
