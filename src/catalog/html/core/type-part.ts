@@ -53,16 +53,11 @@ export const fieldset = {
     ]
 } satisfies TypePart
 
-export const form = {
-    name: 'form',
-    type: []
-} satisfies TypePart
-
 
 export const element =
 {
     name: 'element',
-    type: [button, input, div, span, fieldset, form]
+    type: [button, input, div, span, fieldset]
 } satisfies TypePart
 
 
