@@ -1,13 +1,19 @@
 import { HtmlContainer } from 'catalog/html/core/html-container'
+import { element, fieldset } from 'catalog/html/core/type-part'
 import { Port, TypePart } from 'core/types'
 
-const fieldset: TypePart = { name: 'fieldset', type: [
-  { name: 'class', type: 'fieldset border border-base-300 border-green-500 rounded-box p-3' },
-] }
+export const fieldsetElement = {
+  name: element.name,
+  type: [fieldset]
+} satisfies TypePart
 
-/** <fieldset> con su <legend> = el name del TypePart. */
+export const fieldsetContainer = {
+  name: 'fieldset-container',
+  type: [fieldsetElement]
+} satisfies TypePart
+
 export class FieldsetContainer extends HtmlContainer {
   constructor(port: Port = {}) {
-    super({ name: 'element', type: [fieldset] }, port)
+    super(fieldsetContainer, port)
   }
 }

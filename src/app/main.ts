@@ -5,6 +5,7 @@ import { ButtonExample } from 'catalog/html/widgets/button/example'
 import { TextExample } from 'catalog/html/widgets/text/example'
 import { HtmlExample } from 'catalog/html/widgets/html/example'
 import { InputExample } from 'catalog/html/widgets/input/example'
+import { RadioExample } from 'catalog/html/widgets/radio/example'
 import { ToggleExample } from 'catalog/html/widgets/toggle/example'
 
 new Widget(new AppContainer(), [
@@ -12,5 +13,6 @@ new Widget(new AppContainer(), [
   { child: HtmlExample },
   { child: ButtonExample },
   { child: InputExample },
+  { child: RadioExample },
   { child: ToggleExample },
 ])

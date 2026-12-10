@@ -43,10 +43,26 @@ export const input = {
 } satisfies TypePart
 
 
+export const fieldset = {
+    name: 'fieldset',
+    type: [
+        {
+            name: className.name,
+            type: 'fieldset border border-base-300 border-green-500 rounded-box p-3'
+        }
+    ]
+} satisfies TypePart
+
+export const form = {
+    name: 'form',
+    type: []
+} satisfies TypePart
+
+
 export const element =
 {
     name: 'element',
-    type: [button, input, div, span]
+    type: [button, input, div, span, fieldset, form]
 } satisfies TypePart
 
 
