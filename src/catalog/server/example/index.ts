@@ -1,7 +1,8 @@
 import { Port, TypePart } from 'core/types'
 import { Widget } from 'core/widget'
 import { actions, error } from 'catalog/services/core/types'
-import { PostgresContainer } from 'catalog/postgres/core/postgres-container'
+import { DatabaseContainer } from 'catalog/postgres/core/primitives/database'
+import { QueryContainer } from 'catalog/postgres/core/primitives/query'
 import { ServerContainer } from 'catalog/server/core/server-container'
 import { RequestContainer } from 'catalog/server/request/container'
 import { MemoryContainer } from './memory/container'
@@ -17,11 +18,11 @@ const stock = [
   { id: 'p3', title: 'Yerba 1 kg', price: 320 },
 ]
 
-const faktori: TypePart = { name: 'FAKTORI_PG_URL', type: [
-  { name: 'query', type: `select word, embedding from words
+const faktori: TypePart = { name: 'FAKTORI_PG_URL', type: [] }
+
+const wordsQuery: TypePart = { name: 'query', type: `select word, embedding from words
     where model = 'text-embedding-3-small'
-      and word = any(select lower(trim(w)) from jsonb_array_elements_text(coalesce($1::jsonb -> 'word', '[]')) w)` },
-] }
+      and word = any(select lower(trim(w)) from jsonb_array_elements_text(coalesce($1::jsonb -> 'word', '[]')) w)` }
 
 const broken: TypePart = { name: '500', type: [
   { name: 'type', type: 'application/json' },
@@ -52,8 +53,16 @@ export class ProductsRoute extends Widget {
 
 export class Words extends Widget {
   constructor(port: Port = {}) {
-    super(new PostgresContainer(faktori, port), [], port)
+    super(new QueryContainer(wordsQuery, port), [], port)
     this.set(words.name, undefined)
+  }
+}
+
+export class Faktori extends Widget {
+  constructor(port: Port = {}) {
+    super(new DatabaseContainer(faktori, port), [
+      { child: Words, port: { input: words, trigger: { name: 'trigger', type: [loadWhenLoad] } } },
+    ], port)
   }
 }
 
@@ -66,7 +75,7 @@ export class Broken extends Widget {
 export class WordsRoute extends Widget {
   constructor(port: Port = {}) {
     super(new RequestContainer(port), [
-      { child: Words, port: { input: words, trigger: { name: 'trigger', type: [loadWhenLoad] } } },
+      { child: Faktori, port: { trigger: { name: 'trigger', type: [loadWhenLoad] } } },
       { child: Reply, port: { input: words, trigger: { name: 'trigger', type: [replyWhenLoaded] } } },
       { child: Broken, port: { input: error, trigger: { name: 'trigger', type: [replyWhenFailed] } } },
     ], port)
