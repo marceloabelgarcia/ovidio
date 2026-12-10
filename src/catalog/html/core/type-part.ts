@@ -3,49 +3,54 @@ import { TypePart } from 'core/types'
 
 export const string = 'string'
 
-export const text: TypePart = {
+export const text = {
     name: 'text',
     type: string
-}
+} satisfies TypePart
 
-export const html: TypePart = {
+export const html = {
     name: 'html',
     type: string
-}
+} satisfies TypePart
 
-export const div: TypePart = {
+export const className = {
+    name: 'class',
+    type: string
+} satisfies TypePart
+
+export const div = {
     name: 'div',
     type: []
-}
+} satisfies TypePart
 
-export const span: TypePart = {
+export const span = {
     name: 'span',
     type: []
-}
+} satisfies TypePart
 
 
-export const button: TypePart =
-    { name: 'button', type: [{ name: 'class', type: 'btn btn-primary' }] }
+export const button =
+    { name: 'button', type: [{ name: className.name, type: 'btn btn-primary' }] } satisfies TypePart
 
-export const input: TypePart = {
+export const input = {
     name: 'input',
     type: [
         {
-            name: 'class',
+            name: className.name,
             type: 'input'
         }
     ]
-}
+} satisfies TypePart
 
 
-export const element: TypePart =
+export const element =
 {
     name: 'element',
     type: [button, input, div, span]
-}
+} satisfies TypePart
 
 
-export const htmlContainer: TypePart = {
+export const htmlContainer = {
     name: 'container',
     type: [element]
-}
+} satisfies TypePart

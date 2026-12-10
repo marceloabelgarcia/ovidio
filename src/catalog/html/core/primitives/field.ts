@@ -1,0 +1,60 @@
+import { HtmlContainer } from 'catalog/html/core/html-container'
+import { element, input, string } from 'catalog/html/core/type-part'
+import { noun } from 'core/resource'
+import { Output, Port, Trigger, TypePart } from 'core/types'
+
+export const textType = { name: 'text', type: 'text' } satisfies TypePart
+export const numberType = { name: 'number', type: 'number' } satisfies TypePart
+
+export const fieldElement = {
+  name: element.name,
+  type: [input]
+} satisfies TypePart
+
+export const inputType = {
+  name: 'type',
+  type: [textType, numberType]
+} satisfies TypePart
+
+export const placeholder = {
+  name: 'placeholder',
+  type: string
+} satisfies TypePart
+
+export const fieldContainer = {
+  name: 'field-container',
+  type: [fieldElement, inputType, placeholder]
+} satisfies TypePart
+
+export class FieldContainer extends HtmlContainer {
+  readonly name: string
+
+  constructor(port: Port = {}) {
+    super(fieldContainer, port)
+    this.name = noun(port)?.name ?? ''
+  }
+
+  get value(): unknown {
+    const el = this.element as HTMLInputElement
+    if (el.type !== numberType.type) return el.value
+    return el.value === '' ? undefined : el.valueAsNumber
+  }
+
+  protected sense(trigger: Trigger): void {
+    const el = this.element as HTMLInputElement
+    el.addEventListener(trigger.name, () => {
+      const widget = this.widget
+      if (!widget) return
+      widget.set(this.name, this.value)
+      this.emit(trigger, widget.ref(this.name))
+    })
+  }
+
+  execute(output: Output): void {
+    const ref = output.resource
+    if (ref?.type !== this.name) return
+    const el = this.element as HTMLInputElement
+    el.value = ref.value == null ? '' : String(ref.value)
+    this.widget?.set(this.name, this.value)
+  }
+}

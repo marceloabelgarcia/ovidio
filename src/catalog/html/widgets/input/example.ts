@@ -5,6 +5,7 @@ import { example } from 'catalog/example/types'
 import { actions } from 'catalog/html/core/types'
 import { Log } from 'catalog/html/widgets/log'
 import { Input } from './'
+import { inputType, numberType, placeholder } from 'catalog/html/core/primitives/field'
 import { Button, released } from 'catalog/html/widgets/button'
 
 const change: Trigger = {
@@ -44,8 +45,8 @@ const examplePort: Port = {
   input: {
     name: 'quantity',
     type: [
-      { name: 'type', type: 'number' },
-      { name: 'placeholder', type: 'Cantidad' }
+      { name: inputType.name, type: numberType.name },
+      { name: placeholder.name, type: 'Cantidad' }
     ]
   },
   relations: { name: 'relation', type: [changed] },

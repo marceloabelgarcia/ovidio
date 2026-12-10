@@ -1,18 +1,18 @@
 import { HtmlContainer } from 'catalog/html/core/html-container'
-import { div, span } from 'catalog/html/core/type-part'
+import { div, element, span } from 'catalog/html/core/type-part'
 import { Port, TypePart } from 'core/types'
 
 
 
-export const viewElement: TypePart = {
-  name: 'element',
+export const viewElement = {
+  name: element.name,
   type: [div, span]
-}
+} satisfies TypePart
 
-const viewContainer: TypePart = {
+export const viewContainer = {
   name: 'view-container',
   type: [viewElement]
-}
+} satisfies TypePart
 
 export class ViewContainer extends HtmlContainer {
   constructor(port: Port = {}) {

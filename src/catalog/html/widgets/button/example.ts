@@ -4,7 +4,7 @@ import { MasterContainer } from 'catalog/example/master/container'
 import { example } from 'catalog/example/types'
 import { Log } from 'catalog/html/widgets/log'
 import { Button, HtmlButton, released } from './'
-import { BoxContainer } from 'catalog/html/containers/box'
+import { BoxContainer, boxClass, flexRow } from 'catalog/html/containers/box'
 
  const submit: Action = {
   verb: 'submit',
@@ -56,11 +56,6 @@ const strongPort: Port = {
   relations: { name: 'relation', type: [submitWhenReleased] }
 }
 
-const target: TypePart = {
-  name: 'button',
-  type: 'element'
-}
-
 const showWhenSubmit: TypePart = {
   name: 'show',
   type: [order]
@@ -72,8 +67,8 @@ const showWhenNothing: TypePart = {
 }
 
 const row: TypePart = {
-  name: 'class',
-  type: 'flex-row'
+  name: boxClass.name,
+  type: flexRow.name
 }
 
 const rowPort: Port = {
@@ -98,13 +93,11 @@ class Logs extends Widget {
     super(new BoxContainer(port), [
       {
         child: Log, port: {
-          input: target,
           trigger: { name: 'trigger', type: [showWhenSubmit, showWhenNothing] }
         }
       },
       {
         child: Log, port: {
-          input: target,
           trigger: { name: 'trigger', type: [showWhenNothing] }
         }
       },

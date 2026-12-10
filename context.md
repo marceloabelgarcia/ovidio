@@ -33,6 +33,14 @@ el container es lo físico donde sucede
 el port.input es lo que se carga, la caja
 el sensor conecta los dos mundos: del sensor hacia afuera es lo que sucede fuera del alcance del lenguaje del nivel (mother); hacia adentro se cuenta con el lenguaje conocido
 
+los tres cruces
+almacén -> el valor de lo físico va y viene de la caja (Boxes) -> en el port es input, que nombra la caja -> en html: field
+trigger -> la realidad entra a la cadena como hecho (teclado, mouse), relations lo traduce -> en el port es relations -> en html: button, un trigger de nacimiento
+execute -> la cadena sale a la realidad -> en el port es trigger, lo que el lugar espera -> en html: output, log
+el widget tiene los tres en su port porque es un nivel; cada primitiva tiene su cruce, uno solo
+el sensor es de la primitiva, nunca de la base: los eventos suben por el dom, y las relations de un nivel que no es primitiva traducen lo que cuentan sus hijos, no lo que pasa en su elemento
+un trigger de nacimiento no lleva valor: lo físico no viaja por la cadena
+
 el contrato
 el contrato de un lugar define el alcance de su port
 nace en la primitiva, desde un lenguaje común del core de su frontera (html/core)

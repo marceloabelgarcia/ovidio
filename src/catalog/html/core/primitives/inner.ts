@@ -1,17 +1,17 @@
 import { HtmlContainer } from 'catalog/html/core/html-container'
-import { html, span, text } from 'catalog/html/core/type-part'
+import { element, html, span, text } from 'catalog/html/core/type-part'
 import { Mother } from 'core/mother'
 import { Port, TypePart } from 'core/types'
 
-export const innerElement: TypePart = {
-  name: 'element',
+export const innerElement = {
+  name: element.name,
   type: [span]
-}
+} satisfies TypePart
 
-const innerContainer: TypePart = {
+export const innerContainer = {
   name: 'inner-container',
   type: [innerElement, text, html]
-}
+} satisfies TypePart
 
 export class InnerContainer extends HtmlContainer {
   constructor(port: Port = {}) {
