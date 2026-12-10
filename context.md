@@ -4,6 +4,10 @@ el core es literal el corazón que hace funcionar todo de la misma manera
 las primitivas se declaran con su única responsabilidad
 cada cosa que construimos tiene que ser compatible con lo que ya existe
 lo que construimos sirve para demostrar que la capacidad del core es lo que es
+todo nace del typepart: es el lenguaje que crece, nivel por nivel
+el port es ese lenguaje en tres canales (input, relations, trigger), que cruzan las fronteras y son universales
+con los types y la combinación de primitivas se construye cualquier especie
+no son líneas de flujo, son niveles de trabajo: el valor se queda en su caja, los hechos suben, las órdenes bajan
 
 reglas
 no escribir ningun comentario en ninguna parte
