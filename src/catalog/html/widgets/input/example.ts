@@ -2,21 +2,10 @@ import { Port, Trigger, TypePart } from 'core/types'
 import { Widget } from 'core/widget'
 import { MasterContainer } from 'catalog/example/master/container'
 import { example } from 'catalog/example/types'
-import { actions } from 'catalog/html/core/types'
 import { Log } from 'catalog/html/widgets/log'
 import { Input } from './'
-import { inputType, numberType, placeholder } from 'catalog/html/core/primitives/field'
+import { FieldPort, changed, inputType, numberType, placeholder, set } from 'catalog/html/core/primitives/field'
 import { Button, released } from 'catalog/html/widgets/button'
-
-const change: Trigger = {
-  name: actions.change.verb,
-  type: actions.change.finished
-}
-
-const changed: TypePart = {
-  name: actions.change.finished,
-  type: [change]
-}
 
 const load: Trigger = {
   name: 'load',
@@ -36,12 +25,12 @@ const buttonPort: Port = {
   relations: { name: 'relation', type: [loadWhenReleased] }
 }
 
-const setWhenLoad: TypePart = {
-  name: 'set',
+const setWhenLoad = {
+  name: set.name,
   type: [load]
 }
 
-const examplePort: Port = {
+const examplePort = {
   input: {
     name: 'quantity',
     type: [
@@ -51,11 +40,11 @@ const examplePort: Port = {
   },
   relations: { name: 'relation', type: [changed] },
   trigger: { name: 'trigger', type: [setWhenLoad] }
-}
+} satisfies FieldPort
 
 const showWhenChanged: TypePart = {
   name: 'show',
-  type: [{ name: actions.change.finished, type: actions.change.finished }]
+  type: [{ name: changed.name, type: changed.name }]
 }
 const showWhenLoad: TypePart = {
   name: 'show',

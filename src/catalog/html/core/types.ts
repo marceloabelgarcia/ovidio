@@ -1,7 +1,7 @@
 import { Action, Port } from 'core/types'
 
 /** El vocabulario del DOM: lo que sus sensores captan. Hoy `verb` es el nombre del evento. */
-export const actions: { [key: string]: Action } = {
+export const actions = {
     input: {
         verb: 'input',
         actor: 'user',
@@ -20,7 +20,7 @@ export const actions: { [key: string]: Action } = {
         progress: 'changing',
         finished: 'changed',
     },
-}
+} as const satisfies { [key: string]: Action }
 
 /**
  * El port con la relation identidad: enciende el sensor de `action` y lo cuenta igual (change → changed).

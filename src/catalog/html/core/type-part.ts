@@ -58,7 +58,7 @@ export const element =
 {
     name: 'element',
     type: [button, input, div, span, fieldset]
-} satisfies TypePart
+} as const satisfies TypePart
 
 
 export const htmlContainer = {

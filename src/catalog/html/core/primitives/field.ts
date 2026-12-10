@@ -1,32 +1,51 @@
+import { Channels } from 'catalog/html/core/channels'
 import { HtmlContainer } from 'catalog/html/core/html-container'
 import { element, input, string } from 'catalog/html/core/type-part'
+import { actions } from 'catalog/html/core/types'
 import { Mother } from 'core/mother'
 import { noun } from 'core/resource'
 import { Output, Port, Trigger, TypePart } from 'core/types'
 
-export const textType = { name: 'text', type: 'text' } satisfies TypePart
-export const numberType = { name: 'number', type: 'number' } satisfies TypePart
-export const passwordType = { name: 'password', type: 'password' } satisfies TypePart
+export const textType = { name: 'text', type: 'text' } as const satisfies TypePart
+export const numberType = { name: 'number', type: 'number' } as const satisfies TypePart
+export const passwordType = { name: 'password', type: 'password' } as const satisfies TypePart
 
 export const fieldElement = {
   name: element.name,
   type: [input]
-} satisfies TypePart
+} as const satisfies TypePart
 
 export const inputType = {
   name: 'type',
   type: [textType, numberType, passwordType]
-} satisfies TypePart
+} as const satisfies TypePart
 
 export const placeholder = {
   name: 'placeholder',
   type: string
-} satisfies TypePart
+} as const satisfies TypePart
 
 export const fieldContainer = {
   name: 'field-container',
   type: [fieldElement, inputType, placeholder]
-} satisfies TypePart
+} as const satisfies TypePart
+
+export const change = {
+  name: actions.change.verb,
+  type: actions.change.finished
+} as const satisfies Trigger
+
+export const changed = {
+  name: actions.change.finished,
+  type: [change]
+} as const satisfies TypePart
+
+export const set = {
+  name: 'set',
+  type: []
+} as const satisfies TypePart
+
+export type FieldPort = Channels<typeof fieldContainer, typeof change, typeof set.name>
 
 export class FieldContainer extends HtmlContainer {
   readonly name: string
