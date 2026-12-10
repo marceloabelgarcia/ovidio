@@ -4,14 +4,14 @@ import { Port, TypePart } from 'core/types'
 
 
 
-export const viewPort: TypePart = {
+export const viewElement: TypePart = {
   name: 'element',
   type: [div, span]
 }
 
 const viewContainer: TypePart = {
   name: 'view-container',
-  type: [viewPort]
+  type: [viewElement]
 }
 
 export class ViewContainer extends HtmlContainer {

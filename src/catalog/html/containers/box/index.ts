@@ -1,11 +1,11 @@
 import { HtmlContainer } from 'catalog/html/core/html-container'
-import { viewPort } from 'catalog/html/core/primitives/view';
+import { viewElement } from 'catalog/html/core/primitives/view';
 import { Port, TypePart } from 'core/types'
 
 const flexRow: TypePart = { name: 'flex-row', type: 'flex flex-row border-4 border-green-500 gap-2 p-2' };
 const flexCol: TypePart = { name: 'flex-col', type: 'flex flex-col border-4 border-orange-500 gap-2 p-2' };
 
-export const boxPort: TypePart = {
+export const boxClass: TypePart = {
     name: 'class',
     type: [flexCol, flexRow]
 }
@@ -15,7 +15,7 @@ export class BoxContainer extends HtmlContainer {
         super(
             {
                 name: 'box-container',
-                type: [viewPort, boxPort]
+                type: [viewElement, boxClass]
             }
             , port)
     }

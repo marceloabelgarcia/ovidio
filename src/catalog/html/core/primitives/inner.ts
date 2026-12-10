@@ -3,14 +3,14 @@ import { html, span, text } from 'catalog/html/core/type-part'
 import { Mother } from 'core/mother'
 import { Port, TypePart } from 'core/types'
 
-export const innerPort: TypePart = {
+export const innerElement: TypePart = {
   name: 'element',
   type: [span]
 }
 
 const innerContainer: TypePart = {
   name: 'inner-container',
-  type: [innerPort, text, html]
+  type: [innerElement, text, html]
 }
 
 export class InnerContainer extends HtmlContainer {
