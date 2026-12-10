@@ -5,6 +5,7 @@ import { Output, Port, Trigger, TypePart } from 'core/types'
 
 export const textType = { name: 'text', type: 'text' } satisfies TypePart
 export const numberType = { name: 'number', type: 'number' } satisfies TypePart
+export const passwordType = { name: 'password', type: 'password' } satisfies TypePart
 
 export const fieldElement = {
   name: element.name,
@@ -13,7 +14,7 @@ export const fieldElement = {
 
 export const inputType = {
   name: 'type',
-  type: [textType, numberType]
+  type: [textType, numberType, passwordType]
 } satisfies TypePart
 
 export const placeholder = {

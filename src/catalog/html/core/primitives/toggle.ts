@@ -1,18 +1,36 @@
-import { Trigger, Output, Port, TypePart } from 'core/types'
-import { noun } from 'core/resource'
 import { HtmlContainer } from 'catalog/html/core/html-container'
+import { className, element, input } from 'catalog/html/core/type-part'
+import { noun } from 'core/resource'
+import { Output, Port, Trigger, TypePart } from 'core/types'
 
-const checkbox: TypePart = { name: 'input', type: [
-  { name: 'type', type: 'checkbox' },
-  { name: 'class', type: 'toggle' },
-] }
+export const checkbox = { name: 'checkbox', type: 'checkbox' } satisfies TypePart
+export const toggle = { name: 'toggle', type: 'toggle' } satisfies TypePart
 
-/** <input type="checkbox"> de daisyUI: capta un sí o un no. Su caja guarda un boolean. */
+export const checkboxInput = {
+  name: input.name,
+  type: [{ name: 'type', type: 'checkbox' }]
+} satisfies TypePart
+
+export const toggleElement = {
+  name: element.name,
+  type: [checkboxInput]
+} satisfies TypePart
+
+export const toggleClass = {
+  name: className.name,
+  type: [checkbox, toggle]
+} satisfies TypePart
+
+export const toggleContainer = {
+  name: 'toggle-container',
+  type: [toggleElement, toggleClass]
+} satisfies TypePart
+
 export class ToggleContainer extends HtmlContainer {
   readonly name: string
 
   constructor(port: Port = {}) {
-    super({ name: 'element', type: [checkbox] }, port)
+    super(toggleContainer, port)
     this.name = noun(port)?.name ?? ''
   }
 
