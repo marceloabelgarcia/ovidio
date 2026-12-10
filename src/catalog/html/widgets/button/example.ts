@@ -99,7 +99,7 @@ class Logs extends Widget {
       {
         child: Log, port: {
           input: target,
-          trigger: { name: 'trigger', type: [showWhenSubmit] }
+          trigger: { name: 'trigger', type: [showWhenSubmit, showWhenNothing] }
         }
       },
       {
