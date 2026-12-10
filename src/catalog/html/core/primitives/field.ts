@@ -1,5 +1,6 @@
 import { HtmlContainer } from 'catalog/html/core/html-container'
 import { element, input, string } from 'catalog/html/core/type-part'
+import { Mother } from 'core/mother'
 import { noun } from 'core/resource'
 import { Output, Port, Trigger, TypePart } from 'core/types'
 
@@ -34,6 +35,8 @@ export class FieldContainer extends HtmlContainer {
     super(fieldContainer, port)
     this.name = noun(port)?.name ?? ''
   }
+
+  append(_child: Mother): void {}
 
   get value(): unknown {
     const el = this.element as HTMLInputElement

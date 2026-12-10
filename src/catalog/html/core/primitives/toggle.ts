@@ -1,5 +1,6 @@
 import { HtmlContainer } from 'catalog/html/core/html-container'
 import { className, element, input } from 'catalog/html/core/type-part'
+import { Mother } from 'core/mother'
 import { noun } from 'core/resource'
 import { Output, Port, Trigger, TypePart } from 'core/types'
 
@@ -33,6 +34,8 @@ export class ToggleContainer extends HtmlContainer {
     super(toggleContainer, port)
     this.name = noun(port)?.name ?? ''
   }
+
+  append(_child: Mother): void {}
 
   protected sense(trigger: Trigger): void {
     const el = this.element as HTMLInputElement
