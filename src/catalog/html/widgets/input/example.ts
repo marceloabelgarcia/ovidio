@@ -62,7 +62,6 @@ const showWhenLoad: TypePart = {
 }
 
 const logPort: Port = {
-  input: { name: 'quantity', type: 'number' },
   trigger: { name: 'trigger', type: [showWhenChanged, showWhenLoad] }
 }
 

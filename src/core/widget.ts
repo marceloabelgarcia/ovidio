@@ -80,8 +80,8 @@ export class Widget {
    * que esperan esa misma clave. Así baja nivel a nivel, por un camino explícito:
    * solo pasa por quien declara ese trigger en su port.
    */
-  public execute(output: Output): void {
-    this.mother?.execute(output)
+  public execute(output: Output, action?: Trigger): void {
+    this.mother?.execute(output, action)
     this.mother?.distribute(output, null)
   }
 }

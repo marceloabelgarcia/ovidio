@@ -2,18 +2,17 @@ import { Output, Trigger } from './types'
 import { triggerKey } from './resource'
 
 /** Lo que la matriz puede despertar: cualquier cosa que actúe con una señal. */
-export type Worker = { execute(output: Output): void }
+export type Worker = { execute(output: Output, action?: Trigger): void }
 
 /** Tabla clave → lista, sin repetidos. `id` dice cuándo dos entradas son la misma. */
 class Table<T> {
   private readonly rows = new Map<string, T[]>()
 
-  constructor(private readonly id: (item: T) => unknown = (item) => item) {}
+  constructor(private readonly id: (a: T, b: T) => boolean = (a, b) => a === b) {}
 
   add(key: string, item: T): void {
     const list = this.rows.get(key) ?? []
-    const id = this.id(item)
-    if (list.some((x) => this.id(x) === id)) return
+    if (list.some((x) => this.id(x, item))) return
     list.push(item)
     this.rows.set(key, list)
   }
@@ -33,18 +32,18 @@ class Table<T> {
  * No compone su cableado: le llega completo al construirse y no cambia.
  */
 export class Matrix<W extends Worker = Worker> {
-  private readonly ins = new Table<W>()
-  private readonly outs = new Table<Trigger>(triggerKey)
+  private readonly ins = new Table<[W, Trigger]>(([w, a], [v, b]) => w === v && a.name === b.name)
+  private readonly outs = new Table<Trigger>((a, b) => triggerKey(a) === triggerKey(b))
 
-  constructor(ins: Iterable<[string, W]> = [], outs: Iterable<[string, Trigger]> = []) {
-    for (const [key, worker] of ins) this.ins.add(key, worker)
+  constructor(ins: Iterable<[string, W, Trigger]> = [], outs: Iterable<[string, Trigger]> = []) {
+    for (const [key, worker, action] of ins) this.ins.add(key, [worker, action])
     for (const [key, sentence] of outs) this.outs.add(key, sentence)
   }
 
   /** In: los cableados a esta clave actúan, menos el que trajo la señal. */
   distribute(output: Output, from: W | null = null): void {
-    for (const worker of this.ins.get(triggerKey(output.event.trigger))) {
-      if (worker !== from) worker.execute(output)
+    for (const [worker, action] of this.ins.get(triggerKey(output.event.trigger))) {
+      if (worker !== from) worker.execute(output, action)
     }
   }
 

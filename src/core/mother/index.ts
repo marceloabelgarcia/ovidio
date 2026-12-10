@@ -48,11 +48,11 @@ export abstract class Mother {
    * molestarlo y con qué frase). La matriz no compone nada: lo recibe armado.
    */
   wire(children: Widget[], entrusted: Iterable<[string, Trigger]>): void {
-    const waiting: [string, Widget][] = []
+    const waiting: [string, Widget, Trigger][] = []
     for (const child of children) {
-      eachTrigger(child.port, (source) => {
+      eachTrigger(child.port, (source, action) => {
         const key = triggerKey(source)
-        if (key) waiting.push([key, child])
+        if (key) waiting.push([key, child, action])
       })
     }
     this.matrix = new Matrix(waiting, entrusted)
@@ -87,7 +87,7 @@ export abstract class Mother {
    * Salida: la señal sale de la cadena como acción sobre la realidad
    * (mostrar, abrir, pedir…). Lee el valor de la caja que trae la señal.
    */
-  execute(_output: Output): void {}
+  execute(_output: Output, _action?: Trigger): void {}
 
   /**
    * Entrada: lo de afuera entra a la cadena como hecho; la señal nace en este lugar.

@@ -24,7 +24,8 @@ export class LogContainer extends HtmlContainer {
   }
 
   execute(output: Output): void {
-    if (output.resource?.type !== this.name) return
+    console.log(output)
+    if (this.name && output.resource?.type !== this.name) return
     const line = document.createElement('li')
     line.className = 'break-words'
     line.textContent = this.line(output)
@@ -32,6 +33,8 @@ export class LogContainer extends HtmlContainer {
   }
 
   protected line(output: Output): string {
-    return text(output.event.trigger)
+    const said = output.event.trigger.name
+    const resource = output.resource
+    return resource ? `${said} · ${resource.type}: ${text(resource.value)}` : said
   }
 }
