@@ -2,7 +2,7 @@ import { Port, TypePart } from 'core/types'
 import { noun } from 'core/resource'
 import { Widget } from 'core/widget'
 import { HtmlContainer } from 'catalog/html/core/html-container'
-import { TrailContainer } from 'catalog/html/core/primitives/trail'
+import { TrailContainer } from 'catalog/html/core/primitives-legacy/trail'
 import { Link } from 'catalog/html/widgets-legacy/link'
 
 const breadcrumbs: TypePart = { name: 'div', type: [

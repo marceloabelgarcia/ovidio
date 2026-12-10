@@ -2,7 +2,7 @@ import { Port, TypePart } from 'core/types'
 import { noun } from 'core/resource'
 import { Widget } from 'core/widget'
 import { HtmlContainer } from 'catalog/html/core/html-container'
-import { LinkContainer } from 'catalog/html/core/primitives/link'
+import { LinkContainer } from 'catalog/html/core/primitives-legacy/link'
 import { Label } from 'catalog/html/widgets-legacy/label'
 
 const doors: TypePart = { name: 'div', type: [

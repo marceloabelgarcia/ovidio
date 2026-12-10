@@ -3,7 +3,7 @@ import { noun } from 'core/resource'
 import type { Children } from 'core/mother'
 import { Widget } from 'core/widget'
 import { Label } from 'catalog/html/widgets-legacy/label'
-import { LinkContainer } from 'catalog/html/core/primitives/link'
+import { LinkContainer } from 'catalog/html/core/primitives-legacy/link'
 
 /**
  * Experimento: control de navegación. Su sustantivo es una ruta.
