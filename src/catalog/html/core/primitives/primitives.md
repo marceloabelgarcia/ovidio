@@ -1,0 +1,140 @@
+# primitivas html: relevo
+
+Estado al 2026-12-10, después de separar `primitives-legacy`.
+Revisado contra context.md: el orden de las realidades, la frase de una primitiva, los tres cruces y el contrato.
+
+## estado
+
+| primitiva | realidad | cruce | la usa | calidad |
+|---|---|---|---|---|
+| view | aloja | ninguno, es estructura | Box, solo su contrato | sana. La clase `ViewContainer` no la usa nadie |
+| inner | inner | ninguno, es contenido | Text, Html, las opciones de Radio | sana |
+| button | aloja (Text o Html) | trigger de nacimiento | Button, HtmlButton | sana. Le sobran un comentario y un `console.log` |
+| field | hoja: termina el árbol | almacén: string, number | Input | sana. `append` abierto; `execute` sin probar |
+| toggle | hoja: termina el árbol | almacén: boolean | Toggle | sana. `append` abierto; `execute` sin probar; el nombre está pendiente |
+| radio | inner: las opciones | almacén: un string elegido de una lista | Radio | sana. `execute` sin probar |
+| fieldset | aloja | ninguno, es estructura | solo legacy | forma nueva, pero ningún ejemplo nuevo la prueba |
+| app | base: cuelga el árbol en `#app` | ninguno | `main.ts` | vieja: tag a mano, comentario, error en castellano |
+| log | hoja | execute | Log, en todos los ejemplos | vieja. Por ahora es una herramienta |
+
+"Sana" quiere decir tres cosas:
+- Tiene su contrato: `xElement` y `xContainer` con `satisfies TypePart`.
+- Toma el vocabulario de `type-part`.
+- Hace un solo cruce, y su sensor está en la primitiva.
+
+Lo de cada fila está probado en un ejemplo nuevo, en Chrome, salvo lo que la tabla marca como no probado.
+
+## la raíz de los datos
+
+Hay dos narrativas: la estructura, que es el contrato, y el valor, que es la caja.
+
+### la estructura: cómo nace un contrato
+
+1. `core/types`: `TypePart { name, type: string | TypePart[] }` y `Port { input, relations, trigger }`.
+2. `html/core/type-part`: las palabras de html.
+   - `string`: la raíz de toda hoja libre.
+   - `text` y `html`: el contenido que lleva un inner.
+   - `className`: la palabra del atributo de clase.
+   - Los tags: `div`, `span`, `button`, `input`, `fieldset`. Algunos traen su clase fija.
+   - `element`: el hueco que elige el tag.
+3. `html/core/html-container`, `tag(contrato, elecciones)`. Las elecciones son los hijos del sustantivo del port.
+   - Un hueco cuyo tipo es una lista es una elección; si nadie elige, queda la primera opción.
+   - Un hueco cuyo tipo es un string es una hoja libre.
+   - Lo que no está en el contrato se ignora.
+4. La primitiva declara sus huecos (`fieldElement`, `inputType`, `placeholder`) y los junta en su contrato (`fieldContainer`).
+5. Un container hereda el contrato y le suma huecos: `boxContainer = [...viewContainer.type, boxClass]`.
+6. El widget le da al port su vocabulario (`textPort`, `buttonPort`, `released`). Si hace falta, traduce un sustantivo simple al contrato. Por ejemplo, Text convierte `{ name, type: 'Hola' }` en `{ name, type: [{ text: 'Hola' }] }`.
+7. El ejemplo escribe el port concreto: es el inner del catálogo.
+
+### el valor: cómo nace una caja
+
+1. La caja nace en la primitiva, la primera vez que lo físico habla. El sensor lee lo físico (`value`, `valueAsNumber`, `checked` o la opción marcada) y hace `widget.set(nombre, valor)`. `Boxes.set` crea la caja `{ type: nombre, value }`.
+2. El nombre de la caja es el `name` del sustantivo del port. Es la única caja de esa primitiva.
+3. La señal lleva la referencia a la caja, nunca una copia: `emit(trigger, widget.ref(nombre))`.
+4. Cada nivel que la señal atraviesa enlaza esa misma caja (`receive` → `link`).
+5. Cuando el nivel se monta, `adopt` no encuentra nada en las primitivas de almacén, porque su caja todavía no nació. Antes del primer hecho, nadie puede leerlas.
+6. `execute`: le llega la caja de otro. Si tiene su nombre, la primitiva escribe lo físico y su propia caja.
+7. El trigger de nacimiento (button) no lleva caja, porque lo físico no viaja.
+
+## los ports
+
+Qué lee cada primitiva de su port. Todos los ejemplos están tomados de los ejemplos del catálogo.
+
+| primitiva | hijos del sustantivo | relations, su sensor | trigger, su execute |
+|---|---|---|---|
+| view | `element`: div (por defecto) o span | — | — |
+| box | además, `class`: flex-col o flex-row | — | — |
+| inner | `text` o `html` | — | — |
+| button | — (la etiqueta va a su hijo Text o Html) | el evento del DOM que nombra la relation | — |
+| field | `type`: text, number o password; `placeholder` | `change` | la caja con su nombre → `value` |
+| toggle | `class`: checkbox o toggle | `change` | la caja con su nombre → `checked` |
+| radio | las opciones: `{ name: valor, type: rótulo }` | `change` (sube desde las opciones) | la caja con su nombre → marca la opción |
+| fieldset | `element`: fieldset | — | — |
+| log | el `name`, si lo tiene, filtra qué caja muestra | — | cualquier trigger que diga el port |
+
+```ts
+{ name: 'quantity', type: [{ name: inputType.name, type: numberType.name }, { name: placeholder.name, type: 'Cantidad' }] }
+{ name: 'dark', type: [{ name: toggleClass.name, type: toggle.name }] }
+{ name: 'size', type: [{ name: 's', type: 'S' }, { name: 'm', type: 'M' }, { name: 'l', type: 'L' }] }
+{ name: 'box', type: [{ name: boxClass.name, type: flexRow.name }] }
+```
+
+Lo que no es parejo:
+- **Los hijos del sustantivo significan tres cosas distintas.** En view, box, field y toggle son atributos que elige el contrato. En inner son el contenido. En radio son las opciones, o sea datos. Por eso el radio no puede recibir atributos por el port: se mezclarían con sus opciones. Falta decidir por dónde viaja una lista.
+- **El `name` del sustantivo solo es una caja en las primitivas de almacén.** En button el `name` es el actor (`user`). En view, box e inner no lo lee nadie.
+- **Button exporta su vocabulario y los demás no.** Button exporta `released`, `clicked`, `relations` y `buttonPort`. Input, Toggle y Radio no exportan su relation `changed`, así que los tres ejemplos la escriben a mano (`change` / `changed`).
+
+## los datos comunes
+
+**Quién define cada palabra:**
+- `core/types`: `TypePart`, `Port`, `Action { verb, actor, progress, finished }`, `Trigger`, `Resource`.
+- `html/core/type-part`: `string`, `text`, `html`, `className`, `div`, `span`, `button`, `input`, `fieldset`, `element`, y `htmlContainer`, que no se usa.
+- `html/core/types`: `actions` (input, click, change, todas con actor `user`) y `sensing`, que solo usa el legacy.
+- `catalog/example/types`: `example`, el div flex-col que hospeda a cada ejemplo.
+
+**Repetidas o que chocan:**
+- `click` está dos veces: en `html/core/types` y en `widgets/button`, con los mismos valores. El código nuevo no usa `actions.click`.
+- `text` nombra dos cosas: un TypePart en `type-part` y una función de formato en `log.ts`.
+- `div` está definido otra vez, a mano, en `app.ts`.
+- Varios atributos del input van escritos como literales: `'type'` (en field, toggle y radio), `'name'` y `'value'` (en radio) y `'class'` (en log y en `example`). A `type-part` le falta la palabra del atributo `type` del input.
+- `label` vive en `radio.ts`. Si otra primitiva lo necesita, sube a `type-part`.
+- `element.type` es la lista de todos los tags, pero nadie la lee como lista: solo se usa `element.name`.
+- Tres tags traen la clase fija en `type-part`: button, input y fieldset. Box y toggle, en cambio, eligen su clase por el contrato. La clase de fieldset trae dos colores de borde.
+
+## lo que no cierra con context.md
+
+- **Comentarios:** hay en `app.ts`, `button.ts` y `html/core/types.ts`. En `html-container.ts`, la clase legacy `HtmlBreakdown` también tiene.
+- **Código en inglés:** el error de `app.ts` está en castellano (`'#app no encontrado'`).
+- **Debug:** quedan `console.log` en `button.sense` y en `log.execute`.
+- **Un lugar no mezcla alojar con inner, y una hoja no aloja:** inner y radio cierran `append`, pero field y toggle no, aunque un input termina el árbol.
+- **El ejemplo es el inner del catálogo, pero su lugar viene del árbol viejo:** todos los ejemplos nuevos se montan en `MasterContainer`, de `catalog/example/master`. Ese container emite `narrated` en cada `receive` y `distribute`.
+- **El contrato se hereda, la clase no:** Box hereda el contrato de view, pero extiende `HtmlContainer`. `ViewContainer` queda sin uso.
+
+## avances
+
+- `3dd17b1`: inner separado de view; el orden de las realidades escrito en context.md.
+- `05bbd46`: huecos del contrato con nombre: `viewElement`, `innerElement`, `boxClass`.
+- `cdd6dbc`:
+  - el contrato tipado con `satisfies` y `className`;
+  - field como cruce de almacén;
+  - button como trigger de nacimiento;
+  - los tres cruces escritos en context.md.
+- `03c703d`: toggle, el boolean con su contrato (checkbox o toggle); password en field.
+- `e911cff` y `872a21e`: radio. El grupo guarda el valor, las opciones son estructura, y el form queda para quien lo use.
+- `cb0dcbd`: sale `InputContainer`; lo reemplaza `FieldContainer`.
+- `1bc7d53`: `primitives-legacy`, con dialog, form, link, nav, output, panel, router, slider y trail.
+
+## pendientes
+
+En el orden que propongo:
+
+1. **app al contrato.** Es la raíz del árbol, y es chica.
+2. **Cerrar `append` en field y toggle.**
+3. **Que Input, Toggle y Radio exporten su vocabulario** (`changed`, su port), igual que Button.
+4. **Decidir qué son los hijos del sustantivo cuando hay una lista.** Esto también lo necesita select.
+5. **El lugar de los ejemplos:** que salga del catálogo nuevo (por ejemplo, un Box flex-col) en vez de `MasterContainer`.
+6. **Probar `execute`** con un ejemplo donde un hermano escriba la caja. Por ejemplo, que Cargar lleve un valor.
+7. **Limpiar:** los comentarios, los `console.log`, el error en castellano, el `click` repetido, el `text` que choca y la palabra del atributo `type`.
+8. **fieldset:** probarlo en un ejemplo nuevo, o hacerlo una elección de view, porque es estructura sin comportamiento.
+9. **select,** el siguiente del almacén.
+10. **log:** cuando deje de ser herramienta.
