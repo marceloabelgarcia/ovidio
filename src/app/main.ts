@@ -7,6 +7,7 @@ import { HtmlExample } from 'catalog/html/widgets/html/example'
 import { InputExample } from 'catalog/html/widgets/input/example'
 import { RadioExample } from 'catalog/html/widgets/radio/example'
 import { ToggleExample } from 'catalog/html/widgets/toggle/example'
+import { PipeExample } from '~/pipetree/example'
 
 new Widget(new AppContainer(), [
   { child: TextExample },
@@ -15,4 +16,5 @@ new Widget(new AppContainer(), [
   { child: InputExample },
   { child: RadioExample },
   { child: ToggleExample },
+  { child: PipeExample },
 ])
