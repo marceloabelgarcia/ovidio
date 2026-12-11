@@ -4,6 +4,8 @@ import { Port, Trigger, TypePart } from 'core/types'
 
 const parts = (part?: TypePart): TypePart[] => (Array.isArray(part?.type) ? part.type : [])
 
+export const pipeContainer = { name: 'pipe-container', type: [] } satisfies TypePart
+
 export class PipeContainer extends Mother {
   readonly name: string
   private readonly shape: TypePart[]
