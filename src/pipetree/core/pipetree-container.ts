@@ -17,12 +17,10 @@ const walk = (dir: string): string[] =>
 
 const parts = (part?: TypePart): TypePart[] => (Array.isArray(part?.type) ? part.type : [])
 
-const slots = (reading: Reading, piece: Piece): Set<string> => {
-  const reality = `${piece.piece.split('/')[0]}/${piece.reality}/`
-  return new Set(reading.words
-    .filter((word) => word.piece.startsWith(reality) && word.piece.split('#')[1].endsWith('Container'))
+const slots = (reading: Reading, piece: Piece): Set<string> =>
+  new Set(reading.words
+    .filter((word) => word.piece.startsWith(`${piece.reality}/`) && word.piece.split('#')[1].endsWith('Container'))
     .flatMap((word) => parts(word.part).map((slot) => slot.name)))
-}
 
 export class PipetreeContainer extends Mother {
   readonly name: string
@@ -58,7 +56,7 @@ export class PipetreeContainer extends Mother {
       for (const file of walk(route.type)) {
         const inside = relative(route.type, file).replace(/\.ts$/, '')
         const path = `${route.name}/${inside}`
-        const [reality] = inside.split('/')
+        const reality = `${route.name}/${inside.split('/')[0]}`
         try {
           const source = readFileSync(file, 'utf8')
           for (const [name, value] of Object.entries(await import(file))) {
