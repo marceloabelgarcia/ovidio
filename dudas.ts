@@ -19,4 +19,8 @@ export const doubts = [
     question: 'Validar triggers da otro ✗ falso en catalog/example/load/sqrt: Get hace load cuando load, y ningún hermano lo cuenta, porque load baja de arriba. Widget.execute reparte la orden en la matrix del level con la misma clave, y esas claves son las fuentes del port.trigger del propio level. La receta (Children) no lo dice; el port del level sí, el mismo que recibe new Runtimes(port). ¿validate recibe la receta junto con el port del level? No suma ninguna palabra, pero cambia lo que trae la orden validate: hoy trae solo la receta.',
     answer: '',
   },
+  {
+    question: 'En los chunks por tema, ¿quién fija el verbo de cada pieza de content? En math, MathContainer elige su operación por la relation que lee de su port, y por eso Sqrt arma su relation identity dentro del constructor: así la clase fija su verbo (es el caso de la duda de las relations propias). Si las relations se declaran en la receta, el verbo pasa a vivir en la receta: { child: Divide, port: { relations: [divided] } } divide, pero { child: Segment, port: { relations: [divided] } } también dividiría, y Divide, Vectorize y Segment serían tres clases iguales. Caminos: (a) tres clases iguales, el nombre solo documenta; (b) una sola clase, y el verbo lo dice la receta; (c) cada clase le pasa su acción al container, new ContentContainer(contentContainer, port, actions.divide), y la receta declara solo lo que cuenta: el container ya no elige por relations, distinto de math; (d) la operación es un hueco del contrato, como command en processContainer: sentences = [{ name: operation, type: divide }, text], y la regla del hueco la lee como elección. ¿Cuál?',
+    answer: '',
+  },
 ]
