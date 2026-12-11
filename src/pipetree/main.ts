@@ -1,18 +1,34 @@
-import { Port } from 'core/types'
+import { Port, TypePart } from 'core/types'
 import { Widget } from 'core/widget'
+import { ping, pong } from 'catalog/process/core/types'
 import { PipeContainer, pipeContainer } from '~/pipetree/core/pipe-container'
-import { command } from '~/pipetree/core/primitives/process'
+import { command, spawned } from '~/pipetree/core/primitives/process'
+import { Log } from '~/pipetree/levels/log'
 import { Process } from '~/pipetree/levels/process'
+
+const born = { name: spawned.name, type: spawned.name }
+const ponged: TypePart = { name: pong.name, type: [pong] }
+const pingWhenBorn: TypePart = { name: ping.name, type: [born] }
+const showWhenBorn: TypePart = { name: 'show', type: [born] }
+const showWhenPonged: TypePart = { name: 'show', type: [pong] }
 
 const app: Port = {
   input: { name: 'app', type: [{ name: command.name, type: 'vite' }] },
+  relations: { name: 'relation', type: [spawned] },
 }
 
 const server: Port = {
-  input: { name: 'server', type: [{ name: command.name, type: 'tsx watch --env-file=.env src/server/main.ts' }] },
+  input: { name: 'server', type: [{ name: command.name, type: 'tsx --env-file=.env src/server/main.ts' }] },
+  relations: { name: 'relation', type: [ponged] },
+  trigger: { name: 'trigger', type: [pingWhenBorn] },
+}
+
+const log: Port = {
+  trigger: { name: 'trigger', type: [showWhenBorn, showWhenPonged] },
 }
 
 new Widget(new PipeContainer(pipeContainer), [
   { child: Process, port: app },
   { child: Process, port: server },
+  { child: Log, port: log },
 ])
