@@ -82,7 +82,10 @@ Qué lee cada primitiva de su port. Todos los ejemplos están tomados de los eje
 Lo que no es parejo:
 - **Los hijos del sustantivo significan tres cosas distintas.** En view, box, field y toggle son atributos que elige el contrato. En inner son el contenido. En radio son las opciones, o sea datos. Por eso el radio no puede recibir atributos por el port: se mezclarían con sus opciones. Falta decidir por dónde viaja una lista.
 - **El `name` del sustantivo solo es una caja en las primitivas de almacén.** En button el `name` es el actor (`user`). En view, box e inner no lo lee nadie.
-- **Button exporta su vocabulario y los demás no.** Button exporta `released`, `clicked`, `relations` y `buttonPort`. Input, Toggle y Radio no exportan su relation `changed`, así que los tres ejemplos la escriben a mano (`change` / `changed`).
+- **Button y field exportan su vocabulario; toggle y radio todavía no.**
+  - Button exporta `released`, `clicked`, `relations` y `buttonPort`.
+  - Field exporta las palabras de sus tres canales, literales (`as const`): `change`, `changed` y `set`.
+  - Toggle y radio no exportan su relation `changed`, así que sus ejemplos la escriben a mano.
 
 ## los datos comunes
 
@@ -126,7 +129,7 @@ Lo que no es parejo:
 
 En el orden que propongo:
 
-1. **Que Input, Toggle y Radio exporten su vocabulario** (`changed`, su port), igual que Button.
+1. **Que toggle y radio exporten las palabras de sus tres canales,** igual que field.
 2. **Decidir qué son los hijos del sustantivo cuando hay una lista.** Esto también lo necesita select.
 3. **El lugar de los ejemplos:** que salga del catálogo nuevo (por ejemplo, un Box flex-col) en vez de `MasterContainer`.
 4. **Probar `execute`** con un ejemplo donde un hermano escriba la caja. Por ejemplo, que Cargar lleve un valor.

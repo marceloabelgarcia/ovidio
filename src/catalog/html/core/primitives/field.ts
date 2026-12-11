@@ -1,4 +1,3 @@
-import { Channels } from 'catalog/html/core/channels'
 import { HtmlContainer } from 'catalog/html/core/html-container'
 import { element, input, string } from 'catalog/html/core/type-part'
 import { actions } from 'catalog/html/core/types'
@@ -44,8 +43,6 @@ export const set = {
   name: 'set',
   type: []
 } as const satisfies TypePart
-
-export type FieldPort = Channels<typeof fieldContainer, typeof change, typeof set.name>
 
 export class FieldContainer extends HtmlContainer {
   readonly name: string

@@ -4,7 +4,7 @@ import { MasterContainer } from 'catalog/example/master/container'
 import { example } from 'catalog/example/types'
 import { Log } from 'catalog/html/widgets/log'
 import { Input } from './'
-import { FieldPort, changed, inputType, numberType, placeholder, set } from 'catalog/html/core/primitives/field'
+import { changed, inputType, numberType, placeholder, set } from 'catalog/html/core/primitives/field'
 import { Button, released } from 'catalog/html/widgets/button'
 
 const load: Trigger = {
@@ -30,7 +30,7 @@ const setWhenLoad = {
   type: [load]
 }
 
-const examplePort = {
+const examplePort: Port = {
   input: {
     name: 'quantity',
     type: [
@@ -40,7 +40,7 @@ const examplePort = {
   },
   relations: { name: 'relation', type: [changed] },
   trigger: { name: 'trigger', type: [setWhenLoad] }
-} satisfies FieldPort
+}
 
 const showWhenChanged: TypePart = {
   name: 'show',
