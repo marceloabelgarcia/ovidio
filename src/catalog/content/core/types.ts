@@ -4,6 +4,7 @@ export const actions = {
   divide: { verb: 'divide', actor: 'system', progress: 'dividing', finished: 'divided' },
   vectorize: { verb: 'vectorize', actor: 'system', progress: 'vectorizing', finished: 'vectorized' },
   segment: { verb: 'segment', actor: 'system', progress: 'segmenting', finished: 'segmented' },
+  chunk: { verb: 'chunk', actor: 'system', progress: 'chunking', finished: 'chunked' },
 } as const satisfies { [key: string]: Action }
 
 export const divide = { name: actions.divide.verb, type: actions.divide.finished } as const satisfies Trigger
