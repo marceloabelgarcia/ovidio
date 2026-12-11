@@ -1,9 +1,5 @@
 export const doubts = [
   {
-    question: 'square-root junta html y math, y corre solo en el navegador. En b4aef9f quedó en pipetree/catalog/example. Con tu respuesta 3 (lo que usa app y server va en pipe, lo puramente html va en html), square-root no cruza runtimes. ¿Vuelve a src/catalog, por ejemplo a catalog/example, que es el tío de html y math, o se queda en pipetree/catalog/example?',
-    answer: '«Squareroot es un ejemplo, su contenedor es parecido a un tester o algo así, porque ese nivel no tiene mucha razón de existir aún.» «No es tan importante máster container, son del grupo de cosas que faltan revisar»',
-  },
-  {
     question: 'sqrt e invoice (catalog/example/load) juntan services y math, en el navegador, y su Get pide el mock, no el server. Con tu respuesta 3 no serían de pipe. ¿Se quedan donde están, y el paso de tejerlos en pipetree deja de existir?',
     answer: '',
   },
