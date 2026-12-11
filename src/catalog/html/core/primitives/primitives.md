@@ -97,7 +97,7 @@ Lo que no es parejo:
 - `text` nombra dos cosas: un TypePart en `type-part` y una función de formato en `log.ts`.
 - Varios atributos del input van escritos como literales: `'type'` (en field, toggle y radio), `'name'` y `'value'` (en radio) y `'class'` (en log y en `example`). A `type-part` le falta la palabra del atributo `type` del input.
 - `label` vive en `radio.ts`. Si otra primitiva lo necesita, sube a `type-part`.
-- `element.type` es la lista de todos los tags, pero nadie la lee como lista: solo se usa `element.name`.
+- `element.type` es la colección de elements que ofrece el core de html, y cada primitiva toma un recorte de ella (`viewElement`: div, span). Que el código no la lea como lista está bien: es el lenguaje, no un sobrante. Lo que todavía no es una relación es `className`, que sigue siendo una hoja libre (`type: string`) y no la colección de sus clases.
 - Tres tags traen la clase fija en `type-part`: button, input y fieldset. Box y toggle, en cambio, eligen su clase por el contrato. La clase de fieldset trae dos colores de borde.
 
 ## lo que no cierra con context.md

@@ -4,6 +4,16 @@ Lo importante del hilo del 2026-12-10, sobre el catálogo html y postgres.
 Es un borrador: lo que sirva pasa a context.md y lo demás se descarta.
 No repite lo que ya dicen context.md ni `src/catalog/html/core/primitives/primitives.md`.
 
+## pipetree, visión (2026-12-11)
+
+- **Pipelines, pero árboles de widgets.** Es lo que ya es el catálogo de html (primitives, containers, widgets), visto como un todo.
+- **Los árboles no se conectan fijo.** Un árbol sale a buscar el nivel que resuene con él, por contrato y por port.
+- **El port valida con margen, por grupos.** Si el port dice mascotas, entran perros y gatos.
+  - El piloto `Channels` (field) ya valida la pertenencia a una lista de un solo nivel: `'number'` es una opción de `inputType`.
+  - El margen sería pertenecer a un grupo de grupos (mascotas › felinos › gatos), y la validación tendría que recorrerlo hacia abajo.
+- **La resonancia sería un mecanismo nuevo.** Que un nivel encuentre el suyo no existe todavía, y no se construye sin pedido explícito.
+- **Pendiente sobre inner.** En el relato, inner es lo que ve el user. En context.md, inner no es un cruce sino lo que el lugar lleva adentro. Falta decidir cuál de las dos lecturas queda.
+
 ## ideas que salieron, candidatas a context.md
 
 - **Alojar es darle al hijo el runtime del padre en `append`.**

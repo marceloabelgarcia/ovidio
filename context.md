@@ -54,3 +54,15 @@ los widgets extienden el contrato con input, trigger y relations
 un widget es un nivel: el padre con sus hijos y la mother que los contiene, donde nació el runtime
 el example es el inner del catálogo: donde se manifiesta el caso de uso de esa combinación
 
+el lenguaje
+un typepart no es solo el nombre de un tipo, es una relación: class -> sus clases, element -> sus elements
+el core de una realidad ofrece la colección completa; cada primitiva ofrece un recorte (view: div, span; box: flex-col, flex-row)
+en html el condimento principal son los elements, con su aspecto: class
+cada primitiva ofrece su typepart como catálogo; los examples son las agujas: con un contrato bien hecho pasa a widget reutilizable y se cataloga
+pipetree es el catalogador: organiza lo que ofrece cada pieza para que un intérprete lógico pueda tejer
+
+el nivel
+la última responsabilidad de un nivel es su out: la frase en el lenguaje del padre, su relation
+lo que para los hermanos es execute, para el nivel es un dispatch hacia el nivel de afuera; los dispatch suben, los execute bajan, todo sucede en matrix
+relations es transversal: con ella la primitiva enciende sus sensores (adentro) y el nivel cuenta su frase (afuera)
+
