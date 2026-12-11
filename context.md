@@ -66,3 +66,9 @@ la última responsabilidad de un nivel es su out: la frase en el lenguaje del pa
 lo que para los hermanos es execute, para el nivel es un dispatch hacia el nivel de afuera; los dispatch suben, los execute bajan, todo sucede en matrix
 relations es transversal: con ella la primitiva enciende sus sensores (adentro) y el nivel cuenta su frase (afuera)
 
+pipetree
+pipetree vive afuera del catálogo, es el tío: lee el catálogo y nadie en el catálogo lo importa
+core -> la gramática; catalog -> las realidades, sus palabras y sus piezas; pipetree -> lee lo que ofrece cada pieza; el intérprete le pregunta y teje
+lo que para un nivel es un árbol entero, para el de arriba es una primitiva: solo ve su port
+pipetree valida y descubre sobre typeparts, con margen por grupos: qué entra en un port y qué nivel resuena
+

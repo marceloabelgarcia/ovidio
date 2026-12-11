@@ -12,6 +12,12 @@ No repite lo que ya dicen context.md ni `src/catalog/html/core/primitives/primit
   - El piloto `Channels` (field) ya valida la pertenencia a una lista de un solo nivel: `'number'` es una opción de `inputType`.
   - El margen sería pertenecer a un grupo de grupos (mascotas › felinos › gatos), y la validación tendría que recorrerlo hacia abajo.
 - **La resonancia sería un mecanismo nuevo.** Que un nivel encuentre el suyo no existe todavía, y no se construye sin pedido explícito.
+- **El piloto `Channels`.** Commit `1324516`, quitado en `ec9b959`.
+  - Era un tipo de TypeScript que derivaba de las palabras de field el tipo de sus tres canales.
+  - Al compilar marcaba una opción mal escrita, un hueco inexistente, un hecho que field no sensa y una orden que no ejecuta.
+  - Se quitó porque era un reflejo en el editor, no el lenguaje, y porque obligaba al catálogo a depender de quien valida.
+  - Quedaron las palabras literales (`as const`) y las palabras de los tres canales de field (`change`, `changed`, `set`).
+  - Si algún día se quiere de vuelta en el editor, la forma está en ese commit.
 - **Pendiente sobre inner.** En el relato, inner es lo que ve el user. En context.md, inner no es un cruce sino lo que el lugar lleva adentro. Falta decidir cuál de las dos lecturas queda.
 
 ## ideas que salieron, candidatas a context.md
