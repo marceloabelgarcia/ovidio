@@ -1,5 +1,5 @@
 import { Output, Port, TypePart } from 'core/types'
-import { PipeContainer } from '~/pipetree/core/pipe-container'
+import { PipeContainer } from '~/pipetree/catalog/process/core/pipe-container'
 
 export const logContainer = { name: 'log-container', type: [] } satisfies TypePart
 

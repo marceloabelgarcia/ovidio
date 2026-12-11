@@ -7,7 +7,7 @@ import { HtmlExample } from 'catalog/html/widgets/html/example'
 import { InputExample } from 'catalog/html/widgets/input/example'
 import { RadioExample } from 'catalog/html/widgets/radio/example'
 import { ToggleExample } from 'catalog/html/widgets/toggle/example'
-import { SquareRoot } from '~/pipetree/levels/square-root'
+import { SquareRoot } from '~/pipetree/catalog/example/square-root'
 
 new Widget(new AppContainer(), [
   { child: TextExample },

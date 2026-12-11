@@ -1,12 +1,12 @@
 import { ChildProcess, spawn } from 'node:child_process'
 import { Output, Port, Resource, Trigger, TypePart } from 'core/types'
 import { Message } from 'catalog/process/core/types'
-import { PipeContainer } from '~/pipetree/core/pipe-container'
-import { actions } from '~/pipetree/core/types'
+import { PipeContainer } from '~/pipetree/catalog/process/core/pipe-container'
+import { actions } from '~/pipetree/catalog/process/core/types'
 
 export const command = { name: 'command', type: 'string' } as const satisfies TypePart
 export const processContainer = { name: 'process-container', type: [command] } as const satisfies TypePart
-export { exited, spawned } from '~/pipetree/core/types'
+export { exited, spawned } from '~/pipetree/catalog/process/core/types'
 
 export class ProcessContainer extends PipeContainer {
   readonly process: ChildProcess

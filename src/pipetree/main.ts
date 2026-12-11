@@ -1,10 +1,10 @@
 import { Port, TypePart } from 'core/types'
 import { Widget } from 'core/widget'
 import { ping, pong } from 'catalog/process/core/types'
-import { PipeContainer, pipeContainer } from '~/pipetree/core/pipe-container'
-import { command, spawned } from '~/pipetree/core/primitives/process'
-import { Log } from '~/pipetree/levels/log'
-import { Process } from '~/pipetree/levels/process'
+import { PipeContainer, pipeContainer } from '~/pipetree/catalog/process/core/pipe-container'
+import { command, spawned } from '~/pipetree/catalog/process/core/primitives/process'
+import { Log } from '~/pipetree/catalog/process/levels/log'
+import { Process } from '~/pipetree/catalog/process/levels/process'
 
 const born = { name: spawned.name, type: spawned.name }
 const ponged: TypePart = { name: pong.name, type: [pong] }
