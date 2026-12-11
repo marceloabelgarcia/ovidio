@@ -46,7 +46,7 @@ export class PipetreeContainer extends Mother {
           const source = readFileSync(file, 'utf8')
           for (const [name, value] of Object.entries(await import(file))) {
             if (isPart(value)) {
-              if (!reading.words.some((word) => word.part === value)) reading.words.push({ piece: `${path}#${name}`, part: value })
+              if (new RegExp(`\\bconst ${name}\\b`).test(source)) reading.words.push({ piece: `${path}#${name}`, part: value })
             } else if (typeof value === 'function' && source.includes(`class ${name} `))
               reading.pieces.set(value, { piece: `${path}#${name}`, reality })
           }
