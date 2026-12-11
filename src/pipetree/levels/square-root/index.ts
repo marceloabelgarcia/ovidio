@@ -1,3 +1,4 @@
+import { Children } from 'core/mother'
 import { Port, TypePart } from 'core/types'
 import { Widget } from 'core/widget'
 import { MasterContainer } from 'catalog/example/master/container'
@@ -38,12 +39,14 @@ const logPort: Port = {
   trigger: { name: 'trigger', type: [showWhenChanged, showWhenRooted] },
 }
 
-export class PipeExample extends Widget {
+export const recipe: Children = [
+  { child: Input, port: inputPort },
+  { child: Sqrt, port: sqrtPort },
+  { child: Log, port: logPort },
+]
+
+export class SquareRoot extends Widget {
   constructor(port: Port = {}) {
-    super(new MasterContainer({ name: 'element', type: [example] }, port), [
-      { child: Input, port: inputPort },
-      { child: Sqrt, port: sqrtPort },
-      { child: Log, port: logPort },
-    ], port)
+    super(new MasterContainer({ name: 'element', type: [example] }, port), recipe, port)
   }
 }
