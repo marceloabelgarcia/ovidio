@@ -1,6 +1,5 @@
 import { HtmlContainer } from 'catalog/html/core/html-container'
 import { element, input, string } from 'catalog/html/core/type-part'
-import { actions } from 'catalog/html/core/types'
 import { Mother } from 'core/mother'
 import { noun } from 'core/resource'
 import { Output, Port, Trigger, TypePart } from 'core/types'
@@ -29,20 +28,7 @@ export const fieldContainer = {
   type: [fieldElement, inputType, placeholder]
 } as const satisfies TypePart
 
-export const change = {
-  name: actions.change.verb,
-  type: actions.change.finished
-} as const satisfies Trigger
-
-export const changed = {
-  name: actions.change.finished,
-  type: [change]
-} as const satisfies TypePart
-
-export const set = {
-  name: 'set',
-  type: []
-} as const satisfies TypePart
+export { change, changed, set } from 'catalog/html/core/types'
 
 export class FieldContainer extends HtmlContainer {
   readonly name: string

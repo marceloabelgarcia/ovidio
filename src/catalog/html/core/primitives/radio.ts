@@ -8,22 +8,24 @@ import { Output, Port, Trigger, TypePart } from 'core/types'
 export const radioElement = {
   name: element.name,
   type: [fieldset]
-} satisfies TypePart
+} as const satisfies TypePart
 
 export const radioContainer = {
   name: 'radio-container',
   type: [radioElement]
-} satisfies TypePart
+} as const satisfies TypePart
 
 export const label = {
   name: 'label',
   type: [{ name: className.name, type: 'label' }]
-} satisfies TypePart
+} as const satisfies TypePart
 
 export const labelElement = {
   name: element.name,
   type: [label]
-} satisfies TypePart
+} as const satisfies TypePart
+
+export { change, changed, set } from 'catalog/html/core/types'
 
 const radio = (name: string, value: string): TypePart => ({
   name: input.name,

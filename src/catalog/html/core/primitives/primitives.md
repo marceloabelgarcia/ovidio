@@ -82,17 +82,16 @@ Qué lee cada primitiva de su port. Todos los ejemplos están tomados de los eje
 Lo que no es parejo:
 - **Los hijos del sustantivo significan tres cosas distintas.** En view, box, field y toggle son atributos que elige el contrato. En inner son el contenido. En radio son las opciones, o sea datos. Por eso el radio no puede recibir atributos por el port: se mezclarían con sus opciones. Falta decidir por dónde viaja una lista.
 - **El `name` del sustantivo solo es una caja en las primitivas de almacén.** En button el `name` es el actor (`user`). En view, box e inner no lo lee nadie.
-- **Button y field exportan su vocabulario; toggle y radio todavía no.**
+- **Todas exportan su vocabulario.**
   - Button exporta `released`, `clicked`, `relations` y `buttonPort`.
-  - Field exporta las palabras de sus tres canales, literales (`as const`): `change`, `changed` y `set`.
-  - Toggle y radio no exportan su relation `changed`, así que sus ejemplos la escriben a mano.
+  - Field, toggle y radio ofrecen las palabras de sus tres canales: `change`, `changed` y `set`. Las tres sensan el mismo hecho y ejecutan la misma orden, así que esas palabras viven una sola vez en `html/core/types`, junto a los verbos, y cada primitiva las re-exporta. Sus ejemplos ya no las escriben a mano.
 
 ## los datos comunes
 
 **Quién define cada palabra:**
 - `core/types`: `TypePart`, `Port`, `Action { verb, actor, progress, finished }`, `Trigger`, `Resource`.
 - `html/core/type-part`: `string`, `text`, `html`, `className`, `div`, `span`, `button`, `input`, `fieldset`, `element`, y `htmlContainer`, que no se usa.
-- `html/core/types`: `actions` (input, click, change, todas con actor `user`) y `sensing`, que solo usa el legacy.
+- `html/core/types`: `actions` (input, click, change, todas con actor `user`); `change`, `changed` y `set`, las palabras que comparten las primitivas de almacén; y `sensing`, que solo usa el legacy.
 - `catalog/example/types`: `example`, el div flex-col que hospeda a cada ejemplo.
 
 **Repetidas o que chocan:**
@@ -129,11 +128,10 @@ Lo que no es parejo:
 
 En el orden que propongo:
 
-1. **Que toggle y radio exporten las palabras de sus tres canales,** igual que field.
-2. **Decidir qué son los hijos del sustantivo cuando hay una lista.** Esto también lo necesita select.
-3. **El lugar de los ejemplos:** que salga del catálogo nuevo (por ejemplo, un Box flex-col) en vez de `MasterContainer`.
-4. **Probar `execute`** con un ejemplo donde un hermano escriba la caja. Por ejemplo, que Cargar lleve un valor.
-5. **Limpiar:** los comentarios, los `console.log`, el `click` repetido, el `text` que choca y la palabra del atributo `type`.
-6. **fieldset:** probarlo en un ejemplo nuevo, o hacerlo una elección de view, porque es estructura sin comportamiento.
-7. **select,** el siguiente del almacén.
-8. **log:** cuando deje de ser herramienta.
+1. **Decidir qué son los hijos del sustantivo cuando hay una lista.** Esto también lo necesita select.
+2. **El lugar de los ejemplos:** que salga del catálogo nuevo (por ejemplo, un Box flex-col) en vez de `MasterContainer`.
+3. **Probar `execute`** con un ejemplo donde un hermano escriba la caja. Por ejemplo, que Cargar lleve un valor.
+4. **Limpiar:** los comentarios, los `console.log`, el `click` repetido, el `text` que choca y la palabra del atributo `type`.
+5. **fieldset:** probarlo en un ejemplo nuevo, o hacerlo una elección de view, porque es estructura sin comportamiento.
+6. **select,** el siguiente del almacén.
+7. **log:** cuando deje de ser herramienta.

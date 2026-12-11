@@ -1,20 +1,10 @@
-import { Port, Trigger, TypePart } from 'core/types'
+import { Port, TypePart } from 'core/types'
 import { Widget } from 'core/widget'
 import { MasterContainer } from 'catalog/example/master/container'
 import { example } from 'catalog/example/types'
-import { actions } from 'catalog/html/core/types'
+import { changed } from 'catalog/html/core/primitives/radio'
 import { Log } from 'catalog/html/widgets/log'
 import { Radio } from './'
-
-const change: Trigger = {
-  name: actions.change.verb,
-  type: actions.change.finished
-}
-
-const changed: TypePart = {
-  name: actions.change.finished,
-  type: [change]
-}
 
 const sizePort: Port = {
   input: {
@@ -42,7 +32,7 @@ const colorPort: Port = {
 
 const showWhenChanged: TypePart = {
   name: 'show',
-  type: [{ name: actions.change.finished, type: actions.change.finished }]
+  type: [{ name: changed.name, type: changed.name }]
 }
 
 const logPort: Port = {

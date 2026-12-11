@@ -4,28 +4,30 @@ import { Mother } from 'core/mother'
 import { noun } from 'core/resource'
 import { Output, Port, Trigger, TypePart } from 'core/types'
 
-export const checkbox = { name: 'checkbox', type: 'checkbox' } satisfies TypePart
-export const toggle = { name: 'toggle', type: 'toggle' } satisfies TypePart
+export const checkbox = { name: 'checkbox', type: 'checkbox' } as const satisfies TypePart
+export const toggle = { name: 'toggle', type: 'toggle' } as const satisfies TypePart
 
 export const checkboxInput = {
   name: input.name,
   type: [{ name: 'type', type: 'checkbox' }]
-} satisfies TypePart
+} as const satisfies TypePart
 
 export const toggleElement = {
   name: element.name,
   type: [checkboxInput]
-} satisfies TypePart
+} as const satisfies TypePart
 
 export const toggleClass = {
   name: className.name,
   type: [checkbox, toggle]
-} satisfies TypePart
+} as const satisfies TypePart
 
 export const toggleContainer = {
   name: 'toggle-container',
   type: [toggleElement, toggleClass]
-} satisfies TypePart
+} as const satisfies TypePart
+
+export { change, changed, set } from 'catalog/html/core/types'
 
 export class ToggleContainer extends HtmlContainer {
   readonly name: string

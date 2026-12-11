@@ -1,4 +1,4 @@
-import { Action, Port } from 'core/types'
+import { Action, Port, Trigger, TypePart } from 'core/types'
 
 /** El vocabulario del DOM: lo que sus sensores captan. Hoy `verb` es el nombre del evento. */
 export const actions = {
@@ -21,6 +21,21 @@ export const actions = {
         finished: 'changed',
     },
 } as const satisfies { [key: string]: Action }
+
+export const change = {
+    name: actions.change.verb,
+    type: actions.change.finished
+} as const satisfies Trigger
+
+export const changed = {
+    name: actions.change.finished,
+    type: [change]
+} as const satisfies TypePart
+
+export const set = {
+    name: 'set',
+    type: []
+} as const satisfies TypePart
 
 /**
  * El port con la relation identidad: enciende el sensor de `action` y lo cuenta igual (change → changed).
