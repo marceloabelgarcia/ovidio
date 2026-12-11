@@ -11,4 +11,8 @@ export const doubts = [
     question: 'Dijiste que el último nivel de example debería estar en el nivel app. ¿Quiere decir que app/main.ts junta los examples de cada catálogo (html, math, services…), y que esos juntadores son el paso del main del navegador que espera nombres?',
     answer: '',
   },
+  {
+    question: 'Tu respuesta 2 dice «que sea levels si hay algo nuevo» y también «siguen siendo widgets similar al catálogo». Hoy pipetree/catalog/process/levels tiene Process y Log, que son widgets como los de src/catalog/html/widgets, sin nada nuevo. ¿La carpeta queda levels desde ya, o se llama widgets como en src/catalog mientras no haya nada nuevo, y pasa a levels cuando aparezca lo de los levels activos esperando el flujo? No renombro nada hasta tu respuesta.',
+    answer: '',
+  },
 ]
