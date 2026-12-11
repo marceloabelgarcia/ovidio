@@ -1,3 +1,3 @@
-import { Runtimes } from '~/pipetree/catalog/example/runtimes'
+import { ProcessExample } from '~/pipetree/catalog/process/levels/process/example'
 
-new Runtimes()
+new ProcessExample()

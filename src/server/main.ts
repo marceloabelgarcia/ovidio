@@ -1,7 +1,7 @@
 import { Port, TypePart } from 'core/types'
 import { Widget } from 'core/widget'
 import { ParentContainer } from 'catalog/process/core/primitives/parent'
-import { ping, pong } from '~/pipetree/catalog/example/runtimes/types'
+import { ping, pong } from '~/pipetree/catalog/process/levels/process/types'
 import { ServerApp } from 'catalog/server/example'
 
 const pongWhenPing: TypePart = { name: pong.name, type: [ping] }

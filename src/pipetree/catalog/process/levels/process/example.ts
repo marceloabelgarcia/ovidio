@@ -4,8 +4,8 @@ import { Widget } from 'core/widget'
 import { PipeContainer, pipeContainer } from '~/pipetree/catalog/process/core/pipe-container'
 import { command, spawned } from '~/pipetree/catalog/process/core/primitives/process'
 import { Log } from '~/pipetree/catalog/process/levels/log'
-import { Process } from '~/pipetree/catalog/process/levels/process'
-import { ping, pong } from '~/pipetree/catalog/example/runtimes/types'
+import { Process } from './'
+import { ping, pong } from './types'
 
 const born = { name: spawned.name, type: spawned.name }
 const ponged: TypePart = { name: pong.name, type: [pong] }
@@ -34,7 +34,7 @@ export const recipe: Children = [
   { child: Log, port: log },
 ]
 
-export class Runtimes extends Widget {
+export class ProcessExample extends Widget {
   constructor(port: Port = {}) {
     super(new PipeContainer(pipeContainer, port), recipe, port)
   }

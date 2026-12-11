@@ -6,7 +6,7 @@ import { example } from 'catalog/example/types'
 import { Input } from 'catalog/html/widgets/input'
 import { Log } from 'catalog/html/widgets/log'
 import { changed, inputType, numberType, placeholder } from 'catalog/html/core/primitives/field'
-import { Sqrt } from 'catalog/math/operators/sqrt'
+import { Sqrt } from './'
 import { actions } from 'catalog/math/core/types'
 
 const x: TypePart = { name: 'x', type: 'number' }
@@ -45,7 +45,7 @@ export const recipe: Children = [
   { child: Log, port: logPort },
 ]
 
-export class SquareRoot extends Widget {
+export class SqrtExample extends Widget {
   constructor(port: Port = {}) {
     super(new MasterContainer({ name: 'element', type: [example] }, port), recipe, port)
   }
