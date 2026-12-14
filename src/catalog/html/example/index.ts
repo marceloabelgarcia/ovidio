@@ -1,7 +1,6 @@
 import { Port, TypePart } from 'core/types'
 import { Widget } from 'core/widget'
-import { HtmlContainer } from 'catalog/html/core/html-container'
-import { div } from 'catalog/html/core/type-part'
+import { ViewContainer } from 'catalog/html/core/primitives/view'
 import { changed } from 'catalog/html/core/primitives/field'
 import { Button, released } from 'catalog/html/widgets/button'
 import { Log } from 'catalog/html/widgets/log'
@@ -38,7 +37,7 @@ const logPort: Port = {
 
 export class HtmlExamples extends Widget {
   constructor(port: Port = {}) {
-    super(new HtmlContainer({ name: 'element', type: [div] }, port), [
+    super(new ViewContainer(port), [
       { child: Button, port: loadPort },
       { child: TextExample },
       { child: HtmlExample },

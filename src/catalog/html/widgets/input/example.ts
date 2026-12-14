@@ -1,7 +1,6 @@
 import { Port, Trigger, TypePart } from 'core/types'
 import { Widget } from 'core/widget'
-import { HtmlContainer } from 'catalog/html/core/html-container'
-import { div } from 'catalog/html/core/type-part'
+import { ViewContainer } from 'catalog/html/core/primitives/view'
 import { Input, inputType } from './'
 import { changed, numberType, placeholder, set } from 'catalog/html/core/primitives/field'
 
@@ -29,7 +28,7 @@ const examplePort: Port = {
 
 export class InputExample extends Widget {
   constructor(port: Port = {}) {
-    super(new HtmlContainer({ name: 'element', type: [div] }, port), [
+    super(new ViewContainer(port), [
       { child: Input, port: examplePort },
     ], port)
   }
