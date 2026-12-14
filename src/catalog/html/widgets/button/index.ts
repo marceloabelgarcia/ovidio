@@ -4,7 +4,6 @@ import { Html } from 'catalog/html/widgets/html'
 import { noun } from 'core/resource'
 import { Port, Trigger, TypePart, Action } from 'core/types'
 import { Widget } from 'core/widget'
-import { text, html } from 'catalog/html/core/type-part'
 
 export const click: Action = {
   verb: 'click',
@@ -28,16 +27,6 @@ export const relations: TypePart =
     name: 'relation', 
     type: [clicked] 
   }
-
-export const buttonPort = {
-  input: text,
-  relations
-} satisfies Port
-
-export const htmlButtonPort = {
-  input: html,
-  relations
-} satisfies Port
 
 
 export class Button extends Widget {
