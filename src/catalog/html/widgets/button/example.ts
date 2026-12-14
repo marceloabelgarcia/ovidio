@@ -2,35 +2,29 @@ import { Port, Action, Trigger, TypePart } from 'core/types'
 import { Widget } from 'core/widget'
 import { HtmlContainer } from 'catalog/html/core/html-container'
 import { div } from 'catalog/html/core/type-part'
-import { Log } from 'catalog/html/widgets/log'
 import { Button, HtmlButton, released } from './'
 import { BoxContainer, boxClass, flexRow } from 'catalog/html/containers/box'
 
- const submit: Action = {
+const submit: Action = {
   verb: 'submit',
   actor: 'system',
   progress: 'submitting',
   finished: 'submitted',
 }
 
- const order: Trigger = {
+export const order: Trigger = {
   name: submit.verb,
   type: submit.verb
 }
 
- const nothing: Trigger = {
+export const nothing: Trigger = {
   name: 'nothing',
   type: 'nothing'
 }
 
-const relations2: TypePart = {
-  name: 'relation',
-  type: [
-    {
-      name: 'nothing',
-      type: [released]
-    }
-  ]
+const nothingWhenReleased: TypePart = {
+  name: nothing.name,
+  type: [released]
 }
 
 const examplePort: Port = {
@@ -38,15 +32,13 @@ const examplePort: Port = {
     name: 'user',
     type: 'Guardar'
   },
-  relations: relations2
+  relations: { name: 'relation', type: [nothingWhenReleased] }
 }
 
 const submitWhenReleased: TypePart = {
-  name: 'submit',
+  name: order.name,
   type: [released]
 }
-
- 
 
 const strongPort: Port = {
   input: {
@@ -54,16 +46,6 @@ const strongPort: Port = {
     type: 'Hola <strong>mundo</strong>, <em>Guardar</em>'
   },
   relations: { name: 'relation', type: [submitWhenReleased] }
-}
-
-const showWhenSubmit: TypePart = {
-  name: 'show',
-  type: [order]
-}
-
-const showWhenNothing: TypePart = {
-  name: 'show',
-  type: [nothing]
 }
 
 const row: TypePart = {
@@ -84,33 +66,10 @@ class Buttons extends Widget {
   }
 }
 
-const logsPort: Port = {
-  trigger: { name: 'trigger', type: [showWhenSubmit, showWhenNothing] }
-}
-
-class Logs extends Widget {
-  constructor(port: Port = {}) {
-    super(new BoxContainer(port), [
-      {
-        child: Log, port: {
-          trigger: { name: 'trigger', type: [showWhenSubmit, showWhenNothing] }
-        }
-      },
-      {
-        child: Log, port: {
-          trigger: { name: 'trigger', type: [showWhenNothing] }
-        }
-      },
-    ], port)
-  }
-}
-
-
 export class ButtonExample extends Widget {
   constructor(port: Port = {}) {
     super(new HtmlContainer({ name: 'element', type: [div] }, port), [
       { child: Buttons, port: rowPort },
-      { child: Logs, port: logsPort },
     ], port)
   }
 }

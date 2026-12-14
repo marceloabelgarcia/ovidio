@@ -2,30 +2,15 @@ import { Port, Trigger, TypePart } from 'core/types'
 import { Widget } from 'core/widget'
 import { HtmlContainer } from 'catalog/html/core/html-container'
 import { div } from 'catalog/html/core/type-part'
-import { Log } from 'catalog/html/widgets/log'
 import { Input, inputType } from './'
 import { changed, numberType, placeholder, set } from 'catalog/html/core/primitives/field'
-import { Button, released } from 'catalog/html/widgets/button'
 
-const load: Trigger = {
+export const load: Trigger = {
   name: 'load',
   type: 'load'
 }
 
-const loadWhenReleased: TypePart = {
-  name: 'load',
-  type: [released]
-}
-
-const buttonPort: Port = {
-  input: {
-    name: 'user',
-    type: 'Cargar'
-  },
-  relations: { name: 'relation', type: [loadWhenReleased] }
-}
-
-const setWhenLoad = {
+export const setWhenLoad: TypePart = {
   name: set.name,
   type: [load]
 }
@@ -42,25 +27,10 @@ const examplePort: Port = {
   trigger: { name: 'trigger', type: [setWhenLoad] }
 }
 
-const showWhenChanged: TypePart = {
-  name: 'show',
-  type: [{ name: changed.name, type: changed.name }]
-}
-const showWhenLoad: TypePart = {
-  name: 'show',
-  type: [load]
-}
-
-const logPort: Port = {
-  trigger: { name: 'trigger', type: [showWhenChanged, showWhenLoad] }
-}
-
 export class InputExample extends Widget {
   constructor(port: Port = {}) {
     super(new HtmlContainer({ name: 'element', type: [div] }, port), [
-      { child: Button, port: buttonPort },
       { child: Input, port: examplePort },
-      { child: Log, port: logPort },
     ], port)
   }
 }
