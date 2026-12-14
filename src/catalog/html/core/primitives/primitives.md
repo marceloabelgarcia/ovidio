@@ -10,7 +10,7 @@ Revisado contra context.md: el orden de las realidades, la frase de una primitiv
 | view | aloja | ninguno, es estructura | Box, solo su contrato | sana. La clase `ViewContainer` no la usa nadie |
 | inner | inner | ninguno, es contenido | Text, Html, las opciones de Radio | sana |
 | button | aloja (Text o Html) | trigger de nacimiento | Button, HtmlButton | sana. Le sobran un comentario y un `console.log` |
-| field | hoja: termina el árbol | almacén: string, number | Input | sana. `execute` sin probar |
+| input | hoja: termina el árbol | almacén: string, number | Input, las opciones del ejemplo de input | sana. `execute` sin probar |
 | toggle | hoja: termina el árbol | almacén: boolean | Toggle | sana. `execute` sin probar; el nombre está pendiente |
 | radio | inner: las opciones | almacén: un string elegido de una lista | Radio | sana. `execute` sin probar |
 | fieldset | aloja | ninguno, es estructura | solo legacy | forma nueva, pero ningún ejemplo nuevo la prueba |
@@ -41,7 +41,7 @@ Hay dos narrativas: la estructura, que es el contrato, y el valor, que es la caj
    - Un hueco cuyo tipo es una lista es una elección; si nadie elige, queda la primera opción.
    - Un hueco cuyo tipo es un string es una hoja libre.
    - Lo que no está en el contrato se ignora.
-4. La primitiva declara sus huecos (`fieldElement`, `inputType`, `placeholder`) y los junta en su contrato (`fieldContainer`).
+4. La primitiva declara sus huecos (`inputElement`, `inputType`, `inputName`, `inputValue`, `placeholder`) y los junta en su contrato (`inputContainer`).
 5. Un container hereda el contrato y le suma huecos: `boxContainer = [...viewContainer.type, boxClass]`.
 6. El widget le da al port su vocabulario (`textPort`, `buttonPort`, `released`). Si hace falta, traduce un sustantivo simple al contrato. Por ejemplo, Text convierte `{ name, type: 'Hola' }` en `{ name, type: [{ text: 'Hola' }] }`.
 7. El ejemplo escribe el port concreto: es el inner del catálogo.
@@ -66,7 +66,7 @@ Qué lee cada primitiva de su port. Todos los ejemplos están tomados de los eje
 | box | además, `class`: flex-col o flex-row | — | — |
 | inner | `text` o `html` | — | — |
 | button | — (la etiqueta va a su hijo Text o Html) | el evento del DOM que nombra la relation | — |
-| field | `type`: text, number o password; `placeholder` | `change` | la caja con su nombre → `value` |
+| input | `type`: text, number, password o radio; `name`, `value` y `placeholder` | `change` | la caja con su nombre → `value` |
 | toggle | `class`: checkbox o toggle | `change` | la caja con su nombre → `checked` |
 | radio | las opciones: `{ name: valor, type: rótulo }` | `change` (sube desde las opciones) | la caja con su nombre → marca la opción |
 | fieldset | `element`: fieldset | — | — |
@@ -80,11 +80,11 @@ Qué lee cada primitiva de su port. Todos los ejemplos están tomados de los eje
 ```
 
 Lo que no es parejo:
-- **Los hijos del sustantivo significan tres cosas distintas.** En view, box, field y toggle son atributos que elige el contrato. En inner son el contenido. En radio son las opciones, o sea datos. Por eso el radio no puede recibir atributos por el port: se mezclarían con sus opciones. Falta decidir por dónde viaja una lista.
+- **Los hijos del sustantivo significan tres cosas distintas.** En view, box, input y toggle son atributos que elige el contrato. En inner son el contenido. En radio son las opciones, o sea datos. Por eso el radio no puede recibir atributos por el port: se mezclarían con sus opciones. Falta decidir por dónde viaja una lista.
 - **El `name` del sustantivo solo es una caja en las primitivas de almacén.** En button el `name` es el actor (`user`). En view, box e inner no lo lee nadie.
 - **Todas exportan su vocabulario.**
   - Button exporta `released`, `clicked`, `relations` y `buttonPort`.
-  - Field, toggle y radio ofrecen las palabras de sus tres canales: `change`, `changed` y `set`. Las tres sensan el mismo hecho y ejecutan la misma orden, así que esas palabras viven una sola vez en `html/core/types`, junto a los verbos, y cada primitiva las re-exporta. Sus ejemplos ya no las escriben a mano.
+  - Input, toggle y radio ofrecen las palabras de sus tres canales: `change`, `changed` y `set`. Las tres sensan el mismo hecho y ejecutan la misma orden, así que esas palabras viven una sola vez en `html/core/types`, junto a los verbos, y cada primitiva las re-exporta. Sus ejemplos ya no las escriben a mano.
 
 ## los datos comunes
 
@@ -97,7 +97,7 @@ Lo que no es parejo:
 **Repetidas o que chocan:**
 - `click` está dos veces: en `html/core/types` y en `widgets/button`, con los mismos valores. El código nuevo no usa `actions.click`.
 - `text` nombra dos cosas: un TypePart en `type-part` y una función de formato en `log.ts`.
-- Varios atributos del input van escritos como literales: `'type'` (en field, toggle y radio), `'name'` y `'value'` (en radio) y `'class'` (en log y en `example`). A `type-part` le falta la palabra del atributo `type` del input.
+- Varios atributos del input van escritos como literales: `'type'` (en input, toggle y radio), `'name'` y `'value'` (en input y radio) y `'class'` (en log y en `example`). A `type-part` le falta la palabra del atributo `type` del input.
 - `label` vive en `radio.ts`. Si otra primitiva lo necesita, sube a `type-part`.
 - `element.type` es la colección de elements que ofrece el core de html, y cada primitiva toma un recorte de ella (`viewElement`: div, span). Que el código no la lea como lista está bien: es el lenguaje, no un sobrante. Lo que todavía no es una relación es `className`, que sigue siendo una hoja libre (`type: string`) y no la colección de sus clases.
 - Tres tags traen la clase fija en `type-part`: button, input y fieldset. Box y toggle, en cambio, eligen su clase por el contrato. La clase de fieldset trae dos colores de borde.
@@ -123,6 +123,7 @@ Lo que no es parejo:
 - `cb0dcbd`: sale `InputContainer`; lo reemplaza `FieldContainer`.
 - `1bc7d53`: `primitives-legacy`, con dialog, form, link, nav, output, panel, router, slider y trail.
 - `9060108`: app al contrato (`appElement`, `appContainer`); field y toggle cierran `append`, porque un input termina el árbol.
+- Sale `FieldContainer`: `InputContainer` suma `name`, `value` y `radio`, y se queda con el almacén de field.
 
 ## pendientes
 

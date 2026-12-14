@@ -5,7 +5,7 @@ import { HtmlContainer } from 'catalog/html/core/html-container'
 import { example } from 'catalog/example/types'
 import { Input } from 'catalog/html/widgets/input'
 import { Log } from 'catalog/html/widgets/log'
-import { changed, inputType, numberType, placeholder } from 'catalog/html/core/primitives/field'
+import { changed, inputType, numberType, placeholder } from 'catalog/html/core/primitives/input'
 import { Sqrt } from './'
 import { actions } from 'catalog/math/core/types'
 

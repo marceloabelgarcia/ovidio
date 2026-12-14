@@ -3,9 +3,8 @@ import { Widget } from 'core/widget'
 import { HtmlContainer } from 'catalog/html/core/html-container'
 import { example } from 'catalog/example/types'
 import { Log } from 'catalog/html/widgets/log'
-import { Input, Input2 } from './'
-import { changed, inputType, numberType, placeholder, set } from 'catalog/html/core/primitives/field'
-import { inputName, inputValue, radioType } from 'catalog/html/core/primitives/input'
+import { Input } from './'
+import { changed, inputName, inputType, inputValue, numberType, placeholder, radioType, set } from 'catalog/html/core/primitives/input'
 import { Button, released } from 'catalog/html/widgets/button'
 
 const load: Trigger = {
@@ -73,9 +72,9 @@ export class InputExample extends Widget {
       { child: Button, port: buttonPort },
       { child: Input, port: examplePort },
       { child: Log, port: logPort },
-      { child: Input2, port: option('s') },
-      { child: Input2, port: option('m') },
-      { child: Input2, port: option('l') },
+      { child: Input, port: option('s') },
+      { child: Input, port: option('m') },
+      { child: Input, port: option('l') },
     ], port)
   }
 }
