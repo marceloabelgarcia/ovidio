@@ -3,36 +3,36 @@ import { TypePart } from 'core/types'
 
 export const string = 'string'
 
-export const text = {
+export const text: TypePart = {
     name: 'text',
     type: string
-} satisfies TypePart
+}
 
-export const html = {
+export const html: TypePart = {
     name: 'html',
     type: string
-} satisfies TypePart
+}
 
-export const className = {
+export const className: TypePart = {
     name: 'class',
     type: string
-} satisfies TypePart
+}
 
-export const div = {
+export const div: TypePart = {
     name: 'div',
     type: []
-} satisfies TypePart
+}
 
-export const span = {
+export const span: TypePart = {
     name: 'span',
     type: []
-} satisfies TypePart
+}
 
 
-export const button =
-    { name: 'button', type: [{ name: className.name, type: 'btn btn-primary' }] } satisfies TypePart
+export const button: TypePart =
+    { name: 'button', type: [{ name: className.name, type: 'btn btn-primary' }] }
 
-export const input = {
+export const input: TypePart = {
     name: 'input',
     type: [
         {
@@ -40,10 +40,10 @@ export const input = {
             type: 'input'
         }
     ]
-} satisfies TypePart
+}
 
 
-export const fieldset = {
+export const fieldset: TypePart = {
     name: 'fieldset',
     type: [
         {
@@ -51,9 +51,9 @@ export const fieldset = {
             type: 'fieldset border border-base-300 border-green-500 rounded-box p-3'
         }
     ]
-} satisfies TypePart
+}
 
-export const label = {
+export const label: TypePart = {
     name: 'label',
     type: [
         {
@@ -61,17 +61,17 @@ export const label = {
             type: 'label'
         }
     ]
-} satisfies TypePart
+}
 
 
-export const element =
+export const element: TypePart =
 {
     name: 'element',
     type: [button, input, div, span, fieldset, label]
-} as const satisfies TypePart
+}
 
 
-export const htmlContainer = {
+export const htmlContainer: TypePart = {
     name: 'container',
     type: [element]
-} satisfies TypePart
+}
