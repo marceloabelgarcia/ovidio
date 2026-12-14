@@ -1,4 +1,4 @@
-import { ButtonContainer } from 'catalog/html/core/primitives/button'
+import { ButtonContainer } from 'catalog/html/primitives/button'
 import { Text } from 'catalog/html/widgets/text'
 import { Html } from 'catalog/html/widgets/html'
 import { noun } from 'core/resource'

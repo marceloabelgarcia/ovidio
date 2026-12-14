@@ -1,4 +1,4 @@
-import { InnerContainer } from 'catalog/html/core/primitives/inner'
+import { InnerContainer } from 'catalog/html/primitives/inner'
 import { noun } from 'core/resource'
 import { Port } from 'core/types'
 import { Widget } from 'core/widget'

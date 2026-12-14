@@ -1,5 +1,5 @@
 import { HtmlContainer } from 'catalog/html/core/html-container'
-import { viewContainer } from 'catalog/html/core/primitives/view';
+import { viewContainer } from 'catalog/html/primitives/view';
 import { className } from 'catalog/html/core/type-part'
 import { Port, TypePart } from 'core/types'
 

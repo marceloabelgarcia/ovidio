@@ -1,8 +1,8 @@
 import { Port, Trigger, TypePart } from 'core/types'
 import { Widget } from 'core/widget'
-import { ViewContainer } from 'catalog/html/core/primitives/view'
+import { ViewContainer } from 'catalog/html/primitives/view'
 import { Input, inputType } from './'
-import { changed, numberType, placeholder, set } from 'catalog/html/core/primitives/field'
+import { changed, numberType, placeholder, set } from 'catalog/html/primitives/field'
 
 export const load: Trigger = {
   name: 'load',

@@ -1,4 +1,4 @@
-import { FieldContainer, fieldContainer, numberType, passwordType, radioType, textType } from 'catalog/html/core/primitives/field'
+import { FieldContainer, fieldContainer, numberType, passwordType, radioType, textType } from 'catalog/html/primitives/field'
 import { Port, TypePart } from 'core/types'
 import { Widget } from 'core/widget'
 

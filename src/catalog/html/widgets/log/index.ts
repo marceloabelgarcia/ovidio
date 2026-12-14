@@ -1,4 +1,4 @@
-import { LogContainer } from 'catalog/html/core/primitives/log'
+import { LogContainer } from 'catalog/html/primitives/log'
 import { Port } from 'core/types'
 import { Widget } from 'core/widget'
 

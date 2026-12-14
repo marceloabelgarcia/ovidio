@@ -1,6 +1,6 @@
 import { Port, Action, Trigger, TypePart } from 'core/types'
 import { Widget } from 'core/widget'
-import { ViewContainer } from 'catalog/html/core/primitives/view'
+import { ViewContainer } from 'catalog/html/primitives/view'
 import { Button, HtmlButton, released } from './'
 import { BoxContainer, boxClass, flexRow } from 'catalog/html/containers/box'
 
