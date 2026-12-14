@@ -8,12 +8,13 @@ Revisado contra context.md: el orden de las realidades, la frase de una primitiv
 | primitiva | realidad | cruce | la usa | calidad |
 |---|---|---|---|---|
 | view | aloja | ninguno, es estructura | Box, solo su contrato | sana. La clase `ViewContainer` no la usa nadie |
-| inner | inner | ninguno, es contenido | Text, Html, el rótulo de Radio | sana |
+| inner | inner | ninguno, es contenido | Text, Html, los rótulos de options | sana |
 | button | aloja (Text o Html) | trigger de nacimiento | Button, HtmlButton | sana. Le sobran un comentario y un `console.log` |
-| field | hoja: termina el árbol | almacén: string, number | Input, Radio | sana. `execute` sin probar |
+| field | hoja: termina el árbol | almacén: string, number | Input; options toma su contrato | sana. `execute` sin probar |
 | toggle | hoja: termina el árbol | almacén: boolean | Toggle | sana. `execute` sin probar; el nombre está pendiente |
-| fieldset | aloja | ninguno, es estructura | el lugar de `Sizes` en RadioExample, legacy | sana |
-| label | aloja: su input y su texto | ninguno, es estructura | Radio | sana |
+| fieldset | aloja | ninguno, es estructura | options (el lugar de Radio), legacy | sana |
+| label | aloja: su input y su texto | ninguno, es estructura | las opciones de options | sana |
+| options | hoja: sus opciones terminan el árbol | almacén: un string elegido de una lista | Radio | sana. `execute` sin probar; por ahora solo la rama del radio |
 | app | base: cuelga el árbol en `#app` | ninguno | `main.ts` | sana |
 | log | hoja | execute | Log, en todos los ejemplos | vieja. Por ahora es una herramienta |
 
@@ -70,6 +71,7 @@ Qué lee cada primitiva de su port. Todos los ejemplos están tomados de los eje
 | toggle | `class`: checkbox o toggle | `change` | la caja con su nombre → `checked` |
 | fieldset | `element`: fieldset | — | — |
 | label | `element`: label | — | — |
+| options | las opciones: `{ name: valor, type: rótulo }`. El lugar lo da el widget: Radio elige fieldset | `change` (sube desde las opciones) | la caja con su nombre → marca la opción |
 | log | el `name`, si lo tiene, filtra qué caja muestra | — | cualquier trigger que diga el port |
 
 ```ts
@@ -80,7 +82,7 @@ Qué lee cada primitiva de su port. Todos los ejemplos están tomados de los eje
 ```
 
 Lo que no es parejo:
-- **Los hijos del sustantivo significan tres cosas distintas.** En view, box, field, toggle y Radio son atributos que elige el contrato. En inner son el contenido. Las opciones de un radio no van en el sustantivo: el sustantivo es el campo (`size`) y su valor llega en esa caja. Falta decidir por qué canal llega la lista de opciones; por ahora el ejemplo las escribe estáticas.
+- **Los hijos del sustantivo significan tres cosas distintas.** En view, box, field y toggle son atributos que elige el contrato. En inner son el contenido. En options son las opciones: `size = { name: 'size', type: [s, m, l] }` es un hueco con sus opciones, como `inputType`, y el radio deja elegir una. Por eso options no puede recibir atributos por el port: se mezclarían con sus opciones. Su lugar lo da el widget, como field con Input.
 - **El `name` del sustantivo solo es una caja en las primitivas de almacén.** En button el `name` es el actor (`user`). En view, box e inner no lo lee nadie.
 - **Todas exportan su vocabulario.**
   - Button exporta `released`, `clicked`, `relations` y `buttonPort`.
@@ -133,7 +135,8 @@ Lo que no es parejo:
 - `ec21218`: lo anterior, con el map del grupo quitado.
 - `Radio` respeta lo que hace un input: es un label con su `Input` radio y su texto, y su sustantivo es el campo (`{ name: 'size', type: [{ value: 'S' }] }`). Los hijos del sustantivo pasan al `Input` como elecciones. Sale `Breakdown`: las opciones llegarán por otro canal, y por ahora el ejemplo escribe tres radios estáticos.
 - `fe085e9`: lo anterior. Se probó desglosar `sizes` con `Breakdown` y se descartó: por ahora ningún breakdown.
-- Los tres radios salen del ejemplo a un widget propio, `Sizes`, que los aloja en un `FieldsetContainer`. RadioExample monta `Sizes` y el Log.
+- `4d5afdb`: los tres radios salen del ejemplo a un widget propio, `Sizes`, que los aloja en un `FieldsetContainer`. RadioExample monta `Sizes` y el Log.
+- El radio recibe el hueco entero: `size = { name: 'size', type: [s, m, l] }`, con `s = { name: 's', type: 'S' }` (value y rótulo). `OptionsContainer(place, port)` es la primitiva del string elegido de una lista: guarda la caja `size`, siente el `change` que sube de sus opciones y `set` marca la opción. Cada opción es label, un input con el contrato de field y `type` radio (`radioInput`) e inner. El lugar lo da el widget: `Radio` le pasa `radioContainer` (fieldset). Select sería la otra rama: lugar `select` y cada opción un `<option>`.
 
 ## pendientes
 
