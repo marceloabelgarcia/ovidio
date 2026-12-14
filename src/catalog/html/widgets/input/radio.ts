@@ -2,7 +2,7 @@ import { HtmlContainer } from 'catalog/html/core/html-container'
 import { inputClass, inputName, inputValue, radioType } from 'catalog/html/core/primitives/field'
 import { className, element, fieldset, text } from 'catalog/html/core/type-part'
 import { Text } from 'catalog/html/widgets/text'
-import { Children } from 'core/mother'
+import { Breakdown } from 'core/breakdown'
 import { noun } from 'core/resource'
 import { Port, TypePart } from 'core/types'
 import { Widget } from 'core/widget'
@@ -28,18 +28,10 @@ export const labelElement = {
   type: [label]
 } as const satisfies TypePart
 
-const parts = (part?: TypePart): TypePart[] => (Array.isArray(part?.type) ? part.type : [])
-
-const breakdown = (port: Port): Children =>
-  parts(noun(port)).map((option) => ({
-    child: RadioOption,
-    port: { input: { name: noun(port)?.name ?? '', type: [option] }, relations: port.relations }
-  }))
-
 class RadioOption extends Widget {
   constructor(port: Port = {}) {
     const name = noun(port)?.name ?? ''
-    const [option = { name: inputValue.name, type: '' }] = parts(noun(port))
+    const value = String(noun(port)?.type ?? '')
     super(new HtmlContainer(labelElement, port), [
       {
         child: Input,
@@ -50,19 +42,24 @@ class RadioOption extends Widget {
               { name: inputType.name, type: radioType.name },
               { name: inputClass.name, type: radioType.name },
               { name: inputName.name, type: name },
-              option
+              { name: inputValue.name, type: value }
             ]
           },
           relations: port.relations
         }
       },
-      { child: Text, port: { input: { name: text.name, type: option.type } } }
+      { child: Text, port: { input: { name: text.name, type: value } } }
     ], port)
   }
 }
 
-export class Radio extends Widget {
+export class Radio extends Breakdown {
+  static leaf = RadioOption
+
   constructor(port: Port = {}) {
-    super(new HtmlContainer(radioContainer, port), breakdown(port), port)
+    const group = noun(port)
+    const items = Array.isArray(group?.type) ? group.type : []
+    const input = group && { name: group.name, type: items.map((item) => ({ name: group.name, type: item.type })) }
+    super({ ...port, input }, new HtmlContainer(radioContainer, port))
   }
 }

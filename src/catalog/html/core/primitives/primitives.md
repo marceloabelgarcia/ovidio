@@ -125,7 +125,9 @@ Lo que no es parejo:
 - `a06a23c`: radio con breakdown en el ejemplo de input; el input elige su clase (input o radio).
 - `80d7a1a`: `InputContainer` vuelve a llamarse `FieldContainer`, con el element input. El `type` pasa al widget Input, que le da a field su contrato.
 - `992b497`: el radio con breakdown sale del ejemplo y pasa a `widgets/input/radio.ts` (`Radio2`), con su contrato: `radioContainer` (fieldset) y `labelElement` (label).
-- Sale el radio viejo: `RadioContainer`, el widget de `widgets/radio` y su ejemplo. `Radio2` pasa a llamarse `Radio`.
+- `52de4d1`: sale el radio viejo: `RadioContainer`, el widget de `widgets/radio` y su ejemplo. `Radio2` pasa a llamarse `Radio`.
+- `4849470`: la colección `sizes` (`{ name: 'value', type: 'S' }` por ítem) arma el radio del ejemplo de input.
+- `Radio` extiende `Breakdown`: su lugar es el fieldset (`radioContainer`) y su hoja es `RadioOption`. Antes de desglosar, nombra cada ítem con el grupo (`{ name: 'sizes', type: 'S' }`), porque cada hoja recibe solo su parte.
 
 ## pendientes
 
