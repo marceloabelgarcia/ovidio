@@ -61,7 +61,7 @@ class RadioOption extends Widget {
   }
 }
 
-export class Radio2 extends Widget {
+export class Radio extends Widget {
   constructor(port: Port = {}) {
     super(new HtmlContainer(radioContainer, port), breakdown(port), port)
   }

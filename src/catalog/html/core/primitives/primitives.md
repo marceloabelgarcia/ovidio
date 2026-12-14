@@ -12,7 +12,6 @@ Revisado contra context.md: el orden de las realidades, la frase de una primitiv
 | button | aloja (Text o Html) | trigger de nacimiento | Button, HtmlButton | sana. Le sobran un comentario y un `console.log` |
 | field | hoja: termina el árbol | almacén: string, number | Input, las opciones del ejemplo de input | sana. `execute` sin probar |
 | toggle | hoja: termina el árbol | almacén: boolean | Toggle | sana. `execute` sin probar; el nombre está pendiente |
-| radio | inner: las opciones | almacén: un string elegido de una lista | Radio | sana. `execute` sin probar |
 | fieldset | aloja | ninguno, es estructura | solo legacy | forma nueva, pero ningún ejemplo nuevo la prueba |
 | app | base: cuelga el árbol en `#app` | ninguno | `main.ts` | sana |
 | log | hoja | execute | Log, en todos los ejemplos | vieja. Por ahora es una herramienta |
@@ -68,7 +67,6 @@ Qué lee cada primitiva de su port. Todos los ejemplos están tomados de los eje
 | button | — (la etiqueta va a su hijo Text o Html) | el evento del DOM que nombra la relation | — |
 | field | `class`: input o radio; `name`, `value` y `placeholder`. Input le suma `type`: text, number, password o radio | `change` | la caja con su nombre → `value` |
 | toggle | `class`: checkbox o toggle | `change` | la caja con su nombre → `checked` |
-| radio | las opciones: `{ name: valor, type: rótulo }` | `change` (sube desde las opciones) | la caja con su nombre → marca la opción |
 | fieldset | `element`: fieldset | — | — |
 | log | el `name`, si lo tiene, filtra qué caja muestra | — | cualquier trigger que diga el port |
 
@@ -84,7 +82,7 @@ Lo que no es parejo:
 - **El `name` del sustantivo solo es una caja en las primitivas de almacén.** En button el `name` es el actor (`user`). En view, box e inner no lo lee nadie.
 - **Todas exportan su vocabulario.**
   - Button exporta `released`, `clicked`, `relations` y `buttonPort`.
-  - Field, toggle y radio ofrecen las palabras de sus tres canales: `change`, `changed` y `set`. Las tres sensan el mismo hecho y ejecutan la misma orden, así que esas palabras viven una sola vez en `html/core/types`, junto a los verbos, y cada primitiva las re-exporta. Sus ejemplos ya no las escriben a mano.
+  - Field y toggle ofrecen las palabras de sus tres canales: `change`, `changed` y `set`. Las dos sensan el mismo hecho y ejecutan la misma orden, así que esas palabras viven una sola vez en `html/core/types`, junto a los verbos, y cada primitiva las re-exporta. Sus ejemplos ya no las escriben a mano.
 
 ## los datos comunes
 
@@ -97,8 +95,8 @@ Lo que no es parejo:
 **Repetidas o que chocan:**
 - `click` está dos veces: en `html/core/types` y en `widgets/button`, con los mismos valores. El código nuevo no usa `actions.click`.
 - `text` nombra dos cosas: un TypePart en `type-part` y una función de formato en `log.ts`.
-- Varios atributos del input van escritos como literales: `'type'` (en Input, toggle y radio), `'name'` y `'value'` (en field y radio) y `'class'` (en log y en `example`). A `type-part` le falta la palabra del atributo `type` del input.
-- `label` vive en `radio.ts`. Si otra primitiva lo necesita, sube a `type-part`.
+- Varios atributos del input van escritos como literales: `'type'` (en Input y toggle), `'name'` y `'value'` (en field) y `'class'` (en log y en `example`). A `type-part` le falta la palabra del atributo `type` del input.
+- `label` vive en `widgets/input/radio.ts`. Si otra primitiva lo necesita, sube a `type-part`.
 - `element.type` es la colección de elements que ofrece el core de html, y cada primitiva toma un recorte de ella (`viewElement`: div, span). Que el código no la lea como lista está bien: es el lenguaje, no un sobrante. Lo que todavía no es una relación es `className`, que sigue siendo una hoja libre (`type: string`) y no la colección de sus clases.
 - Tres tags traen la clase fija en `type-part`: button, input y fieldset. Box y toggle, en cambio, eligen su clase por el contrato. La clase de fieldset trae dos colores de borde.
 
@@ -126,7 +124,8 @@ Lo que no es parejo:
 - `e784541`: sale `FieldContainer`; `InputContainer` suma `name`, `value` y `radio`, y se queda con el almacén de field.
 - `a06a23c`: radio con breakdown en el ejemplo de input; el input elige su clase (input o radio).
 - `80d7a1a`: `InputContainer` vuelve a llamarse `FieldContainer`, con el element input. El `type` pasa al widget Input, que le da a field su contrato.
-- El radio con breakdown sale del ejemplo y pasa a `widgets/input/radio.ts` (`Radio2`), con su contrato: `radioContainer` (fieldset) y `labelElement` (label).
+- `992b497`: el radio con breakdown sale del ejemplo y pasa a `widgets/input/radio.ts` (`Radio2`), con su contrato: `radioContainer` (fieldset) y `labelElement` (label).
+- Sale el radio viejo: `RadioContainer`, el widget de `widgets/radio` y su ejemplo. `Radio2` pasa a llamarse `Radio`.
 
 ## pendientes
 

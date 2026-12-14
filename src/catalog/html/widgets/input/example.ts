@@ -4,7 +4,7 @@ import { HtmlContainer } from 'catalog/html/core/html-container'
 import { example } from 'catalog/example/types'
 import { Log } from 'catalog/html/widgets/log'
 import { Input, inputType } from './'
-import { Radio2 } from './radio'
+import { Radio } from './radio'
 import { changed, numberType, placeholder, set } from 'catalog/html/core/primitives/field'
 import { Button, released } from 'catalog/html/widgets/button'
 
@@ -74,7 +74,7 @@ export class InputExample extends Widget {
       { child: Button, port: buttonPort },
       { child: Input, port: examplePort },
       { child: Log, port: logPort },
-      { child: Radio2, port: commonPort },
+      { child: Radio, port: commonPort },
     ], port)
   }
 }
