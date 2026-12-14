@@ -23,19 +23,11 @@ export class OptionsContainer extends HtmlContainer {
     this.name = noun(port)?.name ?? ''
   }
 
-  private get options(): HTMLInputElement[] {
-    return Array.from((this.element as HTMLFieldSetElement).elements) as HTMLInputElement[]
-  }
-
-  get value(): unknown {
-    return this.options.find((option) => option.checked)?.value
-  }
-
   protected sense(trigger: Trigger): void {
-    this.element.addEventListener(trigger.name, () => {
+    this.element.addEventListener(trigger.name, (event) => {
       const widget = this.widget
       if (!widget) return
-      widget.set(this.name, this.value)
+      widget.set(this.name, (event.target as HTMLInputElement).value)
       this.emit(trigger, widget.ref(this.name))
     })
   }
@@ -44,9 +36,11 @@ export class OptionsContainer extends HtmlContainer {
     const ref = output.resource
     if (ref?.type !== this.name) return
     const value = ref.value == null ? undefined : String(ref.value)
-    this.options.forEach((option) => {
-      option.checked = option.value === value
+    const options = Array.from((this.element as HTMLFieldSetElement).elements) as HTMLInputElement[]
+    const chosen = options.find((option) => option.value === value)
+    options.forEach((option) => {
+      option.checked = option === chosen
     })
-    this.widget?.set(this.name, this.value)
+    this.widget?.set(this.name, chosen?.value)
   }
 }

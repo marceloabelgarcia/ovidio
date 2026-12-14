@@ -1,7 +1,6 @@
 import { Port, Action, Trigger, TypePart } from 'core/types'
 import { Widget } from 'core/widget'
 import { HtmlContainer } from 'catalog/html/core/html-container'
-import { example } from 'catalog/example/types'
 import { Log } from 'catalog/html/widgets/log'
 import { Button, HtmlButton, released } from './'
 import { BoxContainer, boxClass, flexRow } from 'catalog/html/containers/box'
@@ -108,7 +107,7 @@ class Logs extends Widget {
 
 export class ButtonExample extends Widget {
   constructor(port: Port = {}) {
-    super(new HtmlContainer({ name: 'element', type: [example] }, port), [
+    super(new HtmlContainer({ name: 'element', type: [] }, port), [
       { child: Buttons, port: rowPort },
       { child: Logs, port: logsPort },
     ], port)
