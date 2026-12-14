@@ -1,7 +1,7 @@
 import { Port, TypePart } from 'core/types'
 import { Widget } from 'core/widget'
 import { example } from 'catalog/example/types'
-import { MasterContainer } from 'catalog/example/master/container'
+import { HtmlContainer } from 'catalog/html/core/html-container'
 import { HttpContainer } from 'catalog/services/core/http-container'
 import { actions } from 'catalog/services/core/types'
 import { products, productsRoute } from 'catalog/server/example/types'
@@ -22,7 +22,7 @@ export class Products extends Widget {
 
 export class ShopExample extends Widget {
   constructor(port: Port = {}) {
-    super(new MasterContainer({ name: 'element', type: [example] }, port), [
+    super(new HtmlContainer({ name: 'element', type: [example] }, port), [
       { child: Products, port: { input: products, trigger: { name: 'trigger', type: [loadWhenLoad] } } },
     ], port)
   }

@@ -1,7 +1,7 @@
 import { Children } from 'core/mother'
 import { Port, TypePart } from 'core/types'
 import { Widget } from 'core/widget'
-import { MasterContainer } from 'catalog/example/master/container'
+import { HtmlContainer } from 'catalog/html/core/html-container'
 import { example } from 'catalog/example/types'
 import { Input } from 'catalog/html/widgets/input'
 import { Log } from 'catalog/html/widgets/log'
@@ -47,6 +47,6 @@ export const recipe: Children = [
 
 export class SqrtExample extends Widget {
   constructor(port: Port = {}) {
-    super(new MasterContainer({ name: 'element', type: [example] }, port), recipe, port)
+    super(new HtmlContainer({ name: 'element', type: [example] }, port), recipe, port)
   }
 }
