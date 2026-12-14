@@ -12,7 +12,7 @@ Revisado contra context.md: el orden de las realidades, la frase de una primitiv
 | button | aloja (Text o Html) | trigger de nacimiento | Button, HtmlButton | sana. Le sobran un comentario y un `console.log` |
 | field | hoja: termina el árbol | almacén: string, number | Input, Radio | sana. `execute` sin probar |
 | toggle | hoja: termina el árbol | almacén: boolean | Toggle | sana. `execute` sin probar; el nombre está pendiente |
-| fieldset | aloja | ninguno, es estructura | solo legacy | forma nueva, pero ningún ejemplo nuevo la prueba |
+| fieldset | aloja | ninguno, es estructura | el lugar de `Sizes` en RadioExample, legacy | sana |
 | label | aloja: su input y su texto | ninguno, es estructura | Radio | sana |
 | app | base: cuelga el árbol en `#app` | ninguno | `main.ts` | sana |
 | log | hoja | execute | Log, en todos los ejemplos | vieja. Por ahora es una herramienta |
@@ -132,6 +132,8 @@ Lo que no es parejo:
 - El radio sigue la línea de view, box, inner, text y html. `label` es palabra de `type-part`, y `label.ts` es su primitiva (`labelElement`, `labelContainer`, `LabelContainer`). `Radio` pasa a `widgets/radio` (index y example, con `sizes`): su lugar es `FieldsetContainer` (`static place`) y su hoja `RadioOption`, sobre `LabelContainer`.
 - `ec21218`: lo anterior, con el map del grupo quitado.
 - `Radio` respeta lo que hace un input: es un label con su `Input` radio y su texto, y su sustantivo es el campo (`{ name: 'size', type: [{ value: 'S' }] }`). Los hijos del sustantivo pasan al `Input` como elecciones. Sale `Breakdown`: las opciones llegarán por otro canal, y por ahora el ejemplo escribe tres radios estáticos.
+- `fe085e9`: lo anterior. Se probó desglosar `sizes` con `Breakdown` y se descartó: por ahora ningún breakdown.
+- Los tres radios salen del ejemplo a un widget propio, `Sizes`, que los aloja en un `FieldsetContainer`. RadioExample monta `Sizes` y el Log.
 
 ## pendientes
 
@@ -141,6 +143,6 @@ En el orden que propongo:
 2. **El lugar de los ejemplos:** que salga del catálogo nuevo (por ejemplo, un Box flex-col) en vez de `MasterContainer`.
 3. **Probar `execute`** con un ejemplo donde un hermano escriba la caja. Por ejemplo, que Cargar lleve un valor.
 4. **Limpiar:** los comentarios, los `console.log`, el `click` repetido, el `text` que choca y la palabra del atributo `type`.
-5. **fieldset:** probarlo en un ejemplo nuevo, o hacerlo una elección de view, porque es estructura sin comportamiento. Label ya lo prueba RadioExample, y vale la misma pregunta.
+5. **fieldset y label:** ya los prueba RadioExample. Queda decidir si son elecciones de view, porque son estructura sin comportamiento.
 6. **select,** el siguiente del almacén.
 7. **log:** cuando deje de ser herramienta.
