@@ -2,7 +2,7 @@ import { ButtonContainer } from 'catalog/html/primitives/button'
 import { Text } from 'catalog/html/widgets/text'
 import { Html } from 'catalog/html/widgets/html'
 import { noun } from 'core/resource'
-import { Port, Trigger, TypePart, Action } from 'core/types'
+import { Port, Trigger, Action } from 'core/types'
 import { Widget } from 'core/widget'
 
 export const click: Action = {
@@ -16,17 +16,6 @@ export const released: Trigger = {
   name: click.verb,
   type: click.finished
 }
-
-export const clicked: TypePart = {
-  name: click.finished,
-  type: [released]
-}
-
-export const relations: TypePart = 
-  { 
-    name: 'relation', 
-    type: [clicked] 
-  }
 
 
 export class Button extends Widget {
