@@ -1,5 +1,5 @@
 import { HtmlContainer } from 'catalog/html/core/html-container'
-import { element, input, string } from 'catalog/html/core/type-part'
+import { className, element, input, string } from 'catalog/html/core/type-part'
 import { Mother } from 'core/mother'
 import { noun } from 'core/resource'
 import { Output, Port, Trigger, TypePart } from 'core/types'
@@ -19,6 +19,11 @@ export const inputType = {
   type: [textType, numberType, passwordType, radioType]
 } as const satisfies TypePart
 
+export const inputClass = {
+  name: className.name,
+  type: [{ name: input.name, type: input.name }, radioType]
+} as const satisfies TypePart
+
 export const inputName = {
   name: 'name',
   type: string
@@ -36,7 +41,7 @@ export const placeholder = {
 
 export const inputContainer = {
   name: 'input-container',
-  type: [inputElement, inputType, inputName, inputValue, placeholder]
+  type: [inputElement, inputType, inputClass, inputName, inputValue, placeholder]
 } satisfies TypePart
 
 export { change, changed, set } from 'catalog/html/core/types'
