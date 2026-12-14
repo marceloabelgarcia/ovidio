@@ -8,12 +8,12 @@ Revisado contra context.md: el orden de las realidades, la frase de una primitiv
 | primitiva | realidad | cruce | la usa | calidad |
 |---|---|---|---|---|
 | view | aloja | ninguno, es estructura | Box, solo su contrato | sana. La clase `ViewContainer` no la usa nadie |
-| inner | inner | ninguno, es contenido | Text, Html, las opciones de Radio | sana |
+| inner | inner | ninguno, es contenido | Text, Html, el rótulo de Radio | sana |
 | button | aloja (Text o Html) | trigger de nacimiento | Button, HtmlButton | sana. Le sobran un comentario y un `console.log` |
-| field | hoja: termina el árbol | almacén: string, number | Input, las opciones de Radio | sana. `execute` sin probar |
+| field | hoja: termina el árbol | almacén: string, number | Input, Radio | sana. `execute` sin probar |
 | toggle | hoja: termina el árbol | almacén: boolean | Toggle | sana. `execute` sin probar; el nombre está pendiente |
-| fieldset | aloja | ninguno, es estructura | Radio (su lugar), legacy | sana |
-| label | aloja: su input y su texto | ninguno, es estructura | las opciones de Radio | sana |
+| fieldset | aloja | ninguno, es estructura | solo legacy | forma nueva, pero ningún ejemplo nuevo la prueba |
+| label | aloja: su input y su texto | ninguno, es estructura | Radio | sana |
 | app | base: cuelga el árbol en `#app` | ninguno | `main.ts` | sana |
 | log | hoja | execute | Log, en todos los ejemplos | vieja. Por ahora es una herramienta |
 
@@ -80,7 +80,7 @@ Qué lee cada primitiva de su port. Todos los ejemplos están tomados de los eje
 ```
 
 Lo que no es parejo:
-- **Los hijos del sustantivo significan tres cosas distintas.** En view, box, field y toggle son atributos que elige el contrato. En inner son el contenido. En radio son las opciones, o sea datos. Por eso el radio no puede recibir atributos por el port: se mezclarían con sus opciones. Falta decidir por dónde viaja una lista.
+- **Los hijos del sustantivo significan tres cosas distintas.** En view, box, field, toggle y Radio son atributos que elige el contrato. En inner son el contenido. Las opciones de un radio no van en el sustantivo: el sustantivo es el campo (`size`) y su valor llega en esa caja. Falta decidir por qué canal llega la lista de opciones; por ahora el ejemplo las escribe estáticas.
 - **El `name` del sustantivo solo es una caja en las primitivas de almacén.** En button el `name` es el actor (`user`). En view, box e inner no lo lee nadie.
 - **Todas exportan su vocabulario.**
   - Button exporta `released`, `clicked`, `relations` y `buttonPort`.
@@ -130,6 +130,8 @@ Lo que no es parejo:
 - `4849470`: la colección `sizes` (`{ name: 'value', type: 'S' }` por ítem) arma el radio del ejemplo de input.
 - `e4553f7`: `Radio` extiende `Breakdown`: su lugar es el fieldset (`radioContainer`) y su hoja es `RadioOption`. Antes de desglosar, nombra cada ítem con el grupo (`{ name: 'sizes', type: 'S' }`), porque cada hoja recibe solo su parte.
 - El radio sigue la línea de view, box, inner, text y html. `label` es palabra de `type-part`, y `label.ts` es su primitiva (`labelElement`, `labelContainer`, `LabelContainer`). `Radio` pasa a `widgets/radio` (index y example, con `sizes`): su lugar es `FieldsetContainer` (`static place`) y su hoja `RadioOption`, sobre `LabelContainer`.
+- `ec21218`: lo anterior, con el map del grupo quitado.
+- `Radio` respeta lo que hace un input: es un label con su `Input` radio y su texto, y su sustantivo es el campo (`{ name: 'size', type: [{ value: 'S' }] }`). Los hijos del sustantivo pasan al `Input` como elecciones. Sale `Breakdown`: las opciones llegarán por otro canal, y por ahora el ejemplo escribe tres radios estáticos.
 
 ## pendientes
 
@@ -139,6 +141,6 @@ En el orden que propongo:
 2. **El lugar de los ejemplos:** que salga del catálogo nuevo (por ejemplo, un Box flex-col) en vez de `MasterContainer`.
 3. **Probar `execute`** con un ejemplo donde un hermano escriba la caja. Por ejemplo, que Cargar lleve un valor.
 4. **Limpiar:** los comentarios, los `console.log`, el `click` repetido, el `text` que choca y la palabra del atributo `type`.
-5. **fieldset y label:** ya los prueba RadioExample. Queda decidir si son elecciones de view, porque son estructura sin comportamiento.
+5. **fieldset:** probarlo en un ejemplo nuevo, o hacerlo una elección de view, porque es estructura sin comportamiento. Label ya lo prueba RadioExample, y vale la misma pregunta.
 6. **select,** el siguiente del almacén.
 7. **log:** cuando deje de ser herramienta.

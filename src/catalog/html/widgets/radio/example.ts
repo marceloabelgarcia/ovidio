@@ -2,21 +2,31 @@ import { Port, TypePart } from 'core/types'
 import { Widget } from 'core/widget'
 import { HtmlContainer } from 'catalog/html/core/html-container'
 import { example } from 'catalog/example/types'
-import { changed } from 'catalog/html/core/primitives/field'
+import { changed, inputValue } from 'catalog/html/core/primitives/field'
 import { Log } from 'catalog/html/widgets/log'
 import { Radio } from './'
 
-const sizes: TypePart = {
-  name: 'sizes',
-  type: [
-    { name: 'value', type: 'S' },
-    { name: 'value', type: 'M' },
-    { name: 'value', type: 'L' }
-  ]
+const sizeS: Port = {
+  input: {
+    name: 'size',
+    type: [{ name: inputValue.name, type: 'S' }]
+  },
+  relations: { name: 'relation', type: [changed] }
 }
 
-const sizesPort: Port = {
-  input: sizes,
+const sizeM: Port = {
+  input: {
+    name: 'size',
+    type: [{ name: inputValue.name, type: 'M' }]
+  },
+  relations: { name: 'relation', type: [changed] }
+}
+
+const sizeL: Port = {
+  input: {
+    name: 'size',
+    type: [{ name: inputValue.name, type: 'L' }]
+  },
   relations: { name: 'relation', type: [changed] }
 }
 
@@ -32,7 +42,9 @@ const logPort: Port = {
 export class RadioExample extends Widget {
   constructor(port: Port = {}) {
     super(new HtmlContainer({ name: 'element', type: [example] }, port), [
-      { child: Radio, port: sizesPort },
+      { child: Radio, port: sizeS },
+      { child: Radio, port: sizeM },
+      { child: Radio, port: sizeL },
       { child: Log, port: logPort },
     ], port)
   }
