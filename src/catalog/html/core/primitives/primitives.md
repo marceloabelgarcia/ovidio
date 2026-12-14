@@ -10,9 +10,10 @@ Revisado contra context.md: el orden de las realidades, la frase de una primitiv
 | view | aloja | ninguno, es estructura | Box, solo su contrato | sana. La clase `ViewContainer` no la usa nadie |
 | inner | inner | ninguno, es contenido | Text, Html, las opciones de Radio | sana |
 | button | aloja (Text o Html) | trigger de nacimiento | Button, HtmlButton | sana. Le sobran un comentario y un `console.log` |
-| field | hoja: termina el árbol | almacén: string, number | Input, las opciones del ejemplo de input | sana. `execute` sin probar |
+| field | hoja: termina el árbol | almacén: string, number | Input, las opciones de Radio | sana. `execute` sin probar |
 | toggle | hoja: termina el árbol | almacén: boolean | Toggle | sana. `execute` sin probar; el nombre está pendiente |
-| fieldset | aloja | ninguno, es estructura | solo legacy | forma nueva, pero ningún ejemplo nuevo la prueba |
+| fieldset | aloja | ninguno, es estructura | Radio (su lugar), legacy | sana |
+| label | aloja: su input y su texto | ninguno, es estructura | las opciones de Radio | sana |
 | app | base: cuelga el árbol en `#app` | ninguno | `main.ts` | sana |
 | log | hoja | execute | Log, en todos los ejemplos | vieja. Por ahora es una herramienta |
 
@@ -34,7 +35,7 @@ Hay dos narrativas: la estructura, que es el contrato, y el valor, que es la caj
    - `string`: la raíz de toda hoja libre.
    - `text` y `html`: el contenido que lleva un inner.
    - `className`: la palabra del atributo de clase.
-   - Los tags: `div`, `span`, `button`, `input`, `fieldset`. Algunos traen su clase fija.
+   - Los tags: `div`, `span`, `button`, `input`, `fieldset`, `label`. Algunos traen su clase fija.
    - `element`: el hueco que elige el tag.
 3. `html/core/html-container`, `tag(contrato, elecciones)`. Las elecciones son los hijos del sustantivo del port.
    - Un hueco cuyo tipo es una lista es una elección; si nadie elige, queda la primera opción.
@@ -68,6 +69,7 @@ Qué lee cada primitiva de su port. Todos los ejemplos están tomados de los eje
 | field | `class`: input o radio; `name`, `value` y `placeholder`. Input le suma `type`: text, number, password o radio | `change` | la caja con su nombre → `value` |
 | toggle | `class`: checkbox o toggle | `change` | la caja con su nombre → `checked` |
 | fieldset | `element`: fieldset | — | — |
+| label | `element`: label | — | — |
 | log | el `name`, si lo tiene, filtra qué caja muestra | — | cualquier trigger que diga el port |
 
 ```ts
@@ -88,7 +90,7 @@ Lo que no es parejo:
 
 **Quién define cada palabra:**
 - `core/types`: `TypePart`, `Port`, `Action { verb, actor, progress, finished }`, `Trigger`, `Resource`.
-- `html/core/type-part`: `string`, `text`, `html`, `className`, `div`, `span`, `button`, `input`, `fieldset`, `element`, y `htmlContainer`, que no se usa.
+- `html/core/type-part`: `string`, `text`, `html`, `className`, `div`, `span`, `button`, `input`, `fieldset`, `label`, `element`, y `htmlContainer`, que no se usa.
 - `html/core/types`: `actions` (input, click, change, todas con actor `user`); `change`, `changed` y `set`, las palabras que comparten las primitivas de almacén; y `sensing`, que solo usa el legacy.
 - `catalog/example/types`: `example`, el div flex-col que hospeda a cada ejemplo.
 
@@ -96,9 +98,8 @@ Lo que no es parejo:
 - `click` está dos veces: en `html/core/types` y en `widgets/button`, con los mismos valores. El código nuevo no usa `actions.click`.
 - `text` nombra dos cosas: un TypePart en `type-part` y una función de formato en `log.ts`.
 - Varios atributos del input van escritos como literales: `'type'` (en Input y toggle), `'name'` y `'value'` (en field) y `'class'` (en log y en `example`). A `type-part` le falta la palabra del atributo `type` del input.
-- `label` vive en `widgets/input/radio.ts`. Si otra primitiva lo necesita, sube a `type-part`.
 - `element.type` es la colección de elements que ofrece el core de html, y cada primitiva toma un recorte de ella (`viewElement`: div, span). Que el código no la lea como lista está bien: es el lenguaje, no un sobrante. Lo que todavía no es una relación es `className`, que sigue siendo una hoja libre (`type: string`) y no la colección de sus clases.
-- Tres tags traen la clase fija en `type-part`: button, input y fieldset. Box y toggle, en cambio, eligen su clase por el contrato. La clase de fieldset trae dos colores de borde.
+- Cuatro tags traen la clase fija en `type-part`: button, input, fieldset y label. Box y toggle, en cambio, eligen su clase por el contrato. La clase de fieldset trae dos colores de borde.
 
 ## lo que no cierra con context.md
 
@@ -127,7 +128,8 @@ Lo que no es parejo:
 - `992b497`: el radio con breakdown sale del ejemplo y pasa a `widgets/input/radio.ts` (`Radio2`), con su contrato: `radioContainer` (fieldset) y `labelElement` (label).
 - `52de4d1`: sale el radio viejo: `RadioContainer`, el widget de `widgets/radio` y su ejemplo. `Radio2` pasa a llamarse `Radio`.
 - `4849470`: la colección `sizes` (`{ name: 'value', type: 'S' }` por ítem) arma el radio del ejemplo de input.
-- `Radio` extiende `Breakdown`: su lugar es el fieldset (`radioContainer`) y su hoja es `RadioOption`. Antes de desglosar, nombra cada ítem con el grupo (`{ name: 'sizes', type: 'S' }`), porque cada hoja recibe solo su parte.
+- `e4553f7`: `Radio` extiende `Breakdown`: su lugar es el fieldset (`radioContainer`) y su hoja es `RadioOption`. Antes de desglosar, nombra cada ítem con el grupo (`{ name: 'sizes', type: 'S' }`), porque cada hoja recibe solo su parte.
+- El radio sigue la línea de view, box, inner, text y html. `label` es palabra de `type-part`, y `label.ts` es su primitiva (`labelElement`, `labelContainer`, `LabelContainer`). `Radio` pasa a `widgets/radio` (index y example, con `sizes`): su lugar es `FieldsetContainer` (`static place`) y su hoja `RadioOption`, sobre `LabelContainer`.
 
 ## pendientes
 
@@ -137,6 +139,6 @@ En el orden que propongo:
 2. **El lugar de los ejemplos:** que salga del catálogo nuevo (por ejemplo, un Box flex-col) en vez de `MasterContainer`.
 3. **Probar `execute`** con un ejemplo donde un hermano escriba la caja. Por ejemplo, que Cargar lleve un valor.
 4. **Limpiar:** los comentarios, los `console.log`, el `click` repetido, el `text` que choca y la palabra del atributo `type`.
-5. **fieldset:** probarlo en un ejemplo nuevo, o hacerlo una elección de view, porque es estructura sin comportamiento.
+5. **fieldset y label:** ya los prueba RadioExample. Queda decidir si son elecciones de view, porque son estructura sin comportamiento.
 6. **select,** el siguiente del almacén.
 7. **log:** cuando deje de ser herramienta.

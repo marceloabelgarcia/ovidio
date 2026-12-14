@@ -53,11 +53,21 @@ export const fieldset = {
     ]
 } satisfies TypePart
 
+export const label = {
+    name: 'label',
+    type: [
+        {
+            name: className.name,
+            type: 'label'
+        }
+    ]
+} satisfies TypePart
+
 
 export const element =
 {
     name: 'element',
-    type: [button, input, div, span, fieldset]
+    type: [button, input, div, span, fieldset, label]
 } as const satisfies TypePart
 
 
