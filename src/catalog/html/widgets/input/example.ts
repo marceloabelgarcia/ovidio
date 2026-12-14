@@ -56,15 +56,17 @@ const logPort: Port = {
   trigger: { name: 'trigger', type: [showWhenChanged, showWhenLoad] }
 }
 
-const commonPort: Port = {
-  input: {
-    name: 'common',
-    type: [
-      { name: 's', type: 'S' },
-      { name: 'm', type: 'M' },
-      { name: 'l', type: 'L' }
-    ]
-  },
+const sizes: TypePart = {
+  name: 'sizes',
+  type: [
+    { name: 'value', type: 'S' },
+    { name: 'value', type: 'M' },
+    { name: 'value', type: 'L' }
+  ]
+}
+
+const sizesPort: Port = {
+  input: sizes,
   relations: { name: 'relation', type: [changed] }
 }
 
@@ -74,7 +76,7 @@ export class InputExample extends Widget {
       { child: Button, port: buttonPort },
       { child: Input, port: examplePort },
       { child: Log, port: logPort },
-      { child: Radio, port: commonPort },
+      { child: Radio, port: sizesPort },
     ], port)
   }
 }

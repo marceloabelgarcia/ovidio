@@ -39,7 +39,7 @@ const breakdown = (port: Port): Children =>
 class RadioOption extends Widget {
   constructor(port: Port = {}) {
     const name = noun(port)?.name ?? ''
-    const [option] = parts(noun(port))
+    const [option = { name: inputValue.name, type: '' }] = parts(noun(port))
     super(new HtmlContainer(labelElement, port), [
       {
         child: Input,
@@ -50,13 +50,13 @@ class RadioOption extends Widget {
               { name: inputType.name, type: radioType.name },
               { name: inputClass.name, type: radioType.name },
               { name: inputName.name, type: name },
-              { name: inputValue.name, type: option?.name ?? '' }
+              option
             ]
           },
           relations: port.relations
         }
       },
-      { child: Text, port: { input: { name: text.name, type: option?.type ?? '' } } }
+      { child: Text, port: { input: { name: text.name, type: option.type } } }
     ], port)
   }
 }
