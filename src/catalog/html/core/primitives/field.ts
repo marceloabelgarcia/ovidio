@@ -9,15 +9,10 @@ export const numberType = { name: 'number', type: 'number' } as const satisfies 
 export const passwordType = { name: 'password', type: 'password' } as const satisfies TypePart
 export const radioType = { name: 'radio', type: 'radio' } as const satisfies TypePart
 
-export const inputElement = {
+export const fieldElement = {
   name: element.name,
   type: [input]
 } satisfies TypePart
-
-export const inputType = {
-  name: 'type',
-  type: [textType, numberType, passwordType, radioType]
-} as const satisfies TypePart
 
 export const inputClass = {
   name: className.name,
@@ -39,18 +34,18 @@ export const placeholder = {
   type: string
 } as const satisfies TypePart
 
-export const inputContainer = {
-  name: 'input-container',
-  type: [inputElement, inputType, inputClass, inputName, inputValue, placeholder]
+export const fieldContainer = {
+  name: 'field-container',
+  type: [fieldElement, inputClass, inputName, inputValue, placeholder]
 } satisfies TypePart
 
 export { change, changed, set } from 'catalog/html/core/types'
 
-export class InputContainer extends HtmlContainer {
+export class FieldContainer extends HtmlContainer {
   readonly name: string
 
-  constructor(port: Port = {}) {
-    super(inputContainer, port)
+  constructor(place: TypePart, port: Port = {}) {
+    super(place, port)
     this.name = noun(port)?.name ?? ''
   }
 
