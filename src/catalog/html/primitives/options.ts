@@ -13,8 +13,6 @@ export const optionsContainer = {
   type: [optionsElement]
 } satisfies TypePart
 
-export { change, changed, set } from 'catalog/html/core/types'
-
 export class OptionsContainer extends HtmlContainer {
   readonly name: string
 

@@ -27,8 +27,6 @@ export const toggleContainer = {
   type: [toggleElement, toggleClass]
 } as const satisfies TypePart
 
-export { change, changed, set } from 'catalog/html/core/types'
-
 export class ToggleContainer extends HtmlContainer {
   readonly name: string
 

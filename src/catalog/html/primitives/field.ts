@@ -39,7 +39,20 @@ export const fieldContainer = {
   type: [fieldElement, inputClass, inputName, inputValue, placeholder]
 } satisfies TypePart
 
-export { change, changed, set } from 'catalog/html/core/types'
+export const change = {
+  name: 'change',
+  type: 'changed'
+} as const satisfies Trigger
+
+export const changed = {
+  name: change.type,
+  type: [change]
+} as const satisfies TypePart
+
+export const set = {
+  name: 'set',
+  type: []
+} as const satisfies TypePart
 
 export class FieldContainer extends HtmlContainer {
   readonly name: string
