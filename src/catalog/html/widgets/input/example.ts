@@ -1,15 +1,11 @@
 import { Port, Trigger, TypePart } from 'core/types'
-import { Children } from 'core/mother'
-import { noun } from 'core/resource'
 import { Widget } from 'core/widget'
 import { HtmlContainer } from 'catalog/html/core/html-container'
-import { text } from 'catalog/html/core/type-part'
 import { example } from 'catalog/example/types'
 import { Log } from 'catalog/html/widgets/log'
-import { Text } from 'catalog/html/widgets/text'
 import { Input, inputType } from './'
-import { changed, inputClass, inputName, inputValue, numberType, placeholder, radioType, set } from 'catalog/html/core/primitives/field'
-import { labelElement, radioElement } from 'catalog/html/core/primitives/radio'
+import { Radio2 } from './radio'
+import { changed, numberType, placeholder, set } from 'catalog/html/core/primitives/field'
 import { Button, released } from 'catalog/html/widgets/button'
 
 const load: Trigger = {
@@ -70,45 +66,6 @@ const commonPort: Port = {
     ]
   },
   relations: { name: 'relation', type: [changed] }
-}
-
-const parts = (part?: TypePart): TypePart[] => (Array.isArray(part?.type) ? part.type : [])
-
-const breakdown = (port: Port): Children =>
-  parts(noun(port)).map((option) => ({
-    child: RadioOption,
-    port: { input: { name: noun(port)?.name ?? '', type: [option] }, relations: port.relations }
-  }))
-
-class RadioOption extends Widget {
-  constructor(port: Port = {}) {
-    const name = noun(port)?.name ?? ''
-    const [option] = parts(noun(port))
-    super(new HtmlContainer(labelElement, port), [
-      {
-        child: Input,
-        port: {
-          input: {
-            name,
-            type: [
-              { name: inputType.name, type: radioType.name },
-              { name: inputClass.name, type: radioType.name },
-              { name: inputName.name, type: name },
-              { name: inputValue.name, type: option?.name ?? '' }
-            ]
-          },
-          relations: port.relations
-        }
-      },
-      { child: Text, port: { input: { name: text.name, type: option?.type ?? '' } } }
-    ], port)
-  }
-}
-
-class Radio2 extends Widget {
-  constructor(port: Port = {}) {
-    super(new HtmlContainer(radioElement, port), breakdown(port), port)
-  }
 }
 
 export class InputExample extends Widget {

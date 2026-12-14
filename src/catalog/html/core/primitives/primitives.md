@@ -125,7 +125,8 @@ Lo que no es parejo:
 - `9060108`: app al contrato (`appElement`, `appContainer`); field y toggle cierran `append`, porque un input termina el árbol.
 - `e784541`: sale `FieldContainer`; `InputContainer` suma `name`, `value` y `radio`, y se queda con el almacén de field.
 - `a06a23c`: radio con breakdown en el ejemplo de input; el input elige su clase (input o radio).
-- `InputContainer` vuelve a llamarse `FieldContainer`, con el element input. El `type` pasa al widget Input, que le da a field su contrato.
+- `80d7a1a`: `InputContainer` vuelve a llamarse `FieldContainer`, con el element input. El `type` pasa al widget Input, que le da a field su contrato.
+- El radio con breakdown sale del ejemplo y pasa a `widgets/input/radio.ts` (`Radio2`), con su contrato: `radioContainer` (fieldset) y `labelElement` (label).
 
 ## pendientes
 
