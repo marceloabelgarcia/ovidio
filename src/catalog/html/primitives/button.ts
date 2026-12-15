@@ -12,18 +12,25 @@ export const buttonContainer = {
   type: [buttonElement]
 } satisfies TypePart
 
+const press: TypePart = { name: 'press', type: 'press' }
+export const released: TypePart = { name: 'released', type: 'released' }
+
+const click: TypePart = {
+  name: 'click',
+  type: [press, released]
+}
+
 export class ButtonContainer extends HtmlContainer {
   constructor(port: Port = {}) {
     super(buttonContainer, port)
   }
 
-  /** Escucha la acción del DOM y la cuenta conjugada: el click pasó → 'released'. El jefe la traduce. */
+  protected bindRelations(): void {
+    this.sense(click)
+  }
+
   protected sense(trigger: Trigger): void {
     const el = this.element as HTMLButtonElement
-
-    el.addEventListener(trigger.name, () => {
-      console.log(trigger)
-      this.emit(trigger)
-    })
+    el.addEventListener(trigger.name, () => this.emit(released))
   }
 }

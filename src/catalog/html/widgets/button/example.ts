@@ -1,7 +1,8 @@
 import { Port, Action, Trigger, TypePart } from 'core/types'
 import { Widget } from 'core/widget'
 import { ViewContainer } from 'catalog/html/primitives/view'
-import { Button, HtmlButton, buttonPort, released } from './'
+import { Button, HtmlButton, buttonPort, htmlButtonPort } from './'
+import { released } from 'catalog/html/primitives/button'
 import { BoxContainer, boxClass, flexRow } from 'catalog/html/containers/box'
 import { relation } from 'catalog/html/core/type-part'
 
@@ -39,8 +40,8 @@ const submitWhenReleased: TypePart = {
 }
 
 const strongPort: Port = {
-  ...buttonPort,
-  input: { ...buttonPort.input, type: 'Hola <strong>mundo</strong>, <em>Guardar</em>' },
+  ...htmlButtonPort,
+  input: { ...htmlButtonPort.input, type: 'Hola <strong>mundo</strong>, <em>Guardar</em>' },
   relations: { ...relation, type: [submitWhenReleased] }
 }
 
