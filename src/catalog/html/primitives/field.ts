@@ -39,15 +39,18 @@ export const fieldContainer = {
   type: [fieldElement, inputClass, inputName, inputValue, placeholder]
 } satisfies TypePart
 
-export const change = {
-  name: 'change',
-  type: 'changed'
-} as const satisfies Trigger
+export const changing: TypePart = { name: 'changing', type: 'progress' }
+export const changed: TypePart = { name: 'changed', type: 'finished' }
 
-export const changed = {
-  name: change.type,
-  type: [change]
-} as const satisfies TypePart
+export const change: TypePart = {
+  name: 'change',
+  type: [changing, changed]
+}
+
+export const changedWhenChange: TypePart = {
+  name: changed.name,
+  type: [{ name: change.name, type: changed.name }]
+}
 
 export const set = {
   name: 'set',
