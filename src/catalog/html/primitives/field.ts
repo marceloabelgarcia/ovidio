@@ -39,19 +39,12 @@ export const fieldContainer = {
   type: [fieldElement, inputClass, inputName, inputValue, placeholder]
 } satisfies TypePart
 
-export const changing: TypePart = { name: 'changing', type: 'progress' }
-export const changed: TypePart = { name: 'changed', type: 'finished' }
+const changing: TypePart = { name: 'changing', type: 'changing' }
+export const changed: TypePart = { name: 'changed', type: 'changed' }
 
-export const change: TypePart = {
+const change: TypePart = {
   name: 'change',
   type: [changing, changed]
-}
-
-export const changeFinished: TypePart = { name: change.name, type: changed.name }
-
-export const changedWhenChange: TypePart = {
-  name: changed.name,
-  type: [changeFinished]
 }
 
 export const set = {
@@ -75,13 +68,17 @@ export class FieldContainer extends HtmlContainer {
     return el.value === '' ? undefined : el.valueAsNumber
   }
 
+  protected bindRelations(): void {
+    this.sense(change)
+  }
+
   protected sense(trigger: Trigger): void {
     const el = this.element as HTMLInputElement
     el.addEventListener(trigger.name, () => {
       const widget = this.widget
       if (!widget) return
       widget.set(this.name, this.value)
-      this.emit(trigger, widget.ref(this.name))
+      this.emit(changed, widget.ref(this.name))
     })
   }
 

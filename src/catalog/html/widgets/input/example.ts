@@ -2,7 +2,7 @@ import { Port, Trigger, TypePart } from 'core/types'
 import { Widget } from 'core/widget'
 import { ViewContainer } from 'catalog/html/primitives/view'
 import { Input, inputType } from './'
-import { changedWhenChange, numberType, placeholder, set } from 'catalog/html/primitives/field'
+import { numberType, placeholder, set } from 'catalog/html/primitives/field'
 
 export const load: Trigger = {
   name: 'load',
@@ -22,7 +22,6 @@ const examplePort: Port = {
       { name: placeholder.name, type: 'Cantidad' }
     ]
   },
-  relations: { name: 'relation', type: [changedWhenChange] },
   trigger: { name: 'trigger', type: [setWhenLoad] }
 }
 

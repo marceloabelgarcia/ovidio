@@ -3,7 +3,7 @@ import { Widget } from 'core/widget'
 import { Breakdown } from 'core/breakdown'
 import { ViewContainer } from 'catalog/html/primitives/view'
 import { FieldsetContainer } from 'catalog/html/primitives/fieldset'
-import { changedWhenChange } from 'catalog/html/primitives/field'
+import { changed } from 'catalog/html/primitives/field'
 import { string } from 'catalog/html/core/type-part'
 import { Fieldset } from './'
 
@@ -19,7 +19,7 @@ const address: TypePart = {
   type: [street, city, state, zip]
 }
 
-const relations: TypePart = { name: 'relation', type: [changedWhenChange] }
+const relations: TypePart = { name: 'relation', type: [changed] }
 
 export class FieldsetExample extends Widget {
   constructor(port: Port = {}) {

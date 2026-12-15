@@ -29,7 +29,7 @@ const inputPort: Port = {
 
 const show: TypePart = {
   name: 'show',
-  type: [order, nothing, { name: changed.name, type: changed.name }, load]
+  type: [order, nothing, changed, load]
 }
 
 const logPort: Port = {
