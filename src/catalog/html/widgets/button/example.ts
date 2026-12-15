@@ -1,4 +1,4 @@
-import { Port, Action, Trigger, TypePart } from 'core/types'
+import { Port, TypePart } from 'core/types'
 import { Widget } from 'core/widget'
 import { ViewContainer } from 'catalog/html/primitives/view'
 import { Button, buttonPort } from './'
@@ -6,27 +6,19 @@ import { released } from 'catalog/html/primitives/button'
 import { BoxContainer, boxClass, flexRow } from 'catalog/html/containers/box'
 import { html, relation, text } from 'catalog/html/core/type-part'
 
-const submit: Action = {
-  verb: 'submit',
-  actor: 'system',
-  progress: 'submitting',
-  finished: 'submitted',
+const submit: TypePart = {
+  name: 'submit',
+  type: 'submit'
 }
 
-export const order: Trigger = {
-  name: submit.verb,
-  type: submit.verb
-}
-
-export const nothing: Trigger = {
-  name: 'nothing',
-  type: 'nothing'
-}
-
-const nothingWhenReleased: TypePart = {
-  name: nothing.name,
+const submitWhenReleased: TypePart = {
+  ...submit,
   type: [released]
 }
+
+export const buttonExamplePort = {
+  relations: { ...relation, type: [submit] }
+} satisfies Port
 
 const save: TypePart = {
   name: 'save',
@@ -36,12 +28,7 @@ const save: TypePart = {
 const examplePort: Port = {
   ...buttonPort,
   input: save,
-  relations: { ...relation, type: [nothingWhenReleased] }
-}
-
-const submitWhenReleased: TypePart = {
-  name: order.name,
-  type: [released]
+  relations: { ...buttonPort.relations, type: [submitWhenReleased] }
 }
 
 const greeting: TypePart = {
@@ -51,8 +38,7 @@ const greeting: TypePart = {
 
 const strongPort: Port = {
   ...buttonPort,
-  input: greeting,
-  relations: { ...relation, type: [submitWhenReleased] }
+  input: greeting
 }
 
 const row: TypePart = {
