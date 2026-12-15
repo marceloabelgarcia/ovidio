@@ -3,12 +3,12 @@ import { Widget } from 'core/widget'
 import { Breakdown } from 'core/breakdown'
 import { ViewContainer } from 'catalog/html/primitives/view'
 import { FieldsetContainer } from 'catalog/html/primitives/fieldset'
-import { changed } from 'catalog/html/primitives/field'
-import { string } from 'catalog/html/core/type-part'
-import { Fieldset } from './'
+import { changed, set } from 'catalog/html/primitives/field'
+import { number, string } from 'catalog/html/core/type-part'
+import { Fieldset, fieldsetPort } from './'
 
 const name: TypePart = { name: 'name', type: string }
-const door: TypePart = { name: 'door', type: 'number' }
+const door: TypePart = { name: 'door', type: number }
 const street: TypePart = { name: 'street', type: [name, door] }
 const city: TypePart = { name: 'city', type: string }
 const state: TypePart = { name: 'state', type: string }
@@ -19,13 +19,22 @@ const address: TypePart = {
   type: [street, city, state, zip]
 }
 
-const relations: TypePart = { name: 'relation', type: [changed] }
+const setWhenChanged: TypePart = {
+  ...set, type: [changed]
+}
 
 export class FieldsetExample extends Widget {
   constructor(port: Port = {}) {
     super(new ViewContainer(port), [
-      { child: Fieldset, port: { input: city, relations } },
-      { child: Fieldset, port: { input: door, relations } },
+      { child: Fieldset, port: { ...fieldsetPort, input: city } },
+      { child: Fieldset, port: { ...fieldsetPort, input: door } },
+      {
+        child: Fieldset, port: {
+          ...fieldsetPort, 
+          input: door,
+          trigger: { ...fieldsetPort.trigger, type: [setWhenChanged] }
+        }
+      },
     ], port)
   }
 }
@@ -38,7 +47,7 @@ class EditableFieldset extends Breakdown {
 export class BreakdownExample extends Widget {
   constructor(port: Port = {}) {
     super(new ViewContainer(port), [
-      { child: EditableFieldset, port: { input: address, relations } },
+      { child: EditableFieldset, port: { ...fieldsetPort, input: address } },
     ], port)
   }
 }

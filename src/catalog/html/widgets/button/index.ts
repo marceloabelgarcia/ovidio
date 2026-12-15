@@ -4,6 +4,12 @@ import { Html } from 'catalog/html/widgets/html'
 import { noun } from 'core/resource'
 import { Port, Trigger, Action } from 'core/types'
 import { Widget } from 'core/widget'
+import { string } from 'catalog/html/core/type-part'
+
+// se puede definir mejor los contratos del botón?
+// el botón podría ofrecer el released?
+// el button container podría ofrecer su contrato mejor?
+
 
 export const click: Action = {
   verb: 'click',
@@ -17,6 +23,10 @@ export const released: Trigger = {
   type: click.finished
 }
 
+
+export const buttonPort = {
+  input: { name: 'user', type: string }
+} satisfies Port
 
 export class Button extends Widget {
   constructor(port: Port = {}) {

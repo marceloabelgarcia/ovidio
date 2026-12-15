@@ -68,6 +68,7 @@ export class HtmlContainer extends Mother {
 
 
 /**
+ * no utilizar
  * Mother HTML: ella misma es el host (element + append).
  * Es también la frontera entre mundos: sus sensores capturan lo que pasa en el HTML
  * (teclado, mouse, pantalla…) y lo cuentan como gramática con `emit` (entra a la cadena

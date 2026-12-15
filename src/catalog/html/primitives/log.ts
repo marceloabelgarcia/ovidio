@@ -1,4 +1,5 @@
 import { HtmlContainer } from 'catalog/html/core/html-container'
+import { element, ol } from 'catalog/html/core/type-part'
 import { noun } from 'core/resource'
 import { Output, Port, TypePart } from 'core/types'
 
@@ -11,15 +12,21 @@ export const text = (value: unknown): string => {
   return String(value)
 }
 
-const ol: TypePart = { name: 'ol', type: [
-  { name: 'class', type: 'font-mono text-xs flex flex-col gap-0.5 min-h-10 p-2 border border-dashed border-neutral-400' },
-] }
+export const logElement: TypePart = {
+  name: element.name,
+  type: [ol]
+}
+
+export const logContainer: TypePart = {
+  name: 'log-container',
+  type: [logElement]
+}
 
 export class LogContainer extends HtmlContainer {
   readonly name: string
 
   constructor(port: Port = {}) {
-    super({ name: 'element', type: [ol] }, port)
+    super(logContainer, port)
     this.name = noun(port)?.name ?? ''
   }
 

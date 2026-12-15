@@ -1,22 +1,13 @@
 import { inputClass, inputName, inputValue, radioType } from 'catalog/html/primitives/field'
 import { LabelContainer } from 'catalog/html/primitives/label'
 import { OptionsContainer } from 'catalog/html/primitives/options'
-import { element, fieldset, text } from 'catalog/html/core/type-part'
+import { fieldsetContainer } from 'catalog/html/primitives/fieldset'
+import { text } from 'catalog/html/core/type-part'
 import { Input, inputType } from 'catalog/html/widgets/input'
 import { Text } from 'catalog/html/widgets/text'
 import { noun } from 'core/resource'
-import { Port, TypePart } from 'core/types'
+import { Port } from 'core/types'
 import { Widget } from 'core/widget'
-
-export const radioElement = {
-  name: element.name,
-  type: [fieldset]
-} satisfies TypePart
-
-export const radioContainer = {
-  name: 'radio-container',
-  type: [radioElement]
-} satisfies TypePart
 
 class RadioOption extends Widget {
   constructor(port: Port = {}) {
@@ -49,7 +40,7 @@ export class Radio extends Widget {
     const field = noun(port)
     const name = field?.name ?? ''
     const options = Array.isArray(field?.type) ? field.type : []
-    super(new OptionsContainer(radioContainer, port), options.map((option) => ({
+    super(new OptionsContainer(fieldsetContainer, port), options.map((option) => ({
       child: RadioOption,
       port: {
         input: {

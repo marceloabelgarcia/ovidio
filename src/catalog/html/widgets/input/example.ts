@@ -3,6 +3,7 @@ import { Widget } from 'core/widget'
 import { ViewContainer } from 'catalog/html/primitives/view'
 import { Input, inputType } from './'
 import { numberType, placeholder, set } from 'catalog/html/primitives/field'
+import { trigger } from 'catalog/html/core/type-part'
 
 export const load: Trigger = {
   name: 'load',
@@ -22,7 +23,7 @@ const examplePort: Port = {
       { name: placeholder.name, type: 'Cantidad' }
     ]
   },
-  trigger: { name: 'trigger', type: [setWhenLoad] }
+  trigger: { ...trigger, type: [setWhenLoad] }
 }
 
 export class InputExample extends Widget {

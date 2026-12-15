@@ -2,6 +2,7 @@ import { TypePart } from 'core/types'
 
 
 export const string = 'string'
+export const number = 'number'
 
 export const text: TypePart = {
     name: 'text',
@@ -34,12 +35,7 @@ export const button: TypePart =
 
 export const input: TypePart = {
     name: 'input',
-    type: [
-        {
-            name: className.name,
-            type: 'input'
-        }
-    ]
+    type: []
 }
 
 
@@ -74,14 +70,36 @@ export const legend: TypePart = {
 }
 
 
+export const ol: TypePart = {
+    name: 'ol',
+    type: [
+        {
+            name: className.name,
+            type: 'font-mono text-xs flex flex-col gap-0.5 min-h-10 p-2 border border-dashed border-neutral-400'
+        }
+    ]
+}
+
+
 export const element: TypePart =
 {
     name: 'element',
-    type: [button, input, div, span, fieldset, label, legend]
+    type: [button, input, div, span, fieldset, label, legend, ol]
 }
 
 
 export const htmlContainer: TypePart = {
     name: 'container',
     type: [element]
+}
+
+
+export const relation: TypePart = {
+    name: 'relation',
+    type: []
+}
+
+export const trigger: TypePart = {
+    name: 'trigger',
+    type: []
 }
