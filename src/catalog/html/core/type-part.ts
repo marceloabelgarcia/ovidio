@@ -63,11 +63,21 @@ export const label: TypePart = {
     ]
 }
 
+export const legend: TypePart = {
+    name: 'legend',
+    type: [
+        {
+            name: className.name,
+            type: 'fieldset-legend'
+        }
+    ]
+}
+
 
 export const element: TypePart =
 {
     name: 'element',
-    type: [button, input, div, span, fieldset, label]
+    type: [button, input, div, span, fieldset, label, legend]
 }
 
 
