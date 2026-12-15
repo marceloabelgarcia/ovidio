@@ -1,10 +1,17 @@
 import { FieldsetContainer } from 'catalog/html/primitives/fieldset'
 import { LegendContainer } from 'catalog/html/primitives/legend'
+import { changed } from 'catalog/html/primitives/field'
+import { string } from 'catalog/html/core/type-part'
 import { Input, inputType } from 'catalog/html/widgets/input'
 import { Text } from 'catalog/html/widgets/text'
 import { noun } from 'core/resource'
 import { Port } from 'core/types'
 import { Widget } from 'core/widget'
+
+export const fieldsetPort = {
+  input: { name: string, type: string },
+  relations: { name: 'relation', type: [changed] }
+} satisfies Port
 
 class Legend extends Widget {
   constructor(port: Port = {}) {
