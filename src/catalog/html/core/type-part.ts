@@ -81,10 +81,21 @@ export const ol: TypePart = {
 }
 
 
+export const ul: TypePart = {
+    name: 'ul',
+    type: []
+}
+
+export const li: TypePart = {
+    name: 'li',
+    type: []
+}
+
+
 export const element: TypePart =
 {
     name: 'element',
-    type: [button, input, div, span, fieldset, label, legend, ol]
+    type: [button, input, div, span, fieldset, label, legend, ol, ul, li]
 }
 
 
