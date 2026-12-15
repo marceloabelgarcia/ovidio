@@ -12,6 +12,7 @@ import { HtmlExample } from 'catalog/html/widgets/html/example'
 import { ButtonExample, nothing, order } from 'catalog/html/widgets/button/example'
 import { InputExample, load, setWhenLoad } from 'catalog/html/widgets/input/example'
 import { FieldsetExample, BreakdownExample } from 'catalog/html/widgets/fieldset/example'
+import { ListExample } from 'catalog/html/widgets/list/example'
 
 const loadWhenReleased: TypePart = {
   name: load.name,
@@ -43,6 +44,7 @@ export class HtmlExamples extends Widget {
       { child: InputExample, port: inputPort },
       { child: FieldsetExample },
       { child: BreakdownExample },
+      { child: ListExample },
       { child: Log, port: { ...logPort, trigger: { ...logPort.trigger, type: [showWhenSaid] } } },
     ], port)
   }
