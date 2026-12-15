@@ -2,7 +2,7 @@ import { Port, TypePart } from 'core/types'
 import { Widget } from 'core/widget'
 import { ViewContainer } from 'catalog/html/primitives/view'
 import { changed } from 'catalog/html/primitives/field'
-import { relation, trigger } from 'catalog/html/core/type-part'
+import { relation, text, trigger } from 'catalog/html/core/type-part'
 import { Button, buttonPort } from 'catalog/html/widgets/button'
 import { released } from 'catalog/html/primitives/button'
 import { Log, logPort } from 'catalog/html/widgets/log'
@@ -18,9 +18,14 @@ const loadWhenReleased: TypePart = {
   type: [released]
 }
 
+const loader: TypePart = {
+  name: 'loader',
+  type: [{ ...text, type: 'Cargar' }]
+}
+
 const loadPort: Port = {
   ...buttonPort,
-  input: { ...buttonPort.input, type: 'Cargar' },
+  input: loader,
   relations: { ...relation, type: [loadWhenReleased] }
 }
 

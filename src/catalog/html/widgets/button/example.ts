@@ -1,10 +1,10 @@
 import { Port, Action, Trigger, TypePart } from 'core/types'
 import { Widget } from 'core/widget'
 import { ViewContainer } from 'catalog/html/primitives/view'
-import { Button, HtmlButton, buttonPort, htmlButtonPort } from './'
+import { Button, buttonPort } from './'
 import { released } from 'catalog/html/primitives/button'
 import { BoxContainer, boxClass, flexRow } from 'catalog/html/containers/box'
-import { relation } from 'catalog/html/core/type-part'
+import { html, relation, text } from 'catalog/html/core/type-part'
 
 const submit: Action = {
   verb: 'submit',
@@ -28,9 +28,14 @@ const nothingWhenReleased: TypePart = {
   type: [released]
 }
 
+const save: TypePart = {
+  name: 'save',
+  type: [{ ...text, type: 'Guardar' }]
+}
+
 const examplePort: Port = {
   ...buttonPort,
-  input: { ...buttonPort.input, type: 'Guardar' },
+  input: save,
   relations: { ...relation, type: [nothingWhenReleased] }
 }
 
@@ -39,9 +44,14 @@ const submitWhenReleased: TypePart = {
   type: [released]
 }
 
+const greeting: TypePart = {
+  name: 'greeting',
+  type: [{ ...html, type: 'Hola <strong>mundo</strong>, <em>Guardar</em>' }]
+}
+
 const strongPort: Port = {
-  ...htmlButtonPort,
-  input: { ...htmlButtonPort.input, type: 'Hola <strong>mundo</strong>, <em>Guardar</em>' },
+  ...buttonPort,
+  input: greeting,
   relations: { ...relation, type: [submitWhenReleased] }
 }
 
@@ -58,7 +68,7 @@ class Buttons extends Widget {
   constructor(port: Port = {}) {
     super(new BoxContainer(port), [
       { child: Button, port: examplePort },
-      { child: HtmlButton, port: strongPort },
+      { child: Button, port: strongPort },
     ], port)
   }
 }
