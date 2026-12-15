@@ -1,11 +1,11 @@
 import { HtmlContainer } from 'catalog/html/core/html-container'
-import { element, html, span, text } from 'catalog/html/core/type-part'
+import { element, h2, html, p, span, text } from 'catalog/html/core/type-part'
 import { Mother } from 'core/mother'
 import { Port, TypePart } from 'core/types'
 
 export const innerElement = {
   name: element.name,
-  type: [span]
+  type: [span, h2, p]
 } satisfies TypePart
 
 export const innerContainer = {

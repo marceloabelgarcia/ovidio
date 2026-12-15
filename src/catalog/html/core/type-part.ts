@@ -96,11 +96,21 @@ export const li: TypePart = {
     type: []
 }
 
+export const h2: TypePart = {
+    name: 'h2',
+    type: []
+}
+
+export const p: TypePart = {
+    name: 'p',
+    type: []
+}
+
 
 export const element: TypePart =
 {
     name: 'element',
-    type: [button, input, div, span, fieldset, label, legend, ol, ul, li]
+    type: [button, input, div, span, fieldset, label, legend, ol, ul, li, h2, p]
 }
 
 
