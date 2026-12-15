@@ -7,8 +7,7 @@ import { Button, buttonPort } from 'catalog/html/widgets/button'
 import { released } from 'catalog/html/primitives/button'
 import { Log, logPort } from 'catalog/html/widgets/log'
 import { show } from 'catalog/html/primitives/log'
-import { TextExample } from 'catalog/html/widgets/text/example'
-import { HtmlExample } from 'catalog/html/widgets/html/example'
+import { InnerExample } from 'catalog/html/widgets/inner/example'
 import { ButtonExample, nothing, order } from 'catalog/html/widgets/button/example'
 import { InputExample, load, setWhenLoad } from 'catalog/html/widgets/input/example'
 import { FieldsetExample, BreakdownExample } from 'catalog/html/widgets/fieldset/example'
@@ -38,8 +37,7 @@ export class HtmlExamples extends Widget {
   constructor(port: Port = {}) {
     super(new ViewContainer(port), [
       { child: Button, port: loadPort },
-      { child: TextExample },
-      { child: HtmlExample },
+      { child: InnerExample },
       { child: ButtonExample },
       { child: InputExample, port: inputPort },
       { child: FieldsetExample },

@@ -1,6 +1,6 @@
 import { ButtonContainer, released } from 'catalog/html/primitives/button'
-import { Text, textPort } from 'catalog/html/widgets/text'
-import { Html, htmlPort } from 'catalog/html/widgets/html'
+import { Text, textPort } from 'catalog/html/widgets/inner/text'
+import { Html, htmlPort } from 'catalog/html/widgets/inner/html'
 import { relation } from 'catalog/html/core/type-part'
 import { noun } from 'core/resource'
 import { Port } from 'core/types'

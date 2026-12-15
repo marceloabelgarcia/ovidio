@@ -1,5 +1,5 @@
 import { ListContainer } from 'catalog/html/primitives/list'
-import { Text, textPort } from 'catalog/html/widgets/text'
+import { Text, textPort } from 'catalog/html/widgets/inner/text'
 import { string } from 'catalog/html/core/type-part'
 import { noun } from 'core/resource'
 import { Port } from 'core/types'
