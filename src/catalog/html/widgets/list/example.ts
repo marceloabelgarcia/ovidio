@@ -1,6 +1,6 @@
 import { Port, TypePart } from 'core/types'
 import { Widget } from 'core/widget'
-import { ViewContainer } from 'catalog/html/primitives/view'
+import { ExampleContainer } from 'catalog/html/containers/showcase'
 import { List, listPort } from './'
 
 const fruits: TypePart = {
@@ -19,7 +19,7 @@ const examplePort: Port = {
 
 export class ListExample extends Widget {
   constructor(port: Port = {}) {
-    super(new ViewContainer(port), [
+    super(new ExampleContainer(port), [
       { child: List, port: examplePort },
     ], port)
   }

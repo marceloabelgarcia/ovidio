@@ -1,6 +1,6 @@
 import { Port } from 'core/types'
 import { Widget } from 'core/widget'
-import { ViewContainer } from 'catalog/html/primitives/view'
+import { ExampleContainer } from 'catalog/html/containers/showcase'
 import { Text, textPort } from './'
 
 const examplePort: Port = {
@@ -13,7 +13,7 @@ const examplePort: Port = {
 
 export class TextExample extends Widget {
   constructor(port: Port = {}) {
-    super(new ViewContainer(port), [
+    super(new ExampleContainer(port), [
       { child: Text, port: examplePort },
     ], port)
   }

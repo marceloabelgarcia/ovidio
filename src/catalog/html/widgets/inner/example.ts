@@ -1,6 +1,6 @@
 import { Port, TypePart } from 'core/types'
 import { Widget } from 'core/widget'
-import { ViewContainer } from 'catalog/html/primitives/view'
+import { ExampleContainer } from 'catalog/html/containers/showcase'
 import { html, text } from 'catalog/html/core/type-part'
 import { Inner, innerPort } from './'
 import { TextExample } from 'catalog/html/widgets/inner/text/example'
@@ -21,7 +21,7 @@ const examplePort: Port = {
 
 export class InnerExample extends Widget {
   constructor(port: Port = {}) {
-    super(new ViewContainer(port), [
+    super(new ExampleContainer(port), [
       { child: TextExample },
       { child: HtmlExample },
       { child: Inner, port: examplePort },

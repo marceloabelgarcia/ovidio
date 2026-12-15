@@ -1,7 +1,7 @@
 import { Port, TypePart } from 'core/types'
 import { Widget } from 'core/widget'
 import { Breakdown } from 'core/breakdown'
-import { ViewContainer } from 'catalog/html/primitives/view'
+import { ExampleContainer } from 'catalog/html/containers/showcase'
 import { FieldsetContainer } from 'catalog/html/primitives/fieldset'
 import { changed, set } from 'catalog/html/primitives/field'
 import { number, string } from 'catalog/html/core/type-part'
@@ -25,7 +25,7 @@ const setWhenChanged: TypePart = {
 
 export class FieldsetExample extends Widget {
   constructor(port: Port = {}) {
-    super(new ViewContainer(port), [
+    super(new ExampleContainer(port), [
       { child: Fieldset, port: { ...fieldsetPort, input: city } },
       { child: Fieldset, port: { ...fieldsetPort, input: door } },
       {
@@ -46,7 +46,7 @@ class EditableFieldset extends Breakdown {
 
 export class BreakdownExample extends Widget {
   constructor(port: Port = {}) {
-    super(new ViewContainer(port), [
+    super(new ExampleContainer(port), [
       { child: EditableFieldset, port: { ...fieldsetPort, input: address } },
     ], port)
   }

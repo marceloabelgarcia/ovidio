@@ -3,8 +3,8 @@ import { viewContainer } from 'catalog/html/primitives/view';
 import { className } from 'catalog/html/core/type-part'
 import { Port, TypePart } from 'core/types'
 
-export const flexRow = { name: 'flex-row', type: 'flex flex-row border-4 border-green-500 gap-2 p-2' } satisfies TypePart;
-export const flexCol = { name: 'flex-col', type: 'flex flex-col border-4 border-orange-500 gap-2 p-2' } satisfies TypePart;
+export const flexRow = { name: 'flex-row', type: 'flex flex-row gap-2 p-2' } satisfies TypePart;
+export const flexCol = { name: 'flex-col', type: 'flex flex-col gap-2 p-2' } satisfies TypePart;
 
 export const boxClass = {
     name: className.name,

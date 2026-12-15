@@ -1,6 +1,6 @@
 import { Port, TypePart } from 'core/types'
 import { Widget } from 'core/widget'
-import { ViewContainer } from 'catalog/html/primitives/view'
+import { ExampleContainer } from 'catalog/html/containers/showcase'
 import { Button, buttonPort } from './'
 import { released } from 'catalog/html/primitives/button'
 import { BoxContainer, boxClass, flexRow } from 'catalog/html/containers/box'
@@ -61,7 +61,7 @@ class Buttons extends Widget {
 
 export class ButtonExample extends Widget {
   constructor(port: Port = {}) {
-    super(new ViewContainer(port), [
+    super(new ExampleContainer(port), [
       { child: Buttons, port: rowPort },
     ], port)
   }
