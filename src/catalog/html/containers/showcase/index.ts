@@ -6,7 +6,7 @@ import { Port, TypePart } from 'core/types'
 
 const showcaseClassList = {
   name: classList.name,
-  type: [flexRow, { name: 'border', type: 'border-4 border-yellow-500' }]
+  type: [flexRow, { name: 'border', type: 'mb-2 border-2 border-dashed border-yellow-500' }]
 } satisfies TypePart
 
 export const showcaseContainer = {
