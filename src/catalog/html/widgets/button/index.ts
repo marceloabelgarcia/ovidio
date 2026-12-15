@@ -1,19 +1,19 @@
 import { ButtonContainer, released } from 'catalog/html/primitives/button'
-import { Text } from 'catalog/html/widgets/text'
-import { Html } from 'catalog/html/widgets/html'
-import { html, relation, text } from 'catalog/html/core/type-part'
+import { Text, textPort } from 'catalog/html/widgets/text'
+import { Html, htmlPort } from 'catalog/html/widgets/html'
+import { relation } from 'catalog/html/core/type-part'
 import { noun } from 'core/resource'
 import { Port } from 'core/types'
 import { Widget } from 'core/widget'
 
 export const buttonPort = {
-  input: text,
+  ...textPort,
   relations: { ...relation, type: [released] }
 } satisfies Port
 
 export const htmlButtonPort = {
   ...buttonPort,
-  input: html
+  input: htmlPort.input
 } satisfies Port
 
 export class Button extends Widget {

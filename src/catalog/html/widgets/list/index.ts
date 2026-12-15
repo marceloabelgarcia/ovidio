@@ -1,12 +1,12 @@
 import { ListContainer } from 'catalog/html/primitives/list'
-import { Text } from 'catalog/html/widgets/text'
-import { string, text } from 'catalog/html/core/type-part'
+import { Text, textPort } from 'catalog/html/widgets/text'
+import { string } from 'catalog/html/core/type-part'
 import { noun } from 'core/resource'
 import { Port } from 'core/types'
 import { Widget } from 'core/widget'
 
 export const listPort = {
-  input: { name: string, type: [text] }
+  input: { name: string, type: [textPort.input] }
 } satisfies Port
 
 export class List extends Widget {
