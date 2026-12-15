@@ -2,6 +2,7 @@ import { Mother } from 'core/mother'
 import { BreakdownMother } from 'core/mother/breakdown'
 import { eachRelation, noun } from 'core/resource'
 import { Port, Trigger, TypePart } from 'core/types'
+import { className } from 'catalog/html/core/type-part'
 
 const parts = (part?: TypePart): TypePart[] => (Array.isArray(part?.type) ? part.type : [])
 
@@ -46,7 +47,8 @@ export class HtmlContainer extends Mother {
   }
 
   protected leaf(part: TypePart): void {
-    this.element.setAttribute(part.name, String(part.type))
+    if (part.name === className.name) this.element.classList.add(...String(part.type).split(' ').filter(Boolean))
+    else this.element.setAttribute(part.name, String(part.type))
   }
 
   protected bindRelations(): void {
