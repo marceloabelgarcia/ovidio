@@ -47,9 +47,11 @@ export const change: TypePart = {
   type: [changing, changed]
 }
 
+export const changeFinished: TypePart = { name: change.name, type: changed.name }
+
 export const changedWhenChange: TypePart = {
   name: changed.name,
-  type: [{ name: change.name, type: changed.name }]
+  type: [changeFinished]
 }
 
 export const set = {
