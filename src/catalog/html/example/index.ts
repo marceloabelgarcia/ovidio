@@ -5,7 +5,8 @@ import { changed } from 'catalog/html/primitives/field'
 import { relation, trigger } from 'catalog/html/core/type-part'
 import { Button, buttonPort } from 'catalog/html/widgets/button'
 import { released } from 'catalog/html/primitives/button'
-import { Log } from 'catalog/html/widgets/log'
+import { Log, logPort } from 'catalog/html/widgets/log'
+import { show } from 'catalog/html/primitives/log'
 import { TextExample } from 'catalog/html/widgets/text/example'
 import { HtmlExample } from 'catalog/html/widgets/html/example'
 import { ButtonExample, nothing, order } from 'catalog/html/widgets/button/example'
@@ -27,13 +28,9 @@ const inputPort: Port = {
   trigger: { ...trigger, type: [setWhenLoad] }
 }
 
-const show: TypePart = {
-  name: 'show',
+const showWhenSaid: TypePart = {
+  ...show,
   type: [order, nothing, changed, load]
-}
-
-const logPort: Port = {
-  trigger: { ...trigger, type: [show] }
 }
 
 export class HtmlExamples extends Widget {
@@ -46,7 +43,7 @@ export class HtmlExamples extends Widget {
       { child: InputExample, port: inputPort },
       { child: FieldsetExample },
       { child: BreakdownExample },
-      { child: Log, port: logPort },
+      { child: Log, port: { ...logPort, trigger: { ...logPort.trigger, type: [showWhenSaid] } } },
     ], port)
   }
 }

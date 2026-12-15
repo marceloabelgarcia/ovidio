@@ -22,6 +22,11 @@ export const logContainer: TypePart = {
   type: [logElement]
 }
 
+export const show = {
+  name: 'show',
+  type: []
+} as const satisfies TypePart
+
 export class LogContainer extends HtmlContainer {
   readonly name: string
 
