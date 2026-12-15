@@ -2,7 +2,7 @@ import { Mother } from 'core/mother'
 import { BreakdownMother } from 'core/mother/breakdown'
 import { eachRelation, noun } from 'core/resource'
 import { Port, Trigger, TypePart } from 'core/types'
-import { className } from 'catalog/html/core/type-part'
+import { className, classList } from 'catalog/html/core/type-part'
 
 const parts = (part?: TypePart): TypePart[] => (Array.isArray(part?.type) ? part.type : [])
 
@@ -13,6 +13,7 @@ const choose = (slot: TypePart, choices: TypePart[]): TypePart | undefined =>
   parts(slot).find((option) => option.name === given(slot, choices)?.type) ?? parts(slot)[0]
 
 const fill = (slot: TypePart, choices: TypePart[]): TypePart[] => {
+  if (slot.name === classList.name) return parts(slot).map((part) => ({ name: className.name, type: part.type }))
   const type = Array.isArray(slot.type) ? choose(slot, choices)?.type : given(slot, choices)?.type
   return type === undefined ? [] : [{ name: slot.name, type }]
 }

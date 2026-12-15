@@ -1,18 +1,17 @@
 import { HtmlContainer } from 'catalog/html/core/html-container'
-import { boxContainer } from 'catalog/html/containers/box'
-import { className } from 'catalog/html/core/type-part'
+import { flexRow } from 'catalog/html/containers/box'
+import { viewContainer } from 'catalog/html/primitives/view'
+import { classList } from 'catalog/html/core/type-part'
 import { Port, TypePart } from 'core/types'
 
-export const showcaseStyle = { name: 'showcase', type: 'border-4 border-yellow-500 gap-2 p-2' } satisfies TypePart
-
-export const showcaseClass = {
-  name: className.name,
-  type: [showcaseStyle]
+const showcaseClassList = {
+  name: classList.name,
+  type: [flexRow, { name: 'border', type: 'border-4 border-yellow-500' }]
 } satisfies TypePart
 
 export const showcaseContainer = {
   name: 'showcase-container',
-  type: [...boxContainer.type, showcaseClass]
+  type: [...viewContainer.type, showcaseClassList]
 } satisfies TypePart
 
 export class ExampleContainer extends HtmlContainer {

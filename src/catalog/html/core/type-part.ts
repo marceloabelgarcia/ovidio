@@ -19,6 +19,11 @@ export const className: TypePart = {
     type: string
 }
 
+export const classList: TypePart = {
+    name: 'classList',
+    type: [className]
+}
+
 export const div: TypePart = {
     name: 'div',
     type: []
