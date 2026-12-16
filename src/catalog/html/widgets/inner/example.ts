@@ -41,14 +41,30 @@ const examplePort: Port = {
 export const innerPage: TypePart = {
   name: 'inner',
   type: [
-    { ...title, type: 'Inner' },
-    { ...description, type: 'Texto y html juntos en un mismo lugar.' }
+    { ...title, type: [{ ...html, type: '<h2>Inner</h2>' }] },
+    { ...description, type: [{ ...html, type: '<p>Texto y html juntos en un mismo lugar.</p>' }] }
   ]
 }
 
 export class InnerExample extends Widget {
   constructor(port: Port = {}) {
-    super(new ExampleContainer(port), [
+    const portExample: Port = {
+      ...port,
+      input: {
+        name: 'header',
+        type: [
+          {
+            name: 'title',
+            type: [{ ...html, type: '<h2>Texto y html juntos en un mismo lugar.</h2>' }]
+          },
+          {
+            name: 'description',
+            type: [{ ...html, type: '<p>Texto y html juntos en un mismo lugar.</p>' }]
+          }
+        ]
+      }
+    }
+    super(new ExampleContainer(portExample), [
       { child: Inner, port: textExamplePort },
       { child: Inner, port: htmlExamplePort },
       { child: Inner, port: examplePort },

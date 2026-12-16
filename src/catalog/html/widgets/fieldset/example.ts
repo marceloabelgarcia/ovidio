@@ -4,7 +4,7 @@ import { Breakdown } from 'core/breakdown'
 import { ExampleContainer, description, title } from 'catalog/html/containers/showcase'
 import { FieldsetContainer } from 'catalog/html/primitives/fieldset'
 import { changed, set } from 'catalog/html/primitives/field'
-import { number, string } from 'catalog/html/core/type-part'
+import { html, number, string } from 'catalog/html/core/type-part'
 import { Fieldset, fieldsetPort } from './'
 
 const name: TypePart = { name: 'name', type: string }
@@ -26,8 +26,8 @@ const setWhenChanged: TypePart = {
 export const fieldsetPage: TypePart = {
   name: 'fieldset',
   type: [
-    { ...title, type: 'Fieldset' },
-    { ...description, type: 'Campos con su leyenda.' }
+    { ...title, type: [{ ...html, type: '<h2>Fieldset</h2>' }] },
+    { ...description, type: [{ ...html, type: '<p>Campos con su leyenda.</p>' }] }
   ]
 }
 
@@ -55,8 +55,8 @@ class EditableFieldset extends Breakdown {
 export const breakdownPage: TypePart = {
   name: 'breakdown',
   type: [
-    { ...title, type: 'Breakdown' },
-    { ...description, type: 'Una dirección partida en un fieldset por cada parte.' }
+    { ...title, type: [{ ...html, type: '<h2>Breakdown</h2>' }] },
+    { ...description, type: [{ ...html, type: '<p>Una dirección partida en un fieldset por cada parte.</p>' }] }
   ]
 }
 

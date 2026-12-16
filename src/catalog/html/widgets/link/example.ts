@@ -2,7 +2,7 @@ import { Port, TypePart } from 'core/types'
 import { Widget } from 'core/widget'
 import { ExampleContainer, description, title } from 'catalog/html/containers/showcase'
 import { href } from 'catalog/html/primitives/link'
-import { text } from 'catalog/html/core/type-part'
+import { html, text } from 'catalog/html/core/type-part'
 import { Link, linkPort } from './'
 
 const toList: TypePart = {
@@ -21,8 +21,8 @@ const examplePort: Port = {
 export const linkPage: TypePart = {
   name: 'link',
   type: [
-    { ...title, type: 'Link' },
-    { ...description, type: 'Un enlace con su href y su texto.' }
+    { ...title, type: [{ ...html, type: '<h2>Link</h2>' }] },
+    { ...description, type: [{ ...html, type: '<p>Un enlace con su href y su texto.</p>' }] }
   ]
 }
 

@@ -4,7 +4,7 @@ import { eachRelation, noun } from 'core/resource'
 import { Port, Trigger, TypePart } from 'core/types'
 import { className, classList } from 'catalog/html/core/type-part'
 
-const parts = (part?: TypePart): TypePart[] => (Array.isArray(part?.type) ? part.type : [])
+export const parts = (part?: TypePart): TypePart[] => (Array.isArray(part?.type) ? part.type : [])
 
 const given = (slot: TypePart, choices: TypePart[]): TypePart | undefined =>
   choices.find((choice) => choice.name === slot.name)

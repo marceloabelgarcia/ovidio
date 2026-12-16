@@ -1,6 +1,7 @@
 import { Port, TypePart } from 'core/types'
 import { Widget } from 'core/widget'
 import { ExampleContainer, description, title } from 'catalog/html/containers/showcase'
+import { html } from 'catalog/html/core/type-part'
 import { Input, inputPort, inputType } from './'
 import { numberType, placeholder } from 'catalog/html/primitives/field'
 
@@ -22,8 +23,8 @@ const examplePort: Port = {
 export const inputPage: TypePart = {
   name: 'input',
   type: [
-    { ...title, type: 'Input' },
-    { ...description, type: 'Un campo numérico.' }
+    { ...title, type: [{ ...html, type: '<h2>Input</h2>' }] },
+    { ...description, type: [{ ...html, type: '<p>Un campo numérico.</p>' }] }
   ]
 }
 

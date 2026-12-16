@@ -1,5 +1,5 @@
 import { HtmlContainer } from 'catalog/html/core/html-container'
-import { element, h2, html, p, span, text } from 'catalog/html/core/type-part'
+import { className, element, h2, html, p, span, text } from 'catalog/html/core/type-part'
 import { Mother } from 'core/mother'
 import { Port, TypePart } from 'core/types'
 
@@ -10,7 +10,7 @@ export const innerElement = {
 
 export const innerContainer = {
   name: 'inner-container',
-  type: [innerElement, text, html]
+  type: [innerElement, className, text, html]
 } satisfies TypePart
 
 export class InnerContainer extends HtmlContainer {

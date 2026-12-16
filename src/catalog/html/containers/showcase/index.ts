@@ -1,8 +1,8 @@
-import { HtmlContainer } from 'catalog/html/core/html-container'
+import { HtmlContainer, parts } from 'catalog/html/core/html-container'
 import { flexCol } from 'catalog/html/containers/box'
 import { viewContainer } from 'catalog/html/primitives/view'
-import { classList, element, h2, p, text } from 'catalog/html/core/type-part'
-import { Inner, innerPort } from 'catalog/html/widgets/inner'
+import { classList, className } from 'catalog/html/core/type-part'
+import { Inner, htmlPort } from 'catalog/html/widgets/inner'
 import { Children } from 'core/mother'
 import { noun } from 'core/resource'
 import { Port, TypePart } from 'core/types'
@@ -12,8 +12,7 @@ const showcaseClassList = {
   name: classList.name,
   type: [
     flexCol,
-    { name: 'card', type: 'card mb-2 border-2 border-dashed border-yellow-500' },
-    { name: 'header', type: '[&>h2]:card-title [&>p]:opacity-70' }
+    { name: 'card', type: 'card mb-2 border-2 border-dashed border-yellow-500' }
   ]
 } satisfies TypePart
 
@@ -22,8 +21,25 @@ export const showcaseContainer = {
   type: [...viewContainer.type, showcaseClassList]
 } satisfies TypePart
 
-const wrap = (word: TypePart | undefined, chosen: TypePart): TypePart | undefined =>
-  word && { name: word.name, type: [{ name: element.name, type: chosen.name }, { ...text, type: word.type }] }
+export const title = {
+  name: 'title',
+  type: htmlPort.input.type
+} satisfies TypePart
+
+export const description = {
+  name: 'description',
+  type: htmlPort.input.type
+} satisfies TypePart
+
+const titleClass = {
+  name: className.name,
+  type: 'card-title text-2xl'
+} satisfies TypePart
+
+const descriptionClass = {
+  name: className.name,
+  type: 'opacity-70'
+} satisfies TypePart
 
 export class ExampleContainer extends HtmlContainer {
   constructor(port: Port = {}) {
@@ -31,12 +47,11 @@ export class ExampleContainer extends HtmlContainer {
   }
 
   appendChildren(children: Children): Widget[] {
-    const part = noun(this.port)
-    const [title, description] = Array.isArray(part?.type) ? part.type : []
+    const [titlePart, descriptionPart] = parts(noun(this.port))
     return super.appendChildren([
-      { child: Inner, port: { ...innerPort, input: wrap(title, h2) } },
-      { child: Inner, port: { ...innerPort, input: wrap(description, p) } },
-      ...children
+      { child: Inner, port: { ...htmlPort, input: { name: title.name, type: [titleClass, ...parts(titlePart)] } } },
+      { child: Inner, port: { ...htmlPort, input: { name: description.name, type: [descriptionClass, ...parts(descriptionPart)] } } },
+      ...children,
     ])
   }
 }
