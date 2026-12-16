@@ -1,10 +1,29 @@
 import { Port, TypePart } from 'core/types'
 import { Widget } from 'core/widget'
 import { ExampleContainer } from 'catalog/html/containers/showcase'
-import { element, h2, html, p, text } from 'catalog/html/core/type-part'
-import { Inner, innerPort } from './'
-import { TextExample } from 'catalog/html/widgets/inner/text/example'
-import { HtmlExample } from 'catalog/html/widgets/inner/html/example'
+import { html, text } from 'catalog/html/core/type-part'
+import { Inner, htmlPort, innerPort, textPort } from './'
+
+const textExamplePort: Port = {
+  ...textPort,
+  input: {
+    name: 'greeting',
+    type: [{ ...text, type: 'Hola mundo' }]
+  }
+}
+
+
+
+
+const htmlExamplePort: Port = {
+  ...htmlPort,
+  input: {
+    name: 'greeting',
+    type: [{ ...html, type: 'Hola <strong>mundo</strong>, <em>rico</em>' }]
+  }
+}
+
+
 
 const mixed: TypePart = {
   name: 'mixed',
@@ -21,19 +40,19 @@ const examplePort: Port = {
 
 const title: TypePart = {
   name: 'title',
-  type: [{ name: element.name, type: h2.name }, { ...text, type: 'Inner' }]
+  type: 'Inner'
 }
 
 const description: TypePart = {
   name: 'description',
-  type: [{ name: element.name, type: p.name }, { ...text, type: 'Texto y html juntos en un mismo lugar.' }]
+  type: 'Texto y html juntos en un mismo lugar.'
 }
 
 export class InnerExample extends Widget {
   constructor(port: Port = {}) {
     super(new ExampleContainer({ ...port, input: { name: 'inner', type: [title, description] } }), [
-      { child: TextExample },
-      { child: HtmlExample },
+      { child: Inner, port: textExamplePort },
+      { child: Inner, port: htmlExamplePort },
       { child: Inner, port: examplePort },
     ], port)
   }

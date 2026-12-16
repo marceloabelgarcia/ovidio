@@ -4,7 +4,7 @@ import { OptionsContainer } from 'catalog/html/primitives/options'
 import { fieldsetContainer } from 'catalog/html/primitives/fieldset'
 import { text } from 'catalog/html/core/type-part'
 import { Input, inputType } from 'catalog/html/widgets/input'
-import { Text } from 'catalog/html/widgets/inner/text'
+import * as inner from 'catalog/html/widgets/inner'
 import { noun } from 'core/resource'
 import { Port } from 'core/types'
 import { Widget } from 'core/widget'
@@ -14,7 +14,7 @@ class RadioOption extends Widget {
     const field = noun(port)
     const name = field?.name ?? ''
     const choices = Array.isArray(field?.type) ? field.type : []
-    const said = choices.find((choice) => choice.name === text.name)?.type ?? ''
+    const said = choices.filter((choice) => choice.name === text.name)
     super(new LabelContainer(port), [
       {
         child: Input,
@@ -30,7 +30,7 @@ class RadioOption extends Widget {
           }
         }
       },
-      { child: Text, port: { input: { name: text.name, type: said } } }
+      { child: inner.Inner, port: { input: { name, type: said } } }
     ], port)
   }
 }

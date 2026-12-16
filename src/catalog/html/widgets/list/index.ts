@@ -13,6 +13,6 @@ export class List extends Widget {
   constructor(port: Port = {}) {
     const part = noun(port)
     const items = Array.isArray(part?.type) ? part.type : []
-    super(new ListContainer(port), items.map((item) => ({ child: inner.Text, port: { input: item } })), port)
+    super(new ListContainer(port), items.map((item) => ({ child: inner.Inner, port: { input: item } })), port)
   }
 }

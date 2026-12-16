@@ -4,7 +4,7 @@ import { ExampleContainer } from 'catalog/html/containers/showcase'
 import { Button, buttonPort } from './'
 import { released } from 'catalog/html/primitives/button'
 import { BoxContainer, boxClass, flexRow } from 'catalog/html/containers/box'
-import { element, h2, html, p, relation, text } from 'catalog/html/core/type-part'
+import { html, relation, text } from 'catalog/html/core/type-part'
 
 const submit: TypePart = {
   name: 'submit',
@@ -61,12 +61,12 @@ class Buttons extends Widget {
 
 const title: TypePart = {
   name: 'title',
-  type: [{ name: element.name, type: h2.name }, { ...text, type: 'Button' }]
+  type: 'Button'
 }
 
 const description: TypePart = {
   name: 'description',
-  type: [{ name: element.name, type: p.name }, { ...text, type: 'Un botón con texto y otro con html.' }]
+  type: 'Un botón con texto y otro con html.'
 }
 
 export class ButtonExample extends Widget {

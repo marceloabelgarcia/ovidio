@@ -1,8 +1,8 @@
 import { FieldsetContainer } from 'catalog/html/primitives/fieldset'
 import { LegendContainer } from 'catalog/html/primitives/legend'
-import { string } from 'catalog/html/core/type-part'
+import { string, text } from 'catalog/html/core/type-part'
 import { Input, inputPort, inputType } from 'catalog/html/widgets/input'
-import { Text } from 'catalog/html/widgets/inner/text'
+import * as inner from 'catalog/html/widgets/inner'
 import { noun } from 'core/resource'
 import { Port } from 'core/types'
 import { Widget } from 'core/widget'
@@ -14,7 +14,7 @@ export const fieldsetPort = {
 
 class Legend extends Widget {
   constructor(port: Port = {}) {
-    super(new LegendContainer(port), [{ child: Text, port: { input: noun(port) } }], port)
+    super(new LegendContainer(port), [{ child: inner.Inner, port: { input: noun(port) } }], port)
   }
 }
 
@@ -24,7 +24,7 @@ export class Fieldset extends Widget {
     const name = part?.name ?? ''
     const kind = typeof part?.type === 'string' ? [{ name: inputType.name, type: part.type }] : []
     super(new FieldsetContainer(port), [
-      { child: Legend, port: { input: { name, type: name } } },
+      { child: Legend, port: { input: { name, type: [{ ...text, type: name }] } } },
       { child: Input, port: { ...port, input: { name, type: kind } } },
     ], port)
   }
