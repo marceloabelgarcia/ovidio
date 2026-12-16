@@ -61,6 +61,11 @@ const listDoor: TypePart = {
   type: [{ ...href, type: '/html/list' }, { ...text, type: 'List' }]
 }
 
+const imageDoor: TypePart = {
+  name: 'image',
+  type: [{ ...href, type: '/html/image' }, { ...text, type: 'Image' }]
+}
+
 export class LeftPanel extends Widget {
   constructor(port: Port = {}) {
     super(new LeftPanelContainer(port), [
@@ -71,6 +76,7 @@ export class LeftPanel extends Widget {
       { child: Link, port: { ...linkPort, input: fieldsetDoor } },
       { child: Link, port: { ...linkPort, input: breakdownDoor } },
       { child: Link, port: { ...linkPort, input: listDoor } },
+      { child: Link, port: { ...linkPort, input: imageDoor } },
     ], port)
   }
 }

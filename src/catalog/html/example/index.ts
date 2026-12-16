@@ -17,6 +17,7 @@ import { LinkExample, linkPage } from 'catalog/html/widgets/link/example'
 import { InputExample, inputExamplePort, inputPage } from 'catalog/html/widgets/input/example'
 import { FieldsetExample, BreakdownExample, fieldsetPage, breakdownPage } from 'catalog/html/widgets/fieldset/example'
 import { ListExample, listPage } from 'catalog/html/widgets/list/example'
+import { ImageExample, imagePage } from 'catalog/html/widgets/image/example'
 import { LayoutContainer } from './layout'
 import { LeftPanel } from './leftpanel'
 
@@ -83,6 +84,7 @@ class HtmlPages extends Widget {
       { child: FieldsetExample, port: { input: fieldsetPage } },
       { child: BreakdownExample, port: { input: breakdownPage } },
       { child: ListExample, port: { input: listPage } },
+      { child: ImageExample, port: { input: imagePage } },
     ], port)
   }
 }
