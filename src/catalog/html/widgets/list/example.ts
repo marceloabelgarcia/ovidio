@@ -1,6 +1,6 @@
 import { Port, TypePart } from 'core/types'
 import { Widget } from 'core/widget'
-import { ExampleContainer } from 'catalog/html/containers/showcase'
+import { ExampleContainer, description, title } from 'catalog/html/containers/showcase'
 import { text } from 'catalog/html/core/type-part'
 import { List, listPort } from './'
 
@@ -18,19 +18,17 @@ const examplePort: Port = {
   input: fruits
 }
 
-const title: TypePart = {
-  name: 'title',
-  type: 'List'
-}
-
-const description: TypePart = {
-  name: 'description',
-  type: 'Una lista de frutas.'
+export const listPage: TypePart = {
+  name: 'list',
+  type: [
+    { ...title, type: 'List' },
+    { ...description, type: 'Una lista de frutas.' }
+  ]
 }
 
 export class ListExample extends Widget {
   constructor(port: Port = {}) {
-    super(new ExampleContainer({ ...port, input: { name: 'list', type: [title, description] } }), [
+    super(new ExampleContainer(port), [
       { child: List, port: examplePort },
     ], port)
   }

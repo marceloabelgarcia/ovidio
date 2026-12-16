@@ -1,6 +1,6 @@
 import { Port, TypePart } from 'core/types'
 import { Widget } from 'core/widget'
-import { ExampleContainer } from 'catalog/html/containers/showcase'
+import { ExampleContainer, description, title } from 'catalog/html/containers/showcase'
 import { Button, buttonPort } from './'
 import { released } from 'catalog/html/primitives/button'
 import { BoxContainer, boxClass, flexRow } from 'catalog/html/containers/box'
@@ -59,19 +59,17 @@ class Buttons extends Widget {
   }
 }
 
-const title: TypePart = {
-  name: 'title',
-  type: 'Button'
-}
-
-const description: TypePart = {
-  name: 'description',
-  type: 'Un botón con texto y otro con html.'
+export const buttonPage: TypePart = {
+  name: 'button',
+  type: [
+    { ...title, type: 'Button' },
+    { ...description, type: 'Un botón con texto y otro con html.' }
+  ]
 }
 
 export class ButtonExample extends Widget {
   constructor(port: Port = {}) {
-    super(new ExampleContainer({ ...port, input: { name: 'button', type: [title, description] } }), [
+    super(new ExampleContainer(port), [
       { child: Buttons, port: rowPort },
     ], port)
   }

@@ -1,6 +1,6 @@
 import { Port, TypePart } from 'core/types'
 import { Widget } from 'core/widget'
-import { ExampleContainer } from 'catalog/html/containers/showcase'
+import { ExampleContainer, description, title } from 'catalog/html/containers/showcase'
 import { Input, inputPort, inputType } from './'
 import { numberType, placeholder } from 'catalog/html/primitives/field'
 
@@ -19,20 +19,18 @@ const examplePort: Port = {
   }
 }
 
-const title: TypePart = {
-  name: 'title',
-  type: 'Input'
-}
-
-const description: TypePart = {
-  name: 'description',
-  type: 'Un campo numérico.'
+export const inputPage: TypePart = {
+  name: 'input',
+  type: [
+    { ...title, type: 'Input' },
+    { ...description, type: 'Un campo numérico.' }
+  ]
 }
 
 export class InputExample extends Widget {
   constructor(port: Port = {}) {
-    super(new ExampleContainer({ ...port, input: { name: 'input', type: [title, description] } }), [
-      { child: Input, port: { ...examplePort, ...port } },
+    super(new ExampleContainer(port), [
+      { child: Input, port: { ...examplePort, trigger: port.trigger } },
     ], port)
   }
 }

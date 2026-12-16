@@ -1,7 +1,7 @@
 import { Port, TypePart } from 'core/types'
 import { Widget } from 'core/widget'
 import { Breakdown } from 'core/breakdown'
-import { ExampleContainer } from 'catalog/html/containers/showcase'
+import { ExampleContainer, description, title } from 'catalog/html/containers/showcase'
 import { FieldsetContainer } from 'catalog/html/primitives/fieldset'
 import { changed, set } from 'catalog/html/primitives/field'
 import { number, string } from 'catalog/html/core/type-part'
@@ -23,19 +23,17 @@ const setWhenChanged: TypePart = {
   ...set, type: [changed]
 }
 
-const title: TypePart = {
-  name: 'title',
-  type: 'Fieldset'
-}
-
-const description: TypePart = {
-  name: 'description',
-  type: 'Campos con su leyenda.'
+export const fieldsetPage: TypePart = {
+  name: 'fieldset',
+  type: [
+    { ...title, type: 'Fieldset' },
+    { ...description, type: 'Campos con su leyenda.' }
+  ]
 }
 
 export class FieldsetExample extends Widget {
   constructor(port: Port = {}) {
-    super(new ExampleContainer({ ...port, input: { name: 'fieldset', type: [title, description] } }), [
+    super(new ExampleContainer(port), [
       { child: Fieldset, port: { ...fieldsetPort, input: city } },
       { child: Fieldset, port: { ...fieldsetPort, input: door } },
       {
@@ -54,19 +52,17 @@ class EditableFieldset extends Breakdown {
   static leaf = Fieldset
 }
 
-const breakdownTitle: TypePart = {
-  name: 'title',
-  type: 'Breakdown'
-}
-
-const breakdownDescription: TypePart = {
-  name: 'description',
-  type: 'Una dirección partida en un fieldset por cada parte.'
+export const breakdownPage: TypePart = {
+  name: 'breakdown',
+  type: [
+    { ...title, type: 'Breakdown' },
+    { ...description, type: 'Una dirección partida en un fieldset por cada parte.' }
+  ]
 }
 
 export class BreakdownExample extends Widget {
   constructor(port: Port = {}) {
-    super(new ExampleContainer({ ...port, input: { name: 'breakdown', type: [breakdownTitle, breakdownDescription] } }), [
+    super(new ExampleContainer(port), [
       { child: EditableFieldset, port: { ...fieldsetPort, input: address } },
     ], port)
   }
