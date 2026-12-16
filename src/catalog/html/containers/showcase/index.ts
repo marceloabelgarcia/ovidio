@@ -12,7 +12,7 @@ const showcaseClassList = {
   name: classList.name,
   type: [
     flexCol,
-    { name: 'card', type: 'card mb-2 border-2 border-dashed border-yellow-500' }
+    { name: 'card', type: 'card mb-2 border-2 border-dashed border-yellow-500 w-full' }
   ]
 } satisfies TypePart
 
