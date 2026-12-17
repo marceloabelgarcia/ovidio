@@ -1,3 +1,4 @@
+import { Mother } from 'core/mother'
 import { string } from 'core/type-part'
 import { Port, TypePart } from 'core/types'
 import { className, element, HtmlContainer, img } from 'catalog/html/core'
@@ -26,4 +27,6 @@ export class ImageContainer extends HtmlContainer {
   constructor(port: Port = {}) {
     super(imageContainer, port)
   }
+
+  append(_child: Mother): void {}
 }
