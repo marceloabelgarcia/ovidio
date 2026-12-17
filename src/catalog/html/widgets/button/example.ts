@@ -62,8 +62,8 @@ class Buttons extends Widget {
 export const buttonPage: TypePart = {
   name: 'button',
   type: [
-    { ...title, type: [{ ...html, type: '<h2>Button</h2>' }] },
-    { ...description, type: [{ ...html, type: '<p>Un botón con texto y otro con html.</p>' }] }
+    { ...title, type: [{ ...text, type: 'Button' }] },
+    { ...description, type: [{ ...text, type: 'Un botón con texto y otro con html.' }] }
   ]
 }
 

@@ -30,21 +30,29 @@ const tag = (contract: TypePart, choices: TypePart[]): TypePart => {
 
 
 export class HtmlContainer extends Mother {
-  public readonly element: HTMLElement
+  public readonly node: Node
 
   constructor(place: TypePart, port: Port = {}) {
     super(port)
     const shape = tag(place, parts(noun(port)))
-    this.element = document.createElement(shape.name)
+    this.node = this.create(shape.name)
     parts(shape).forEach((part) => {
       if (!Array.isArray(part.type)) this.leaf(part)
     })
     this.bindRelations()
   }
 
+  get element(): HTMLElement {
+    return this.node as HTMLElement
+  }
+
+  protected create(name: string): Node {
+    return document.createElement(name)
+  }
+
   append(child: Mother): void {
     if (!(child instanceof HtmlContainer)) return
-    this.element.appendChild(child.element)
+    this.element.appendChild(child.node)
   }
 
   protected leaf(part: TypePart): void {

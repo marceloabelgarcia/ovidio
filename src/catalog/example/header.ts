@@ -3,7 +3,7 @@ import { Widget } from 'core/widget'
 import { classList, className, HtmlContainer, text } from 'catalog/html/core'
 import { href, viewContainer } from 'catalog/html/primitives'
 import { flexRow } from 'catalog/html/containers'
-import { Inner, innerPort, Link, linkPort } from 'catalog/html/widgets'
+import { Link, linkPort, Phrase, phrasePort } from 'catalog/html/widgets'
 
 const headerClassList = {
   name: classList.name,
@@ -37,7 +37,7 @@ const htmlDoor: TypePart = {
 export class Header extends Widget {
   constructor(port: Port = {}) {
     super(new HeaderContainer(port), [
-      { child: Inner, port: { ...innerPort, input: brand } },
+      { child: Phrase, port: { ...phrasePort, input: brand } },
       { child: Link, port: { ...linkPort, input: htmlDoor } },
     ], port)
   }

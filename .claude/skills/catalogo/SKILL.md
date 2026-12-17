@@ -107,7 +107,7 @@ export class XContainer extends HtmlContainer {
 - Una primitiva es una familia: la condición que comparten sus elementos (su cruce y sus palabras). Un elemento que no aloja no es primitiva por sí mismo: es un contrato de su familia, que vive en el widget y se pasa como lugar. Así son `Input` (`new FieldContainer(inputContainer, port)`) e `Image` (`new MediaContainer(imageContainer, port)`).
 - Los huecos que usa una sola primitiva (`href`, `src`) se declaran y exportan en ella. El hueco de un solo recorte va en el contrato que lo elige (`alt` en `Image`, como `inputType` en `Input`). Van a `<frontera>/core/type-part.ts` solo cuando los comparten varias.
 - Si solo aloja, sin huecos ni cruce, el contrato es `[xElement]` y nada más, como `label`, `legend` y `fieldset`.
-- `append(_child: Mother): void {}` lo llevan las primitivas que no alojan hijos por el árbol: las de un elemento que en HTML no admite hijos (`field` es un `input`; `media`, mientras su recorte sea solo `img`) e `inner`, que escribe su contenido. Las demás no lo sobrescriben. Decide la realidad del elemento (12-17).
+- `append(_child: Mother): void {}` lo llevan las primitivas que no alojan hijos por el árbol: las de un elemento que en HTML no admite hijos (`field` es un `input`; `media`, mientras su recorte sea solo `img`) e `inner`, que es contenido sin lugar: sobrescribe `create` y devuelve un fragmento, que se vuelca en quien lo aloja. Las demás no lo sobrescriben. Decide la realidad del elemento (12-17).
 - Si cruza, sobrescribe solo `bindRelations`/`sense` (hecho) o `execute` (orden), como `ButtonContainer`, `FieldContainer` y `LogContainer`.
 
 ### C. Container de clases (o contrato heredado)
@@ -149,13 +149,13 @@ export class XLayoutContainer extends HtmlContainer {
 ```
 
 - Los obreros fijos se escriben uno por uno, estáticos.
-- Si un obrero fijo muestra una parte del noun de quien usa el layout, el layout la toma en `appendChildren` con `parts(noun(this.port))`, por orden: el orden de las partes es el contrato de su página. Cada parte llega al obrero envuelta con su palabra y su clase:
+- Si un obrero fijo muestra una parte del noun de quien usa el layout, el layout la toma en `appendChildren` con `parts(noun(this.port))`, por orden: el orden de las partes es el contrato de su página. Cada parte llega al obrero envuelta con su palabra, y con la etiqueta y la clase que elige el layout:
 
   ```ts
   appendChildren(children: Children): Widget[] {
     const [firstPart] = parts(noun(this.port))
     return super.appendChildren([
-      { child: Fijo, port: { ...fijoPort, input: { name: word.name, type: [wordClass, ...parts(firstPart)] } } },
+      { child: Fijo, port: { ...fijoPort, input: { name: word.name, type: [wordElement, wordClass, ...parts(firstPart)] } } },
       ...children,
     ])
   }
@@ -181,7 +181,7 @@ export class X extends Widget {
 }
 ```
 
-- Con un hijo que muestra su noun: `[{ child: Inner, port: { input: noun(port) } }]`. Importar `Inner` de `widgets/inner` es parte del molde: el aviso de widget hermano de `check.mjs` se espera y no es motivo de parar.
+- Con un hijo que muestra su noun: `[{ child: Inner, port: { input: noun(port) } }]`. Inner no tiene etiqueta ni clase: es el contenido del lugar, así que va solo en un lugar que admite texto (button, a, legend, label, `li`, Phrase). Si el contenido necesita su propia etiqueta o clase, el lugar es Phrase (`span`, `h2`, `p`). Importar `Inner` de `widgets/inner` es parte del molde: el aviso de widget hermano de `check.mjs` se espera y no es motivo de parar.
 - El port hereda contratos con spread: `{ ...innerPort, relations }`, `[href, ...innerPort.input.type]`.
 
 ### F. Ejemplo y su página
@@ -193,8 +193,8 @@ const examplePort: Port = { ...xPort, input: dato }
 export const xPage: TypePart = {
   name: '<ruta>',
   type: [
-    { ...title, type: [{ ...html, type: '<h2>X</h2>' }] },
-    { ...description, type: [{ ...html, type: '<p>Qué muestra.</p>' }] },
+    { ...title, type: [{ ...text, type: 'X' }] },
+    { ...description, type: [{ ...text, type: 'Qué muestra.' }] },
   ],
 }
 
@@ -233,7 +233,7 @@ export class XExample extends Widget {
   Se asume que el port se respeta.
 - **Lugares sueltos.** Nada de `new HtmlContainer(...)` fuera de `core`: se usa o se crea la primitiva o el container que corresponde.
 - **TypeParts:**
-  - Una const no lleva nietos: cada nivel más hondo es otra const. La excepción es la página del molde F: título y descripción llevan su `html` adentro.
+  - Una const no lleva nietos: cada nivel más hondo es otra const. La excepción es la página del molde F: título y descripción llevan su `text` adentro.
   - Nunca `{ name: 'shape' }`: siempre padre e hijo.
 - **Tipos y estilo:**
   - Nada de comentarios, `console.*`, `any`, `@ts-ignore`, ni tipos condicionales o mapeados.
@@ -286,7 +286,7 @@ Se para cuando:
   - si los widgets pueden importar la carpeta de un widget hermano. Hoy lo hacen, y la regla de no importar hermanas se dijo para ejemplos. `Inner` en el molde E no cuenta: es parte del molde. Un ejemplo que necesita otro widget del catálogo no lo duplica en un widget local: lo combina el tío, o se pregunta.
   - cuántos casos muestra un ejemplo: Link muestra uno y Button dos (texto y html). Mientras no se decida, se copia al vecino más cercano y se dice.
   - cómo se nombra el contrato cuando el archivo y la clase que fijan los consumidores no coinciden (`showcase/` y `ExampleContainer`). Hoy el contrato lleva el nombre del archivo (`showcaseContainer`).
-  - que un container importe un widget (showcase importa `Inner`) o una carpeta hermana (`flexCol` de `containers/box`). Hoy lo hacen. Con los index, el día que un widget importe un container se arma un ciclo `containers` → `widgets` → `containers`.
+  - que un container importe un widget (showcase importa `Phrase`) o una carpeta hermana (`flexCol` de `containers/box`). Hoy lo hacen. Con los index, el día que un widget importe un container se arma un ciclo `containers` → `widgets` → `containers`.
 - el pedido obliga a tocar un archivo que no nombra (por ejemplo, mover una palabra compartida a `<frontera>/core/type-part.ts`). Sumar el tag nuevo de la primitiva que se construye no cuenta: es el molde B;
 - el ejemplo necesita una fuente de datos que no existe (nadie emite la caja que hace falta).
 

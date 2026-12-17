@@ -2,10 +2,10 @@ import { Children } from 'core/mother'
 import { noun } from 'core/resource'
 import { Port, TypePart } from 'core/types'
 import { Widget } from 'core/widget'
-import { classList, className, HtmlContainer, parts } from 'catalog/html/core'
-import { viewContainer } from 'catalog/html/primitives'
+import { classList, className, h2, HtmlContainer, p, parts } from 'catalog/html/core'
+import { phraseElement, viewContainer } from 'catalog/html/primitives'
 import { flexCol } from 'catalog/html/containers/box'
-import { htmlPort, Inner } from 'catalog/html/widgets'
+import { Phrase, phrasePort, textPort } from 'catalog/html/widgets'
 
 const showcaseClassList = {
   name: classList.name,
@@ -22,12 +22,22 @@ export const showcaseContainer = {
 
 export const title = {
   name: 'title',
-  type: htmlPort.input.type
+  type: textPort.input.type
 } satisfies TypePart
 
 export const description = {
   name: 'description',
-  type: htmlPort.input.type
+  type: textPort.input.type
+} satisfies TypePart
+
+const titleElement = {
+  name: phraseElement.name,
+  type: h2.name
+} satisfies TypePart
+
+const descriptionElement = {
+  name: phraseElement.name,
+  type: p.name
 } satisfies TypePart
 
 const titleClass = {
@@ -48,8 +58,8 @@ export class ExampleContainer extends HtmlContainer {
   appendChildren(children: Children): Widget[] {
     const [titlePart, descriptionPart] = parts(noun(this.port))
     return super.appendChildren([
-      { child: Inner, port: { ...htmlPort, input: { name: title.name, type: [titleClass, ...parts(titlePart)] } } },
-      { child: Inner, port: { ...htmlPort, input: { name: description.name, type: [descriptionClass, ...parts(descriptionPart)] } } },
+      { child: Phrase, port: { ...phrasePort, input: { name: title.name, type: [titleElement, titleClass, ...parts(titlePart)] } } },
+      { child: Phrase, port: { ...phrasePort, input: { name: description.name, type: [descriptionElement, descriptionClass, ...parts(descriptionPart)] } } },
       ...children,
     ])
   }

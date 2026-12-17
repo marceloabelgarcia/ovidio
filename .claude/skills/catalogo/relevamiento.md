@@ -9,7 +9,7 @@ Esta hoja sale de leer el código, sin el conocimiento de las conversaciones. De
 ```
 src/core/                    gramática: Widget, Mother, Matrix, Boxes, Breakdown, types
 src/core/type-part.ts        palabras sin frontera: string, number, relation, trigger (12-17)
-src/catalog/html/core/       base de la frontera: html-container.ts, type-part.ts
+src/catalog/html/core/       base de la frontera: html-container.ts (`node` lo que engancha el padre, `create` lo crea; `element` para los lugares), type-part.ts
 src/catalog/html/primitives/ un archivo por primitiva (14)
 src/catalog/html/containers/ box, showcase: contratos hechos con el de otra primitiva
 src/catalog/html/widgets/<w>/index.ts    el widget y su port (9)
@@ -25,10 +25,10 @@ src/app/main.ts              AppContainer + Examples
 
 Cada capa importa solo hacia abajo: core ← html/core ← primitives ← containers ← widgets ← example ← catalog/example ← app. Desde afuera, por el index de la capa (`catalog/html/primitives`); adentro, directo.
 
-- ⚠ La única flecha hacia arriba es `containers/showcase` → `widgets` (`Inner`).
+- ⚠ La única flecha hacia arriba es `containers/showcase` → `widgets` (`Phrase`).
 
 Entre carpetas hermanas de `widgets/`:
-- `button`, `link`, `list`, `fieldset` y `radio` importan `widgets/inner`;
+- `button`, `link`, `list`, `fieldset`, `radio` y `phrase` importan `widgets/inner`;
 - `fieldset` y `radio` importan `widgets/input`;
 - ⚠ son imports entre hermanos dentro de `widgets/`.
 
@@ -48,7 +48,8 @@ export class XContainer extends HtmlContainer {
 | primitiva | tag | huecos propios | sobrescribe | palabras que exporta |
 |---|---|---|---|---|
 | view | div, span | — | — | — |
-| inner | span, h2, p | `className`, `text`, `html` | `append` vacío, `leaf` (text/html) | — |
+| inner | ninguno: es contenido (un fragmento) | `text`, `html` | `append` vacío, `create` (fragmento), `leaf` (texto y html en el fragmento) | — |
+| phrase | span, h2, p | `className` | — | — |
 | button | button | — | `bindRelations`, `sense` (click → released) | `released` |
 | field | input | `inputClass`, `inputName`, `inputValue`, `placeholder` | `append` vacío, `sense`, `execute`, `value` | `changed`, `set`, `textType`… |
 | fieldset | fieldset | — | — | — |
@@ -79,8 +80,8 @@ export class X extends Widget {
 ```
 
 Tres formas de hijos:
-- **Hoja, sin hijos:** Inner, Image, Input, Log.
-- **Un hijo que recibe el noun tal cual:** Button y Link (`{ child: Inner, port: { input: noun(port) } }`), y Legend dentro de fieldset.
+- **Hoja, sin hijos:** Inner (es el contenido de quien lo aloja), Image, Input, Log.
+- **Un hijo que recibe el noun tal cual:** Button, Link y Phrase (`{ child: Inner, port: { input: noun(port) } }`), y Legend dentro de fieldset.
 - **Hijos armados en el constructor:**
   - Fieldset: Legend + Input, con un `typeof` sobre el noun;
   - List: `items.map(...)`;
@@ -127,7 +128,7 @@ appendChildren(children) { return super.appendChildren([ <fijos>, ...children ])
 
 | container | fijos | dónde |
 |---|---|---|
-| ExampleContainer | Inner título, Inner descripción | html/containers/showcase |
+| ExampleContainer | Phrase título (`h2`), Phrase descripción (`p`) | html/containers/showcase |
 | LayoutContainer | LeftPanel | html/example/layout.ts |
 | MainLayoutContainer | Header | catalog/example/layout.ts |
 | RouterContainer | (filtra los hijos) | html/primitives/router.ts |

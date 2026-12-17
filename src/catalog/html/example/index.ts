@@ -1,6 +1,6 @@
 import { Port, TypePart } from 'core/types'
 import { Widget } from 'core/widget'
-import { classList, html, HtmlContainer, text } from 'catalog/html/core'
+import { classList, HtmlContainer, text } from 'catalog/html/core'
 import { changed, released, RouterContainer, set, show, viewContainer } from 'catalog/html/primitives'
 import { description, ExampleContainer, flexCol, title } from 'catalog/html/containers'
 import { Button, buttonPort, Log, logPort } from 'catalog/html/widgets'
@@ -47,8 +47,8 @@ const loadTrigger: TypePart = {
 export const htmlPage = {
   name: 'html',
   type: [
-    { ...title, type: [{ ...html, type: '<h2>Html</h2>' }] },
-    { ...description, type: [{ ...html, type: '<p>Widgets que pintan el DOM.</p>' }] }
+    { ...title, type: [{ ...text, type: 'Html' }] },
+    { ...description, type: [{ ...text, type: 'Widgets que pintan el DOM.' }] }
   ]
 } satisfies TypePart
 

@@ -1,6 +1,6 @@
 import { Port, TypePart } from 'core/types'
 import { Widget } from 'core/widget'
-import { html, text } from 'catalog/html/core'
+import { text } from 'catalog/html/core'
 import { description, ExampleContainer, title } from 'catalog/html/containers'
 import { List, listPort } from './'
 
@@ -21,8 +21,8 @@ const examplePort: Port = {
 export const listPage: TypePart = {
   name: 'list',
   type: [
-    { ...title, type: [{ ...html, type: '<h2>List</h2>' }] },
-    { ...description, type: [{ ...html, type: '<p>Una lista de frutas.</p>' }] }
+    { ...title, type: [{ ...text, type: 'List' }] },
+    { ...description, type: [{ ...text, type: 'Una lista de frutas.' }] }
   ]
 }
 

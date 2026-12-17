@@ -1,9 +1,9 @@
 import { Port, TypePart } from 'core/types'
 import { Widget } from 'core/widget'
-import { className, html } from 'catalog/html/core'
+import { className, html, text } from 'catalog/html/core'
 import { src } from 'catalog/html/primitives'
 import { description, ExampleContainer, title } from 'catalog/html/containers'
-import { Inner, innerPort } from 'catalog/html/widgets/inner'
+import { Phrase, phrasePort } from 'catalog/html/widgets/phrase'
 import { alt, Image, imagePort } from './'
 
 const landscape: TypePart = {
@@ -38,8 +38,8 @@ const homeInline: TypePart = {
 export const imagePage: TypePart = {
   name: 'image',
   type: [
-    { ...title, type: [{ ...html, type: '<h2>Image</h2>' }] },
-    { ...description, type: [{ ...html, type: '<p>Una imagen, un icono como archivo y el mismo icono en línea.</p>' }] }
+    { ...title, type: [{ ...text, type: 'Image' }] },
+    { ...description, type: [{ ...text, type: 'Una imagen, un icono como archivo y el mismo icono en línea.' }] }
   ]
 }
 
@@ -48,7 +48,7 @@ export class ImageExample extends Widget {
     super(new ExampleContainer(port), [
       { child: Image, port: { ...imagePort, input: landscape } },
       { child: Image, port: { ...imagePort, input: homeFile } },
-      { child: Inner, port: { ...innerPort, input: homeInline } },
+      { child: Phrase, port: { ...phrasePort, input: homeInline } },
     ], port)
   }
 }

@@ -1,15 +1,10 @@
 import { Mother } from 'core/mother'
 import { Port, TypePart } from 'core/types'
-import { className, element, h2, html, HtmlContainer, p, span, text } from 'catalog/html/core'
-
-export const innerElement = {
-  name: element.name,
-  type: [span, h2, p]
-} satisfies TypePart
+import { html, HtmlContainer, text } from 'catalog/html/core'
 
 export const innerContainer = {
   name: 'inner-container',
-  type: [innerElement, className, text, html]
+  type: [text, html]
 } satisfies TypePart
 
 export class InnerContainer extends HtmlContainer {
@@ -19,10 +14,19 @@ export class InnerContainer extends HtmlContainer {
 
   append(_child: Mother): void {}
 
+  protected create(_name: string): Node {
+    return document.createDocumentFragment()
+  }
+
   protected leaf(part: TypePart): void {
     const value = String(part.type)
-    if (part.name === text.name) this.element.append(value)
-    else if (part.name === html.name) this.element.insertAdjacentHTML('beforeend', value)
-    else super.leaf(part)
+    if (part.name === text.name) this.node.appendChild(document.createTextNode(value))
+    else if (part.name === html.name) this.node.appendChild(this.parse(value))
+  }
+
+  protected parse(value: string): DocumentFragment {
+    const template = document.createElement('template')
+    template.innerHTML = value
+    return template.content
   }
 }

@@ -154,10 +154,11 @@ Sale de las 10 conversaciones (del 2026-11-25 al 2026-12-16), del context.md bor
   - para ordenar o agrupar a los hijos, quien usa el container pone un container más como único hijo.
 - ✔ (12-16) Los widgets fijos se escriben estáticos, uno por uno: "si ya sabemos que son 2 widgets", nada de map.
 - ✔ (12-16) Cada lugar decide sus clases en su propio contrato, con una `classList`. Si su base solo deja elegir una clase (box), el lugar tiene su propio contrato `[...viewContainer.type, xClassList]`.
-- ✔ (12-16) Inner tiene un hueco `class`: quien lo usa le pasa la clase al Inner.
+- ✔ (12-17) Inner es contenido, no un lugar: no tiene elemento propio y pone sus nodos (el texto, o el html ya interpretado) adentro de quien lo aloja. Su contrato es `[text, html]`. Lo que cabe lo decide el que aloja, como en HTML (su modelo de contenido): Inner va solo en contenedores que lo permiten. La etiqueta y la clase son del lugar. Phrase (`span`, `h2`, `p`, con su clase) es el lugar que antes era Inner, y lleva un Inner adentro. Para esto la base acepta un hijo que no es un elemento (`node`, `create`).
 
 **Se probó y se descartó:**
 - (12-16) Clases a los hijos con selectores (`[&>span>h2]:card-title`) → "más limpio" pasarle la clase al Inner.
+- (12-16) Inner con un hueco `class`, y con su propia etiqueta (`span`, `h2`, `p`) → (12-17) Inner es contenido sin lugar; la clase y la etiqueta van al lugar que lo aloja (Phrase).
 - (12-16) `LayoutContainer` como base que otros extienden → `extends HtmlContainer` directo.
 - (12-16) `words.forEach(... new InnerContainer ...)` en el container → widgets estáticos.
 
@@ -205,7 +206,7 @@ Sale de las 10 conversaciones (del 2026-11-25 al 2026-12-16), del context.md bor
 - ✔ (12-04) Una escalera de ejemplos: input, relations, trigger, el nivel traduce, cruzar una frontera, encadenar traducciones.
 - ✔ (12-04) Un pedido de ejemplo es ese archivo, con esa primitiva. Montarlo en el lab es otro pedido.
 - ✔ (12-15) Todos los ejemplos usan `ExampleContainer` (showcase).
-- ✔ (12-16) Cada ejemplo exporta su página (`xPage`): `{ name, type: [title html, description html] }`. El `name` es la ruta.
+- ✔ (12-16, 12-17) Cada ejemplo exporta su página (`xPage`): `{ name, type: [title text, description text] }`. El `name` es la ruta. El showcase pone el título en un `h2` y la descripción en un `p`; la página pasa solo el texto (12-17). Antes pasaba `<h2>…</h2>` como html, y eso pintaba un bloque dentro de un `span`.
 - ✔ (12-16) Rutas:
   - `RouterContainer` lee `location.pathname` al nacer y monta el hijo cuyo noun se llama como el segmento siguiente;
   - sin segmento siguiente, monta el hijo que se llama como él mismo (el índice);
