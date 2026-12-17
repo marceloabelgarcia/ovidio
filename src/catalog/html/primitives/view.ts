@@ -14,7 +14,7 @@ export const viewContainer = {
 } satisfies TypePart
 
 export class ViewContainer extends HtmlContainer {
-  constructor(port: Port = {}) {
-    super(viewContainer, port)
+  constructor(place: TypePart, port: Port = {}) {
+    super(place, port)
   }
 }
