@@ -3,7 +3,7 @@ import { string } from 'core/type-part'
 import { Port } from 'core/types'
 import { Widget } from 'core/widget'
 import { text } from 'catalog/html/core'
-import { FieldsetContainer, LegendContainer } from 'catalog/html/primitives'
+import { FieldsetContainer, legendContainer, PhraseContainer } from 'catalog/html/primitives'
 import { Input, inputPort, inputType } from 'catalog/html/widgets/input'
 
 export const fieldsetPort = {
@@ -13,7 +13,7 @@ export const fieldsetPort = {
 
 class Legend extends Widget {
   constructor(port: Port = {}) {
-    super(new LegendContainer(port), [], port)
+    super(new PhraseContainer(legendContainer, port), [], port)
   }
 }
 

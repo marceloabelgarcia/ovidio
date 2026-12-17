@@ -12,7 +12,7 @@ export const phraseContainer = {
 } satisfies TypePart
 
 export class PhraseContainer extends HtmlContainer {
-  constructor(port: Port = {}) {
-    super(phraseContainer, port)
+  constructor(place: TypePart, port: Port = {}) {
+    super(place, port)
   }
 }

@@ -9,6 +9,6 @@ export const phrasePort = {
 
 export class Phrase extends Widget {
   constructor(port: Port = {}) {
-    super(new PhraseContainer(port), [], port)
+    super(new PhraseContainer(phraseContainer, port), [], port)
   }
 }
