@@ -2,15 +2,11 @@ import { Mother } from 'core/mother'
 import { string } from 'core/type-part'
 import { Port, TypePart } from 'core/types'
 import { className, element, HtmlContainer, img } from 'catalog/html/core'
+import { src } from './media'
 
 export const imageElement = {
   name: element.name,
   type: [img]
-} satisfies TypePart
-
-export const src = {
-  name: 'src',
-  type: string
 } satisfies TypePart
 
 export const alt = {
