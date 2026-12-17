@@ -37,12 +37,8 @@ Son cosas que se supieron después de escribirlas.
 6. **Nada de comentarios, `console.log` ni `console.warn`.**
 7. **Nada de importar de otra frontera.**
    - `postgres` y `server` importaban `actions` de `services`.
-   - Hoy todas tomarían `relation`, `trigger` y `string` de `html/core/type-part`.
-
-   ? Falta decidir dónde viven las palabras que no son de ninguna frontera (`relation`, `trigger`, `string`, `number`). Hay tres opciones:
-   - **(a)** cada frontera las repite (duplicado = indicio);
-   - **(b)** `core/types` las exporta (es tocar el core);
-   - **(c)** un tío de las fronteras dentro de catalog (choca con "catalog solo tiene categorías de frontera").
+   - Las palabras sin frontera (`relation`, `trigger`, `string`, `number`) se toman de `src/core/type-part.ts` (✔ 12-17).
+   - ESLint lo controla: una geografía importa solo de sí misma y de `core`.
 8. **El ejemplo de una frontera que no se ve** (math, red, base de datos) necesita html para mostrarse en el laboratorio, así que mezcla fronteras.
 
    ? Dos lecturas posibles:
@@ -188,4 +184,4 @@ Son cosas que se supieron después de escribirlas.
 4. server + postgres
 5. pipetree
 
-Antes del primero hay que decidir los dos ? comunes: dónde viven las palabras sin frontera y dónde vive el ejemplo de una frontera invisible.
+Antes del primero hay que decidir el ? común que queda: dónde vive el ejemplo de una frontera invisible. Las palabras sin frontera ya viven en `src/core/type-part.ts` (12-17).

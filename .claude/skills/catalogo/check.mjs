@@ -4,7 +4,16 @@ import { join, relative } from 'node:path'
 
 const root = execSync('git rev-parse --show-toplevel').toString().trim()
 const catalog = join(root, 'src/catalog')
-const changedOnly = process.argv.includes('--changed')
+const sinceAt = process.argv.indexOf('--since')
+const since = sinceAt > 0 ? process.argv[sinceAt + 1] : ''
+const changedOnly = process.argv.includes('--changed') || !!since
+const base = since || 'HEAD'
+try {
+  execSync(`git rev-parse --verify --quiet ${base}^{commit}`, { cwd: root, stdio: 'ignore' })
+} catch {
+  console.log(`--since ${base}: no es un commit de este repo. Se pasa su hash.`)
+  process.exit(1)
+}
 
 const walk = (dir) =>
   readdirSync(dir).flatMap((name) => {
@@ -13,7 +22,7 @@ const walk = (dir) =>
   })
 
 const changed = () => {
-  const tracked = execSync('git diff --name-only HEAD', { cwd: root }).toString().split('\n')
+  const tracked = execSync(`git diff --name-only ${base}`, { cwd: root }).toString().split('\n')
   const untracked = execSync('git ls-files --others --exclude-standard', { cwd: root }).toString().split('\n')
   return new Set([...tracked, ...untracked].filter(Boolean).map((file) => join(root, file)))
 }
@@ -30,6 +39,10 @@ const kindOf = (file) => {
 }
 
 const frontierOf = (file) => relative(catalog, file).split('/')[0]
+const widgetOf = (file) => {
+  const [, layer, folder] = relative(catalog, file).split('/')
+  return layer === 'widgets' ? folder : ''
+}
 
 const bases = new Set(
   walk(catalog)
@@ -116,6 +129,23 @@ const rules = [
     },
   },
   {
+    id: 'import de un widget hermano',
+    level: 'aviso',
+    kinds: ['widget', 'example'],
+    test: (line, file) => {
+      const own = widgetOf(file)
+      if (!own) return false
+      const match = line.match(/from '(?:catalog\/\w+\/widgets\/|\.\.\/)([\w-]+)/)
+      return !!match && match[1] !== own
+    },
+  },
+  {
+    id: 'nodo del DOM a mano en primitiva',
+    level: 'aviso',
+    kinds: ['primitive'],
+    test: (line) => /document\.createElement\(/.test(line),
+  },
+  {
     id: 'import de otra frontera',
     level: 'aviso',
     test: (line, file) => {
@@ -140,17 +170,18 @@ for (const file of files) {
   })
 }
 
-const coreTouched = execSync('git status --porcelain -- src/core', { cwd: root }).toString().trim()
+const coreTouched = execSync(since ? `git diff --name-only ${base} -- src/core` : 'git status --porcelain -- src/core', { cwd: root }).toString().trim()
 
 const byRule = new Map()
 for (const item of found) byRule.set(item.rule.id, [...(byRule.get(item.rule.id) ?? []), item])
 
-console.log(changedOnly ? `revisando ${files.length} archivos cambiados` : `revisando ${files.length} archivos de src/catalog`)
+console.log(changedOnly ? `revisando ${files.length} archivos cambiados desde ${base}` : `revisando ${files.length} archivos de src/catalog`)
+if (changedOnly && !files.length) console.log('nada cambió en src/catalog: este resultado no revisó nada')
 for (const [id, items] of byRule) {
   console.log(`\n[${items[0].rule.level}] ${id} (${items.length})`)
   for (const { file, line, text } of items) console.log(`  ${relative(root, file)}:${line}  ${text.slice(0, 100)}`)
 }
-if (coreTouched) console.log(`\n[aviso] el core tiene cambios sin commit:\n${coreTouched}`)
+if (coreTouched) console.log(`\n[aviso] el core tiene cambios${since ? ` desde ${base}` : ' sin commit'}:\n${coreTouched}`)
 
 const errors = found.filter((item) => item.rule.level === 'error').length
 console.log(`\n${errors} errores, ${found.length - errors} avisos`)

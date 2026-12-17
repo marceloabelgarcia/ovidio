@@ -8,18 +8,24 @@ Esta hoja sale de leer el código, sin el conocimiento de las conversaciones. De
 
 ```
 src/core/                    gramática: Widget, Mother, Matrix, Boxes, Breakdown, types
+src/core/type-part.ts        palabras sin frontera: string, number, relation, trigger (12-17)
 src/catalog/html/core/       base de la frontera: html-container.ts, type-part.ts
 src/catalog/html/primitives/ un archivo por primitiva (14)
 src/catalog/html/containers/ box, showcase: contratos hechos con el de otra primitiva
 src/catalog/html/widgets/<w>/index.ts    el widget y su port (9)
 src/catalog/html/widgets/<w>/example.ts  su ejemplo y su página (7)
+src/catalog/html/<capa>/index.ts         el index de cada capa: export * de sus piezas (12-17)
+src/catalog/html/widgets/examples.ts     export * de los ejemplos de los widgets (12-17)
+src/catalog/services/core/index.ts       el index de la base de services (12-17)
 src/catalog/html/example/    el tío de html: rutas, layout, panel, palabras que combinan
 src/catalog/example/         el tío de las categorías: layout principal, header
 src/catalog/services/        otra frontera (red), en la forma vieja y sin montar
 src/app/main.ts              AppContainer + Examples
 ```
 
-Cada capa importa solo hacia abajo: core ← html/core ← primitives ← containers ← widgets ← example ← catalog/example ← app.
+Cada capa importa solo hacia abajo: core ← html/core ← primitives ← containers ← widgets ← example ← catalog/example ← app. Desde afuera, por el index de la capa (`catalog/html/primitives`); adentro, directo.
+
+- ⚠ La única flecha hacia arriba es `containers/showcase` → `widgets` (`Inner`).
 
 Entre carpetas hermanas de `widgets/`:
 - `button`, `link`, `list`, `fieldset` y `radio` importan `widgets/inner`;
@@ -139,7 +145,7 @@ Además hay containers de clases sin obreros fijos: HeaderContainer, LeftPanelCo
   - `change = [changing, changed]` (field).
 - Una orden (infinitivo) que se ejecuta es un nombre con la lista vacía: `set = { name: 'set', type: [] }`, `show` igual. Se llena al usarla: `{ ...set, type: [load] }` quiere decir "hago set cuando llega load".
 - Una frase del nivel se escribe con la misma forma: `loadWhenReleased = { ...load, type: [released] }` quiere decir "digo load cuando oigo released".
-- `relation` y `trigger` son palabras vacías de type-part, y los ports las llenan: `relations: { ...relation, type: [...] }`, `trigger: { ...trigger, type: [...] }`.
+- `relation` y `trigger` son palabras vacías de `core/type-part`, y los ports las llenan: `relations: { ...relation, type: [...] }`, `trigger: { ...trigger, type: [...] }`.
 - ⚠ `load` (html/example) se escribe como hecho (`{ name: 'load', type: 'load' }`), aunque es una orden.
 - ⚠ En `services` quedan las palabras viejas: `Action { verb, actor, progress, finished }`, y triggers `{ name: verb, type: estado }`.
 
@@ -154,12 +160,18 @@ Además hay containers de clases sin obreros fijos: HeaderContainer, LeftPanelCo
 
 **Hijos del noun:** son elecciones de huecos (`{ name: hueco, type: opción }`) o contenido (`{ ...text, type: 'Hola' }`). En Radio son las opciones (`{ name: 's', type: 'S' }`).
 
+**Noun y caja son dos cosas:**
+- El noun es `port.input`, un TypePart. Se lee una sola vez, al nacer, y decide el lugar.
+- La caja es un valor en vida. Vive en las `Boxes` del widget, y la señal lleva una referencia `{ type: nombre, value }`, nunca una copia.
+- La forma `{ apple: [{ text: 'Manzana' }] }` de conocimiento (12-16) es la del valor que viaja en una caja, no la de un noun.
+
 ## 7. Flujos que corren hoy en el laboratorio
 
 1. **Cargar:**
-   - Button siente `click` y emite `released`.
+   - Button siente `click` y emite `released`, sin caja.
    - Su relation dice `load`.
-   - En la madre de HtmlMain, HtmlPages espera `set ← load`. El router lo pasa a InputExample, que lo baja a Input, cuyo FieldContainer escribe su caja.
+   - En la madre de HtmlMain, HtmlPages espera `set ← load`. El router lo pasa a InputExample, que lo baja a Input.
+   - ⚠ Ahí no pasa nada: `load` no trae caja, y `FieldContainer.execute` vuelve si la caja no es la suya. La traducción de `load` a un `set` con caja es del tío que combina (12-15) y todavía no existe. Comprobado con la sonda: el campo queda igual.
    - El Log hace `show ← load`.
 2. **Editar un campo:**
    - Field siente `change`, escribe su caja y emite `changed`.
@@ -168,6 +180,13 @@ Además hay containers de clases sin obreros fijos: HeaderContainer, LeftPanelCo
 3. **Botón de ejemplo:** `released` → relation `submit` → sube hasta el Log.
 
 Para que una orden baje, cada nivel intermedio declara el `trigger`: HtmlPages y luego InputExample (`trigger: port.trigger`).
+
+**Cómo viaja una caja:**
+- Hoy solo emiten con caja Field (`changed`) y Options. Button emite sin caja.
+- La señal sube por las madres hasta la primera que tiene una salida (la "opción a"). Ahí se vuelve orden y baja a los hijos que la declaran en su `trigger`, nivel por nivel.
+- Por eso una caja llega a un hermano o a un pariente lejano, si cada nivel intermedio declara el `trigger`.
+- El router monta un solo hijo por ruta: una caja no puede venir de otra página.
+- Los hijos nacen una sola vez, en el constructor del widget (`appendChildren`). Un `Child` recibe solo su `port`. Nada nace en vida: de ahí sale la decisión abierta de las listas vivas.
 
 ## 8. Datos
 

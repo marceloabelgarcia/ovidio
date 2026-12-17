@@ -57,6 +57,7 @@ Sale de las 10 conversaciones (del 2026-11-25 al 2026-12-16), del context.md bor
 - ✔ (12-15) Solo en la primitiva se sabe lo que cruza la barrera. Desde la primitiva hacia arriba, el contrato ya es el propio de la familia de widgets y containers.
 - ✔ (12-15) `relations`: cuando se da su condición, el nivel hace su dispatch, porque su responsabilidad se resolvió.
 - ✔ (12-15) Las palabras no se duplican. Lo que se repite va a un lugar simétrico y visible, y se usa uno solo (aplica la regla del tío). Algo definido en dos lugares es un indicio de agrupación.
+- ✔ (12-17) Las palabras sin frontera (`string`, `number`, `relation`, `trigger`) viven en el core, en `src/core/type-part.ts`. Cada frontera importa de ahí.
 - ✔ (12-14) El vocabulario de `html/core/type-part.ts` se escribe con `: TypePart`. Lo que se lee por forma (se esparce `.type`, se elige por nombre) va con `satisfies TypePart`.
 
 **Se probó y se descartó:**
@@ -103,6 +104,12 @@ Sale de las 10 conversaciones (del 2026-11-25 al 2026-12-16), del context.md bor
 - ✔ (12-04) Lo reutilizable es genérico, sin personalización. Lo particular (title, text, buy) va por port.
 - ✔ (12-02) En math, el valor se transforma en el nivel: el operador toma su parte, calcula, deja el valor nuevo en el nivel y dice su participio. Las primitivas con nombre (Add, Sqrt) no se colapsan en una pieza genérica parametrizada por verbo. "Solve no tiene que estar."
 - ✔ (12-02) Las capacidades cobran vida en la primitiva usada dentro de un widget. El container no puede declarar todas sus capacidades.
+- ? (12-16) Las listas vivas. List arma sus ítems al nacer con `items.map`, y los hijos solo nacen en el constructor. Un widget declarativo no puede crear N hijos, así que "List sin map" y "List que se llena en vida" son la misma decisión. Las salidas vistas:
+  - (a) la primitiva pinta: `ListContainer` tiene `execute` y escribe un `li` por orden, como Log. Cada ítem pasa a ser texto plano, sin Inner ni clases propias;
+  - (b) cada ítem es un Inner que nace en vida: pide un mecanismo de nacimiento tardío en el core;
+  - (c) ítems fijos escritos uno por uno: no se llena en vida.
+
+  Las dos pruebas del skill (Haiku y Sonnet, 12-16) eligieron (a) por separado. Sonnet la dejó andando como provisional en la rama `catalogo/list-sonnet`.
 
 **Se probó y se descartó:**
 - (11-27) `Control extends Widget`.
@@ -165,6 +172,9 @@ Sale de las 10 conversaciones (del 2026-11-25 al 2026-12-16), del context.md bor
   - hacer algo en común (ports, examples) es la señal de crear ese padre que agrupa;
   - el nombre de una agrupación es provisional hasta que sus hijos muestran qué responsabilidad nace de unirlos.
 - ✔ (12-14) No se importa de carpetas hermanas. Sí de sobrinas.
+- ✔ (12-17) Una geografía (cada primera carpeta de `catalog`, menos `example`) es un mundo cerrado: lo que está adentro importa solo de ella misma y del core. Si algo no lo cumple, se busca la alternativa. Lo controla ESLint con `eslint-plugin-boundaries`, escrito por posición: una geografía nueva nace cerrada sin tocar la configuración.
+- ✔ (12-17) Cada capa de una geografía tiene su index (`export * from './x'`, una línea por pieza), y los ejemplos de los widgets se juntan en `widgets/examples.ts`. Desde afuera de la capa se importa por su index; adentro, directo, porque por el index sería un ciclo. Lo controla ESLint (`no-restricted-imports`).
+- ◐ (12-17) Los imports se ordenan por el orden inductivo: `core`, `<frontera>/core`, `primitives`, `containers`, `widgets`, `example`, `catalog/example`, `./`. ESLint los ordena solo (`simple-import-sort`). `src/core` queda afuera del orden: no se toca sin pedido.
 - ✔ (11-30) `catalog/` tiene solo categorías de frontera. Lo que no corresponde va cerca de donde se usa, y lo que no cuadra va a `misc/`.
 - ✔ (12-02) Las categorías se nombran por la frontera que cruzan, nunca por la plataforma donde corren ("no me gusta organizar por protocolo").
 - ✔ (12-07, 12-14) Dentro de una frontera (html):
@@ -175,7 +185,7 @@ Sale de las 10 conversaciones (del 2026-11-25 al 2026-12-16), del context.md bor
   - `html/widgets/<w>/example.ts`: su ejemplo, al lado;
   - `html/example/`: el tío que junta los ejemplos de html;
   - `catalog/example/`: junta las categorías.
-- ✔ (12-14) `containers/` es solo para containers hechos con el contrato de otro container. Uno que extiende `HtmlContainer` directo es una primitiva.
+- ✔ (12-14) `containers/` es solo para containers hechos con el contrato de otro container. Uno con contrato propio, que no sale del de otro, es una primitiva. Todos extienden `HtmlContainer`: lo que los separa es de dónde sale el contrato (box: `[...viewContainer.type, boxClass]`).
 - ✔ (12-11) Primero el elemento del catálogo, y al lado su ejemplo.
 - ✔ (12-14) Un ejemplo que mezcla fronteras no puede vivir en ninguna de las dos: va al tío (`catalog/example`, o pipetree si junta runtimes).
 - ✔ (12-14) El tío importa `XExample`, no `X`.
@@ -217,3 +227,5 @@ Sale de las 10 conversaciones (del 2026-11-25 al 2026-12-16), del context.md bor
 - ✔ (12-11) No hacer commit al terminar. Se hace commit cuando el usuario lo pide, o antes de empezar la tarea siguiente: el usuario lee el diff del árbol de trabajo.
 - ✔ (12-03) Si hay que romper algo para que quede coherente, mejor romperlo que conservarlo ("a veces experimentamos").
 - ✔ Verificar con tsc, el build en otra carpeta y Chrome headless. Nunca tocar el servidor de desarrollo del usuario.
+- ✔ (12-16) Fidelidad al código: cuando el molde del skill y el código sano de la misma familia difieren, gana el código. El skill describe lo que hay; no normaliza hacia los moldes.
+- ✔ (12-16) Para construir se toma contexto de lo que ya hay en el catálogo, para reutilizar: quién lo usa, qué existe, el vecino de la misma familia y la base solo si hace falta. Sale una lista mínima: lo que se reutiliza, lo que falta y lo que es elección libre (provisional e informada).

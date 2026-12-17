@@ -5,8 +5,9 @@ import { join } from 'node:path'
 
 const url = process.argv[2] ?? 'http://localhost:5199/'
 const depth = Number(process.argv[3] ?? 4)
+const steps = process.argv.slice(4)
 const debug = process.env.PROBE_PORT ?? '9335'
-const profile = mkdtempSync(join(tmpdir(), 'ovidio-probe-'))
+const profile = mkdtempSync(join(tmpdir().length > 40 ? '/tmp' : tmpdir(), 'ovidio-probe-'))
 const chrome = spawn('google-chrome', ['--headless=new', `--remote-debugging-port=${debug}`, `--user-data-dir=${profile}`, '--no-first-run', 'about:blank'], { stdio: 'ignore' })
 const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms))
 
@@ -52,11 +53,44 @@ await send('Page.enable')
 await send('Page.navigate', { url })
 await wait(1500)
 
+const act = (step) => {
+  const at = step.indexOf(':')
+  const verb = step.slice(0, at)
+  const rest = step.slice(at + 1)
+  const open = (i) => rest.slice(0, i).split('[').length - rest.slice(0, i).split(']').length
+  const cut = verb === 'fill' ? [...rest].findIndex((c, i) => c === '=' && !open(i)) : rest.length
+  const order = { verb, selector: rest.slice(0, cut), value: rest.slice(cut + 1) }
+  return `((order) => {
+    const said = order.verb + ' ' + order.selector
+    if (!['fill', 'click', 'read'].includes(order.verb)) return said + ': solo fill, click y read'
+    let found
+    try { found = [...document.querySelectorAll(order.selector)] } catch { return said + ': selector inválido (solo CSS)' }
+    if (order.verb === 'read' && !found.length) return said + ': no está'
+    if (order.verb === 'read') return said + ': ' + JSON.stringify(found.map((e) => e instanceof HTMLInputElement ? e.value : e.textContent.trim()))
+    const e = found[0]
+    if (!e) return said + ': no está'
+    if (order.verb === 'click') e.click()
+    if (order.verb === 'fill') {
+      e.value = order.value
+      e.dispatchEvent(new Event('input', { bubbles: true }))
+      e.dispatchEvent(new Event('change', { bubbles: true }))
+      return said + ' = ' + JSON.stringify(order.value)
+    }
+    return said
+  })(${JSON.stringify(order)})`
+}
+for (const step of steps) {
+  console.log(await evaluate(act(step)))
+  await wait(150)
+}
+if (steps.length) console.log('')
+
 console.log(await evaluate(`(() => {
   function tree(e, d, pad) {
     const own = e.tagName.toLowerCase() + (e.className ? '.' + String(e.className).trim().split(/\\s+/).join('.') : '')
       + (e.getAttribute('href') ? ' href=' + e.getAttribute('href') : '')
       + (e.getAttribute('src') ? ' src=' + e.getAttribute('src') : '')
+      + (e.getAttribute('alt') ? ' alt=' + e.getAttribute('alt') : '')
     const kids = [...e.children]
     const text = kids.length ? '' : ' "' + (e.textContent || '').trim().slice(0, 40) + '"'
     if (d >= ${depth}) return pad + own + (kids.length ? ' […' + kids.length + ']' : text)
