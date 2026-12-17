@@ -1,12 +1,12 @@
-import { HtmlContainer, parts } from 'catalog/html/core/html-container'
-import { flexCol } from 'catalog/html/containers/box'
-import { viewContainer } from 'catalog/html/primitives/view'
-import { classList, className } from 'catalog/html/core/type-part'
-import { Inner, htmlPort } from 'catalog/html/widgets/inner'
 import { Children } from 'core/mother'
 import { noun } from 'core/resource'
 import { Port, TypePart } from 'core/types'
 import { Widget } from 'core/widget'
+import { HtmlContainer, parts } from 'catalog/html/core/html-container'
+import { classList, className } from 'catalog/html/core/type-part'
+import { viewContainer } from 'catalog/html/primitives/view'
+import { flexCol } from 'catalog/html/containers/box'
+import { htmlPort,Inner } from 'catalog/html/widgets/inner'
 
 const showcaseClassList = {
   name: classList.name,

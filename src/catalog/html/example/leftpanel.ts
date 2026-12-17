@@ -1,11 +1,11 @@
-import { flexCol } from 'catalog/html/containers/box'
-import { HtmlContainer } from 'catalog/html/core/html-container'
-import { href } from 'catalog/html/primitives/link'
-import { viewContainer } from 'catalog/html/primitives/view'
-import { classList, text } from 'catalog/html/core/type-part'
-import { Link, linkPort } from 'catalog/html/widgets/link'
 import { Port, TypePart } from 'core/types'
 import { Widget } from 'core/widget'
+import { HtmlContainer } from 'catalog/html/core/html-container'
+import { classList, text } from 'catalog/html/core/type-part'
+import { href } from 'catalog/html/primitives/link'
+import { viewContainer } from 'catalog/html/primitives/view'
+import { flexCol } from 'catalog/html/containers/box'
+import { Link, linkPort } from 'catalog/html/widgets/link'
 
 const leftPanelClassList = {
   name: classList.name,

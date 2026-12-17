@@ -1,8 +1,8 @@
 import { Port, TypePart } from 'core/types'
 import { Widget } from 'core/widget'
-import { ExampleContainer, description, title } from 'catalog/html/containers/showcase'
-import { href } from 'catalog/html/primitives/link'
 import { html, text } from 'catalog/html/core/type-part'
+import { href } from 'catalog/html/primitives/link'
+import { description, ExampleContainer, title } from 'catalog/html/containers/showcase'
 import { Link, linkPort } from './'
 
 const toList: TypePart = {

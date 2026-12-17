@@ -2,7 +2,7 @@ import { Mother } from 'core/mother'
 import { BreakdownMother } from 'core/mother/breakdown'
 import { eachRelation, noun } from 'core/resource'
 import { Port, Trigger, TypePart } from 'core/types'
-import { className, classList } from 'catalog/html/core/type-part'
+import { classList,className } from 'catalog/html/core/type-part'
 
 export const parts = (part?: TypePart): TypePart[] => (Array.isArray(part?.type) ? part.type : [])
 

@@ -1,7 +1,8 @@
-import { InnerContainer, innerContainer } from 'catalog/html/primitives/inner'
-import { html, string, text } from 'catalog/html/core/type-part'
+import { string } from 'core/type-part'
 import { Port } from 'core/types'
 import { Widget } from 'core/widget'
+import { html, text } from 'catalog/html/core/type-part'
+import { InnerContainer, innerContainer } from 'catalog/html/primitives/inner'
 
 export const innerPort = {
   input: { name: string, type: innerContainer.type }

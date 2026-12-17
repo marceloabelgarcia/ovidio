@@ -1,8 +1,5 @@
+import { string } from 'core/type-part'
 import { TypePart } from 'core/types'
-
-
-export const string = 'string'
-export const number = 'number'
 
 export const text: TypePart = {
     name: 'text',
@@ -127,15 +124,4 @@ export const element: TypePart =
 export const htmlContainer: TypePart = {
     name: 'container',
     type: [element]
-}
-
-
-export const relation: TypePart = {
-    name: 'relation',
-    type: []
-}
-
-export const trigger: TypePart = {
-    name: 'trigger',
-    type: []
 }

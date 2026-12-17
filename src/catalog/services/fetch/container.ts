@@ -1,5 +1,5 @@
-import { Output, Port, TypePart } from 'core/types'
 import { noun } from 'core/resource'
+import { Output, Port, TypePart } from 'core/types'
 import { HttpContainer } from 'catalog/services/core/http-container'
 import { actions, error as failure } from 'catalog/services/core/types'
 

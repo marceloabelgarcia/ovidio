@@ -1,11 +1,12 @@
-import { FieldsetContainer } from 'catalog/html/primitives/fieldset'
-import { LegendContainer } from 'catalog/html/primitives/legend'
-import { string, text } from 'catalog/html/core/type-part'
-import { Input, inputPort, inputType } from 'catalog/html/widgets/input'
-import * as inner from 'catalog/html/widgets/inner'
 import { noun } from 'core/resource'
+import { string } from 'core/type-part'
 import { Port } from 'core/types'
 import { Widget } from 'core/widget'
+import { text } from 'catalog/html/core/type-part'
+import { FieldsetContainer } from 'catalog/html/primitives/fieldset'
+import { LegendContainer } from 'catalog/html/primitives/legend'
+import * as inner from 'catalog/html/widgets/inner'
+import { Input, inputPort, inputType } from 'catalog/html/widgets/input'
 
 export const fieldsetPort = {
   ...inputPort,

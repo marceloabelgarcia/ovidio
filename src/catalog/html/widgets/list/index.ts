@@ -1,9 +1,9 @@
-import { ListContainer } from 'catalog/html/primitives/list'
-import * as inner from 'catalog/html/widgets/inner'
-import { string } from 'catalog/html/core/type-part'
 import { noun } from 'core/resource'
+import { string } from 'core/type-part'
 import { Port } from 'core/types'
 import { Widget } from 'core/widget'
+import { ListContainer } from 'catalog/html/primitives/list'
+import * as inner from 'catalog/html/widgets/inner'
 
 export const listPort = {
   input: { name: string, type: [inner.textPort.input] }

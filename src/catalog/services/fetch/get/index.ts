@@ -1,5 +1,5 @@
-import { Port } from 'core/types'
 import { noun } from 'core/resource'
+import { Port } from 'core/types'
 import { Widget } from 'core/widget'
 import { FetchContainer } from '../container'
 

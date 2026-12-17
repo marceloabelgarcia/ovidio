@@ -1,10 +1,11 @@
+import { relation } from 'core/type-part'
 import { Port, TypePart } from 'core/types'
 import { Widget } from 'core/widget'
-import { ExampleContainer, description, title } from 'catalog/html/containers/showcase'
-import { Button, buttonPort } from './'
+import { html, text } from 'catalog/html/core/type-part'
 import { released } from 'catalog/html/primitives/button'
-import { BoxContainer, boxClass, flexRow } from 'catalog/html/containers/box'
-import { html, relation, text } from 'catalog/html/core/type-part'
+import { boxClass, BoxContainer, flexRow } from 'catalog/html/containers/box'
+import { description, ExampleContainer, title } from 'catalog/html/containers/showcase'
+import { Button, buttonPort } from './'
 
 const submit: TypePart = {
   name: 'submit',

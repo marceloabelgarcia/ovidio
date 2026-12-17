@@ -1,7 +1,7 @@
-import { HtmlContainer } from 'catalog/html/core/html-container'
-import { className, element, h2, html, p, span, text } from 'catalog/html/core/type-part'
 import { Mother } from 'core/mother'
 import { Port, TypePart } from 'core/types'
+import { HtmlContainer } from 'catalog/html/core/html-container'
+import { className, element, h2, html, p, span, text } from 'catalog/html/core/type-part'
 
 export const innerElement = {
   name: element.name,

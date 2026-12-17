@@ -1,8 +1,8 @@
 import { Port, TypePart } from 'core/types'
 import { Widget } from 'core/widget'
-import { ExampleContainer, description, title } from 'catalog/html/containers/showcase'
-import { alt, src } from 'catalog/html/primitives/image'
 import { className, html } from 'catalog/html/core/type-part'
+import { alt, src } from 'catalog/html/primitives/image'
+import { description, ExampleContainer, title } from 'catalog/html/containers/showcase'
 import { Inner, innerPort } from 'catalog/html/widgets/inner'
 import { Image, imagePort } from './'
 

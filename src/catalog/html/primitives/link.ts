@@ -1,6 +1,7 @@
-import { HtmlContainer } from 'catalog/html/core/html-container'
-import { a, element, string } from 'catalog/html/core/type-part'
+import { string } from 'core/type-part'
 import { Port, TypePart } from 'core/types'
+import { HtmlContainer } from 'catalog/html/core/html-container'
+import { a, element } from 'catalog/html/core/type-part'
 
 export const linkElement = {
   name: element.name,

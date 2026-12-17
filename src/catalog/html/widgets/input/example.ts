@@ -1,9 +1,9 @@
 import { Port, TypePart } from 'core/types'
 import { Widget } from 'core/widget'
-import { ExampleContainer, description, title } from 'catalog/html/containers/showcase'
 import { html } from 'catalog/html/core/type-part'
-import { Input, inputPort, inputType } from './'
 import { numberType, placeholder } from 'catalog/html/primitives/field'
+import { description, ExampleContainer, title } from 'catalog/html/containers/showcase'
+import { Input, inputPort, inputType } from './'
 
 export const inputExamplePort = {
   trigger: inputPort.trigger

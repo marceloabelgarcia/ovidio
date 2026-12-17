@@ -1,9 +1,9 @@
-import { HtmlContainer } from 'catalog/html/core/html-container'
-import { div, element } from 'catalog/html/core/type-part'
 import { Children } from 'core/mother'
 import { noun } from 'core/resource'
 import { Port, TypePart } from 'core/types'
 import { Widget } from 'core/widget'
+import { HtmlContainer } from 'catalog/html/core/html-container'
+import { div, element } from 'catalog/html/core/type-part'
 
 export const routerElement = {
   name: element.name,

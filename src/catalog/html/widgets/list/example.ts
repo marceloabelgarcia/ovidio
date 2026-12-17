@@ -1,7 +1,7 @@
 import { Port, TypePart } from 'core/types'
 import { Widget } from 'core/widget'
-import { ExampleContainer, description, title } from 'catalog/html/containers/showcase'
 import { html, text } from 'catalog/html/core/type-part'
+import { description, ExampleContainer, title } from 'catalog/html/containers/showcase'
 import { List, listPort } from './'
 
 const fruits: TypePart = {
