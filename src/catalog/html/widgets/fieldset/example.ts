@@ -3,9 +3,9 @@ import { number, string } from 'core/type-part'
 import { Port, TypePart } from 'core/types'
 import { Widget } from 'core/widget'
 import { text } from 'catalog/html/core'
-import { changed, FieldsetContainer, set } from 'catalog/html/primitives'
+import { changed, set, ViewContainer } from 'catalog/html/primitives'
 import { description, ExampleContainer, title } from 'catalog/html/containers'
-import { Fieldset, fieldsetPort } from './'
+import { Fieldset, fieldsetContainer, fieldsetPort } from './'
 
 const name: TypePart = { name: 'name', type: string }
 const door: TypePart = { name: 'door', type: number }
@@ -48,8 +48,11 @@ export class FieldsetExample extends Widget {
 }
 
 class EditableFieldset extends Breakdown {
-  static place = FieldsetContainer
   static leaf = Fieldset
+
+  constructor(port: Port = {}) {
+    super(port, new ViewContainer(fieldsetContainer, port))
+  }
 }
 
 export const breakdownPage: TypePart = {

@@ -10,7 +10,7 @@ Esta hoja sale de leer el código, sin el conocimiento de las conversaciones. De
 src/core/                    gramática: Widget, Mother, Matrix, Boxes, Breakdown, types
 src/core/type-part.ts        palabras sin frontera: string, number, relation, trigger (12-17)
 src/catalog/html/core/       base de la frontera: html-container.ts (escribe las hojas del lugar: `class`, `text`, `html` y atributos), type-part.ts
-src/catalog/html/primitives/ un archivo por primitiva (13)
+src/catalog/html/primitives/ un archivo por primitiva (9): solo las que cruzan, más view (12-17)
 src/catalog/html/containers/ box, showcase: contratos hechos con el de otra primitiva
 src/catalog/html/widgets/<w>/index.ts    el widget y su port (9)
 src/catalog/html/widgets/<w>/example.ts  su ejemplo y su página (7)
@@ -30,6 +30,7 @@ Cada capa importa solo hacia abajo: core ← html/core ← primitives ← contai
 Entre carpetas hermanas de `widgets/`:
 - `list` y `radio` importan `widgets/phrase`;
 - `fieldset` y `radio` importan `widgets/input`;
+- `radio` importa `widgets/fieldset` (`fieldsetContainer`);
 - ⚠ son imports entre hermanos dentro de `widgets/`.
 
 ## 2. Qué tiene un archivo de primitiva
@@ -47,13 +48,9 @@ export class XContainer extends HtmlContainer {
 
 | primitiva | tag | huecos propios | sobrescribe | palabras que exporta |
 |---|---|---|---|---|
-| view | div | — | — | — |
-| phrase | span, h2, p (Legend le da su contrato: `legend`, `text`, `html`) | `className`, `text`, `html` | — | — |
+| view | div; recibe su lugar. Son sus contratos, en sus widgets: phrase (span, h2, p, con `className`, `text`, `html`), link (a, `href`, `text`, `html`), fieldset, legend (`text`, `html`) y label | — | — | — |
 | button | button | `text`, `html` | `bindRelations`, `sense` (click → released) | `released` |
 | field | input | `inputClass`, `inputName`, `inputValue`, `placeholder` | `append` vacío, `sense`, `execute`, `value` | `changed`, `set`, `textType`… |
-| fieldset | fieldset | — | — | — |
-| label | label | — | — | — |
-| link | a | `href`, `text`, `html` | — | `href` |
 | list | ul | — | `append` (envuelve en li) | — |
 | media | img (el widget Image le da su contrato, con `alt`) | `className`, `src` | `append` vacío, `bindRelations`, `sense` (load → loaded, error → failed) | `src`, `loaded`, `failed` |
 | log | ol | — | `execute` | `show` |

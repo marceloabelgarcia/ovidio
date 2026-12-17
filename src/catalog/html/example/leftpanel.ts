@@ -1,9 +1,9 @@
 import { Port, TypePart } from 'core/types'
 import { Widget } from 'core/widget'
 import { classList, HtmlContainer, text } from 'catalog/html/core'
-import { href, viewContainer } from 'catalog/html/primitives'
+import { viewContainer } from 'catalog/html/primitives'
 import { flexCol } from 'catalog/html/containers'
-import { Link, linkPort } from 'catalog/html/widgets'
+import { href, Link, linkPort } from 'catalog/html/widgets'
 
 const leftPanelClassList = {
   name: classList.name,

@@ -3,9 +3,9 @@ import { noun } from 'core/resource'
 import { Port, TypePart } from 'core/types'
 import { Widget } from 'core/widget'
 import { classList, className, h2, HtmlContainer, p, parts, text } from 'catalog/html/core'
-import { phraseElement, viewContainer } from 'catalog/html/primitives'
+import { viewContainer } from 'catalog/html/primitives'
 import { flexCol } from 'catalog/html/containers/box'
-import { Phrase, phrasePort } from 'catalog/html/widgets'
+import { Phrase, phraseElement, phrasePort } from 'catalog/html/widgets'
 
 const showcaseClassList = {
   name: classList.name,

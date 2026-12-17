@@ -1,10 +1,21 @@
 import { noun } from 'core/resource'
-import { Port } from 'core/types'
+import { Port, TypePart } from 'core/types'
 import { Widget } from 'core/widget'
-import { text } from 'catalog/html/core'
-import { fieldsetContainer, inputClass, inputName, inputValue, LabelContainer, OptionsContainer, radioType } from 'catalog/html/primitives'
+import { element, label, text } from 'catalog/html/core'
+import { inputClass, inputName, inputValue, OptionsContainer, radioType, ViewContainer } from 'catalog/html/primitives'
+import { fieldsetContainer } from 'catalog/html/widgets/fieldset'
 import { Input, inputType } from 'catalog/html/widgets/input'
 import { Phrase, phrasePort } from 'catalog/html/widgets/phrase'
+
+export const labelElement = {
+  name: element.name,
+  type: [label]
+} satisfies TypePart
+
+export const labelContainer = {
+  name: 'label-container',
+  type: [labelElement]
+} satisfies TypePart
 
 class RadioOption extends Widget {
   constructor(port: Port = {}) {
@@ -12,7 +23,7 @@ class RadioOption extends Widget {
     const name = field?.name ?? ''
     const choices = Array.isArray(field?.type) ? field.type : []
     const said = choices.filter((choice) => choice.name === text.name)
-    super(new LabelContainer(port), [
+    super(new ViewContainer(labelContainer, port), [
       {
         child: Input,
         port: {

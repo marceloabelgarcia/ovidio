@@ -1,9 +1,8 @@
 import { Port, TypePart } from 'core/types'
 import { Widget } from 'core/widget'
 import { html, p, text } from 'catalog/html/core'
-import { phraseElement } from 'catalog/html/primitives'
 import { description, ExampleContainer, title } from 'catalog/html/containers'
-import { Phrase, phrasePort } from './'
+import { Phrase, phraseElement, phrasePort } from './'
 
 const plain: TypePart = {
   name: 'plain',

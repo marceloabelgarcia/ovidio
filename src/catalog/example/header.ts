@@ -1,9 +1,9 @@
 import { Port, TypePart } from 'core/types'
 import { Widget } from 'core/widget'
 import { classList, className, HtmlContainer, text } from 'catalog/html/core'
-import { href, viewContainer } from 'catalog/html/primitives'
+import { viewContainer } from 'catalog/html/primitives'
 import { flexRow } from 'catalog/html/containers'
-import { Link, linkPort, Phrase, phrasePort } from 'catalog/html/widgets'
+import { href, Link, linkPort, Phrase, phrasePort } from 'catalog/html/widgets'
 
 const headerClassList = {
   name: classList.name,

@@ -104,9 +104,10 @@ export class XContainer extends HtmlContainer {
 
 - Si el tag es nuevo, se suma a `html/core/type-part.ts` y a la lista de `element`. Es parte del molde, aunque el pedido no nombre ese archivo: no es motivo de parar.
 - Los nombres salen del concepto de la primitiva, que es el nombre de su archivo, no del tag: en `media.ts` va `mediaElement` y `mediaContainer`, aunque el tag sea `img`.
-- Una primitiva es una familia: la condición que comparten sus elementos (su cruce y sus palabras). Un elemento que no aloja no es primitiva por sí mismo: es un contrato de su familia, que vive en el widget y se pasa como lugar. Así son `Input` (`new FieldContainer(inputContainer, port)`), `Image` (`new MediaContainer(imageContainer, port)`) y `Legend` (`new PhraseContainer(legendContainer, port)`).
-- Los huecos que usa una sola primitiva (`href`, `src`) se declaran y exportan en ella. El hueco de un solo recorte va en el contrato que lo elige (`alt` en `Image`, como `inputType` en `Input`). Van a `<frontera>/core/type-part.ts` solo cuando los comparten varias.
-- Si solo aloja, sin huecos ni cruce, el contrato es `[xElement]` y nada más, como `label` y `fieldset`.
+- Una primitiva es una familia: la condición que comparten sus elementos (su cruce y sus palabras). Un elemento que no aloja no es primitiva por sí mismo: es un contrato de su familia, que vive en el widget y se pasa como lugar. Así son `Input` (`new FieldContainer(inputContainer, port)`) e `Image` (`new MediaContainer(imageContainer, port)`).
+- Lo que no cruza no es primitiva: es un contrato de view, que vive en su widget y se pasa como lugar, con el molde de arriba sin la clase: `new ViewContainer(linkContainer, port)`. Así son Phrase, Link, Legend, Fieldset y el label de Radio (12-17). Una primitiva nueva solo nace con un cruce nuevo.
+- Los huecos que usa una sola primitiva o un solo contrato (`src`, `href`) se declaran y exportan en ella o en el widget del contrato. El hueco de un solo recorte va en el contrato que lo elige (`alt` en `Image`, como `inputType` en `Input`). Van a `<frontera>/core/type-part.ts` solo cuando los comparten varias.
+- Si solo aloja, sin huecos ni cruce, el contrato es `[xElement]` y nada más, como `labelContainer` y `fieldsetContainer`.
 - Si el elemento admite contenido (texto o html), su contrato suma `text, html` al final: `[buttonElement, text, html]`, `[linkElement, href, text, html]`. La base los escribe al nacer, como `class`. Un lugar con contenido no aloja hijos (12-17).
 - `append(_child: Mother): void {}` lo llevan las primitivas que no alojan hijos por el árbol: las de un elemento que en HTML no admite hijos (`field` es un `input`; `media`, mientras su recorte sea solo `img`). Las demás no lo sobrescriben. Decide la realidad del elemento (12-17).
 - Si cruza, sobrescribe solo `bindRelations`/`sense` (hecho) o `execute` (orden), como `ButtonContainer`, `FieldContainer` y `LogContainer`.
@@ -283,7 +284,7 @@ Se para cuando:
   - si una primitiva puede pintar nodos sin contrato propio (`document.createElement('li')`, como Log);
   - el plugin de iconos;
   - los moldes de clases repetidos (6 veces);
-  - si los widgets pueden importar la carpeta de un widget hermano. Hoy lo hacen (`list` y `radio` importan `phrase`; `fieldset` y `radio`, `input`), y la regla de no importar hermanas se dijo para ejemplos. Un ejemplo que necesita otro widget del catálogo no lo duplica en un widget local: lo combina el tío, o se pregunta.
+  - si los widgets pueden importar la carpeta de un widget hermano. Hoy lo hacen (`list` y `radio` importan `phrase`; `fieldset` y `radio`, `input`; `radio`, `fieldset`), y la regla de no importar hermanas se dijo para ejemplos. Un ejemplo que necesita otro widget del catálogo no lo duplica en un widget local: lo combina el tío, o se pregunta.
   - cuántos casos muestra un ejemplo: Link muestra uno y Button dos (texto y html). Mientras no se decida, se copia al vecino más cercano y se dice.
   - cómo se nombra el contrato cuando el archivo y la clase que fijan los consumidores no coinciden (`showcase/` y `ExampleContainer`). Hoy el contrato lleva el nombre del archivo (`showcaseContainer`).
   - que un container importe un widget (showcase importa `Phrase`) o una carpeta hermana (`flexCol` de `containers/box`). Hoy lo hacen. Con los index, el día que un widget importe un container se arma un ciclo `containers` → `widgets` → `containers`.
