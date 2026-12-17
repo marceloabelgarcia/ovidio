@@ -91,6 +91,13 @@ Sale de las 10 conversaciones (del 2026-11-25 al 2026-12-16), del context.md bor
   | execute: la cadena sale a la realidad | trigger | log |
 
 - ✔ (12-10) El sensor es de la primitiva, nunca de la base: los eventos del DOM suben, y el hecho se contaría dos veces. Un trigger de nacimiento no lleva valor, porque lo físico no viaja por la cadena.
+- ✔ (12-17) Hay primitivas de entrada y primitivas de salida. El DOM es un traductor con el humano:
+  - entrada: hace dispatch de un hecho. Los gestos del mouse y las teclas presionadas son entradas;
+  - salida: necesita un `execute`. `show` es salida por pantalla; un sonido también sería salida.
+
+  Las primitivas que hoy no tienen verbo (inner, image, link, list) probablemente lo tengan y no está implementado.
+- ? (12-17) Lo que cuenta la máquina y no el humano (una ruta resuelta al nacer, una imagen cargada) tiene pinta de infra. Y si Inner lleva un `execute` (repintar con el valor que llega) o queda estático, construido al nacer.
+- ✔ (12-17) Una primitiva es la condición que agrupa a su familia: su lenguaje y su cruce. Lo que no es un contenedor no es primitiva por sí mismo: es un contrato de su familia, como input lo es de field. La primera migración fue media: `MediaContainer` siente `load` y `error` y dice `loaded` y `failed`, e Image pasó a ser un contrato (`img`, `src`, `alt`). Se migra de a una familia, en dos subpasos: crear la primitiva, y después reemplazar y borrar lo que estaba mal.
 - ✔ (12-10) Las primitivas de html se cortan por el tipo de dato que ponen en la caja: string, number, boolean o un string elegido de una lista. La primitiva fija su tag, su `type` y su clase.
 - ✔ (12-10) Elegir de una lista es escribir: radio y select funcionan como un input. La lista es estructura que encaja con el dato, no el dato.
 - ✔ (12-10) Nunca un `form` dentro de un field. El form es de quien compone.

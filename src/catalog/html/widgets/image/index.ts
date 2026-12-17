@@ -1,7 +1,17 @@
 import { string } from 'core/type-part'
-import { Port } from 'core/types'
+import { Port, TypePart } from 'core/types'
 import { Widget } from 'core/widget'
-import { ImageContainer, imageContainer } from 'catalog/html/primitives'
+import { MediaContainer, mediaContainer } from 'catalog/html/primitives'
+
+export const alt = {
+  name: 'alt',
+  type: string
+} satisfies TypePart
+
+export const imageContainer = {
+  name: 'image-container',
+  type: [...mediaContainer.type, alt]
+} satisfies TypePart
 
 export const imagePort = {
   input: { name: string, type: imageContainer.type }
@@ -9,6 +19,6 @@ export const imagePort = {
 
 export class Image extends Widget {
   constructor(port: Port = {}) {
-    super(new ImageContainer(port), [], port)
+    super(new MediaContainer(imageContainer, port), [], port)
   }
 }

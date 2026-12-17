@@ -56,7 +56,7 @@ export class XContainer extends HtmlContainer {
 | label | label | — | — | — |
 | link | a | `href` | — | `href` |
 | list | ul | — | `append` (envuelve en li) | — |
-| image | img | `className`, `src`, `alt` | — | `src`, `alt` |
+| media | img (el widget Image le da su contrato, con `alt`) | `className`, `src` | `append` vacío, `bindRelations`, `sense` (load → loaded, error → failed) | `src`, `loaded`, `failed` |
 | log | ol | — | `execute` | `show` |
 | router | div | — | `appendChildren` (filtra por ruta) | — |
 | options | (lo recibe) | (lo recibe) | `sense`, `execute` | — |
@@ -156,7 +156,7 @@ Además hay containers de clases sin obreros fijos: HeaderContainer, LeftPanelCo
 | field, options | la caja (almacén) |
 | log | el filtro: qué caja muestra |
 | router, páginas | el segmento de la ruta |
-| inner, view, box, button, link, image | nadie lo lee |
+| inner, view, box, button, link, media | nadie lo lee |
 
 **Hijos del noun:** son elecciones de huecos (`{ name: hueco, type: opción }`) o contenido (`{ ...text, type: 'Hola' }`). En Radio son las opciones (`{ name: 's', type: 'S' }`).
 
