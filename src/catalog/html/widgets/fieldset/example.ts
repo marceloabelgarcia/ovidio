@@ -2,10 +2,9 @@ import { Breakdown } from 'core/breakdown'
 import { number, string } from 'core/type-part'
 import { Port, TypePart } from 'core/types'
 import { Widget } from 'core/widget'
-import { html } from 'catalog/html/core/type-part'
-import { changed, set } from 'catalog/html/primitives/field'
-import { FieldsetContainer } from 'catalog/html/primitives/fieldset'
-import { description, ExampleContainer, title } from 'catalog/html/containers/showcase'
+import { html } from 'catalog/html/core'
+import { changed, FieldsetContainer, set } from 'catalog/html/primitives'
+import { description, ExampleContainer, title } from 'catalog/html/containers'
 import { Fieldset, fieldsetPort } from './'
 
 const name: TypePart = { name: 'name', type: string }

@@ -1,7 +1,7 @@
 import { trigger } from 'core/type-part'
 import { Port } from 'core/types'
 import { Widget } from 'core/widget'
-import { LogContainer, show } from 'catalog/html/primitives/log'
+import { LogContainer, show } from 'catalog/html/primitives'
 
 export const logPort = {
   trigger: { ...trigger, type: [show] }

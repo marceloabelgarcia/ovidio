@@ -1,10 +1,9 @@
 import { Children } from 'core/mother'
 import { Port, TypePart } from 'core/types'
 import { Widget } from 'core/widget'
-import { HtmlContainer } from 'catalog/html/core/html-container'
-import { classList } from 'catalog/html/core/type-part'
-import { viewContainer } from 'catalog/html/primitives/view'
-import { flexRow } from 'catalog/html/containers/box'
+import { classList, HtmlContainer } from 'catalog/html/core'
+import { viewContainer } from 'catalog/html/primitives'
+import { flexRow } from 'catalog/html/containers'
 import { LeftPanel } from './leftpanel'
 
 const layoutClassList = {

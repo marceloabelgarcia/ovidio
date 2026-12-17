@@ -2,8 +2,7 @@ import { Children } from 'core/mother'
 import { noun } from 'core/resource'
 import { Port, TypePart } from 'core/types'
 import { Widget } from 'core/widget'
-import { HtmlContainer } from 'catalog/html/core/html-container'
-import { div, element } from 'catalog/html/core/type-part'
+import { div, element, HtmlContainer } from 'catalog/html/core'
 
 export const routerElement = {
   name: element.name,

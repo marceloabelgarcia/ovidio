@@ -1,6 +1,5 @@
 import { Port, TypePart } from 'core/types'
-import { HtmlContainer } from 'catalog/html/core/html-container'
-import { element, label } from 'catalog/html/core/type-part'
+import { element, HtmlContainer, label } from 'catalog/html/core'
 
 export const labelElement = {
   name: element.name,

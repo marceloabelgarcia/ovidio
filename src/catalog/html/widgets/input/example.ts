@@ -1,8 +1,8 @@
 import { Port, TypePart } from 'core/types'
 import { Widget } from 'core/widget'
-import { html } from 'catalog/html/core/type-part'
-import { numberType, placeholder } from 'catalog/html/primitives/field'
-import { description, ExampleContainer, title } from 'catalog/html/containers/showcase'
+import { html } from 'catalog/html/core'
+import { numberType, placeholder } from 'catalog/html/primitives'
+import { description, ExampleContainer, title } from 'catalog/html/containers'
 import { Input, inputPort, inputType } from './'
 
 export const inputExamplePort = {

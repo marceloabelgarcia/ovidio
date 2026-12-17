@@ -1,7 +1,6 @@
 import { noun } from 'core/resource'
 import { Output, Port, TypePart } from 'core/types'
-import { HttpContainer } from 'catalog/services/core/http-container'
-import { actions, error as failure } from 'catalog/services/core/types'
+import { actions, error as failure, HttpContainer } from 'catalog/services/core'
 
 /** Mock del backend, fijo: un catálogo ordenado por TypePart (raíz → sus partes). */
 const catalog: TypePart = { name: '/mock/catalog.json', type: [

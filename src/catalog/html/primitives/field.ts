@@ -2,8 +2,7 @@ import { Mother } from 'core/mother'
 import { noun } from 'core/resource'
 import { string } from 'core/type-part'
 import { Output, Port, Trigger, TypePart } from 'core/types'
-import { HtmlContainer } from 'catalog/html/core/html-container'
-import { className, element, input } from 'catalog/html/core/type-part'
+import { className, element, HtmlContainer, input } from 'catalog/html/core'
 
 export const textType = { name: 'text', type: 'text' } as const satisfies TypePart
 export const numberType = { name: 'number', type: 'number' } as const satisfies TypePart

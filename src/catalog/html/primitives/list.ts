@@ -1,7 +1,6 @@
 import { Mother } from 'core/mother'
 import { Port, TypePart } from 'core/types'
-import { HtmlContainer } from 'catalog/html/core/html-container'
-import { element, li, ul } from 'catalog/html/core/type-part'
+import { element, HtmlContainer, li, ul } from 'catalog/html/core'
 
 export const listElement = {
   name: element.name,

@@ -1,7 +1,6 @@
 import { noun } from 'core/resource'
 import { Output, Port, TypePart } from 'core/types'
-import { HtmlContainer } from 'catalog/html/core/html-container'
-import { element, ol } from 'catalog/html/core/type-part'
+import { element, HtmlContainer, ol } from 'catalog/html/core'
 
 export const text = (value: unknown): string => {
   if (value instanceof Element) return `<${value.tagName.toLowerCase()}>`

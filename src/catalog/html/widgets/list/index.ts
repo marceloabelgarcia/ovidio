@@ -2,7 +2,7 @@ import { noun } from 'core/resource'
 import { string } from 'core/type-part'
 import { Port } from 'core/types'
 import { Widget } from 'core/widget'
-import { ListContainer } from 'catalog/html/primitives/list'
+import { ListContainer } from 'catalog/html/primitives'
 import * as inner from 'catalog/html/widgets/inner'
 
 export const listPort = {

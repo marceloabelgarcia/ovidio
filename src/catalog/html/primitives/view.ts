@@ -1,6 +1,5 @@
 import { Port, TypePart } from 'core/types'
-import { HtmlContainer } from 'catalog/html/core/html-container'
-import { div, element, span } from 'catalog/html/core/type-part'
+import { div, element, HtmlContainer, span } from 'catalog/html/core'
 
 
 

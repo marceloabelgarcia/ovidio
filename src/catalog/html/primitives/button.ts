@@ -1,6 +1,5 @@
 import { Port, Trigger, TypePart } from 'core/types'
-import { HtmlContainer } from 'catalog/html/core/html-container'
-import { button, element } from 'catalog/html/core/type-part'
+import { button, element, HtmlContainer } from 'catalog/html/core'
 
 export const buttonElement = {
   name: element.name,

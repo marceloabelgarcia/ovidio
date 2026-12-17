@@ -1,7 +1,6 @@
 import { Port, TypePart } from 'core/types'
-import { HtmlContainer } from 'catalog/html/core/html-container'
-import { className } from 'catalog/html/core/type-part'
-import { viewContainer } from 'catalog/html/primitives/view';
+import { className, HtmlContainer } from 'catalog/html/core'
+import { viewContainer } from 'catalog/html/primitives';
 
 export const flexRow = { name: 'flex-row', type: 'flex flex-row gap-2 p-2' } satisfies TypePart;
 export const flexCol = { name: 'flex-col', type: 'flex flex-col gap-2 p-2' } satisfies TypePart;

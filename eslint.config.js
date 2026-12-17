@@ -8,6 +8,13 @@ const geography = { element: { type: 'geography' } }
 const app = { element: { type: 'app' } }
 const sameGeography = { element: { type: 'geography', captured: { name: '{{ from.element.captured.name }}' } } }
 
+const layers = ['core', 'primitives', 'containers', 'widgets']
+const throughIndex = 'Desde afuera de una capa se importa por su index.'
+const direct = 'Adentro de una capa se importa directo, no por su index.'
+const deep = (layer) => ({ regex: `^catalog/[\\w-]+/${layer}/${layer === 'widgets' ? '(?!examples$)' : ''}`, message: throughIndex })
+const index = (layer) => ({ regex: `^catalog/[\\w-]+/${layer}${layer === 'widgets' ? '(/examples)?' : ''}$`, message: direct })
+const form = (patterns) => ({ 'no-restricted-imports': ['error', { patterns }] })
+
 export default [
   {
     files: ['src/**/*.ts'],
@@ -54,6 +61,13 @@ export default [
           '^\\.',
         ]],
       }],
+      'simple-import-sort/exports': 'error',
+      'comma-spacing': 'error',
+      ...form(layers.map(deep)),
     },
   },
+  ...layers.map((layer) => ({
+    files: [`src/catalog/*/${layer}/**/*.ts`],
+    rules: form([...layers.filter((other) => other !== layer).map(deep), index(layer)]),
+  })),
 ]

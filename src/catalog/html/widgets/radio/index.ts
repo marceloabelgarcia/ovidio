@@ -1,11 +1,8 @@
 import { noun } from 'core/resource'
 import { Port } from 'core/types'
 import { Widget } from 'core/widget'
-import { text } from 'catalog/html/core/type-part'
-import { inputClass, inputName, inputValue, radioType } from 'catalog/html/primitives/field'
-import { fieldsetContainer } from 'catalog/html/primitives/fieldset'
-import { LabelContainer } from 'catalog/html/primitives/label'
-import { OptionsContainer } from 'catalog/html/primitives/options'
+import { text } from 'catalog/html/core'
+import { fieldsetContainer, inputClass, inputName, inputValue, LabelContainer, OptionsContainer, radioType } from 'catalog/html/primitives'
 import * as inner from 'catalog/html/widgets/inner'
 import { Input, inputType } from 'catalog/html/widgets/input'
 

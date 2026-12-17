@@ -1,6 +1,5 @@
 import { Port, TypePart } from 'core/types'
-import { HtmlContainer } from 'catalog/html/core/html-container'
-import { element, fieldset } from 'catalog/html/core/type-part'
+import { element, fieldset, HtmlContainer } from 'catalog/html/core'
 
 export const fieldsetElement = {
   name: element.name,

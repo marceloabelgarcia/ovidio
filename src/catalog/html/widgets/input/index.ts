@@ -1,7 +1,7 @@
 import { relation, string, trigger } from 'core/type-part'
 import { Port, TypePart } from 'core/types'
 import { Widget } from 'core/widget'
-import { changed, FieldContainer, fieldContainer, numberType, passwordType, radioType, set, textType } from 'catalog/html/primitives/field'
+import { changed, FieldContainer, fieldContainer, numberType, passwordType, radioType, set, textType } from 'catalog/html/primitives'
 
 export const inputType = {
   name: 'type',

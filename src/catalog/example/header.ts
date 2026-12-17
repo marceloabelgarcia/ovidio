@@ -1,12 +1,9 @@
 import { Port, TypePart } from 'core/types'
 import { Widget } from 'core/widget'
-import { HtmlContainer } from 'catalog/html/core/html-container'
-import { classList, className, text } from 'catalog/html/core/type-part'
-import { href } from 'catalog/html/primitives/link'
-import { viewContainer } from 'catalog/html/primitives/view'
-import { flexRow } from 'catalog/html/containers/box'
-import { Inner, innerPort } from 'catalog/html/widgets/inner'
-import { Link, linkPort } from 'catalog/html/widgets/link'
+import { classList, className, HtmlContainer, text } from 'catalog/html/core'
+import { href, viewContainer } from 'catalog/html/primitives'
+import { flexRow } from 'catalog/html/containers'
+import { Inner, innerPort, Link, linkPort } from 'catalog/html/widgets'
 
 const headerClassList = {
   name: classList.name,

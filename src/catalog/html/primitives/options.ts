@@ -1,6 +1,6 @@
 import { noun } from 'core/resource'
 import { Output, Port, Trigger, TypePart } from 'core/types'
-import { HtmlContainer } from 'catalog/html/core/html-container'
+import { HtmlContainer } from 'catalog/html/core'
 
 export class OptionsContainer extends HtmlContainer {
   readonly name: string

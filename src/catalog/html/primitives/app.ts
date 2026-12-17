@@ -1,6 +1,5 @@
 import { Port, TypePart } from 'core/types'
-import { HtmlContainer } from 'catalog/html/core/html-container'
-import { div, element } from 'catalog/html/core/type-part'
+import { div, element, HtmlContainer } from 'catalog/html/core'
 
 export const appElement = {
   name: element.name,
