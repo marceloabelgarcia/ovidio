@@ -1,7 +1,6 @@
 export * from './button'
 export * from './fieldset'
 export * from './image'
-export * from './inner'
 export * from './input'
 export * from './link'
 export * from './list'

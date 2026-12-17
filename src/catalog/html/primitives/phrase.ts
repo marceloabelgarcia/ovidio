@@ -1,5 +1,5 @@
 import { Port, TypePart } from 'core/types'
-import { className, element, h2, HtmlContainer, p, span } from 'catalog/html/core'
+import { className, element, h2, html, HtmlContainer, p, span, text } from 'catalog/html/core'
 
 export const phraseElement = {
   name: element.name,
@@ -8,7 +8,7 @@ export const phraseElement = {
 
 export const phraseContainer = {
   name: 'phrase-container',
-  type: [phraseElement, className]
+  type: [phraseElement, className, text, html]
 } satisfies TypePart
 
 export class PhraseContainer extends HtmlContainer {

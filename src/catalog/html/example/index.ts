@@ -4,7 +4,7 @@ import { classList, HtmlContainer, text } from 'catalog/html/core'
 import { changed, released, RouterContainer, set, show, viewContainer } from 'catalog/html/primitives'
 import { description, ExampleContainer, flexCol, title } from 'catalog/html/containers'
 import { Button, buttonPort, Log, logPort } from 'catalog/html/widgets'
-import { BreakdownExample, breakdownPage, ButtonExample, buttonExamplePort, buttonPage, FieldsetExample, fieldsetPage, ImageExample, imagePage, InnerExample, innerPage, InputExample, inputExamplePort, inputPage, LinkExample, linkPage, ListExample, listPage } from 'catalog/html/widgets/examples'
+import { BreakdownExample, breakdownPage, ButtonExample, buttonExamplePort, buttonPage, FieldsetExample, fieldsetPage, ImageExample, imagePage, InputExample, inputExamplePort, inputPage, LinkExample, linkPage, ListExample, listPage, PhraseExample, phrasePage } from 'catalog/html/widgets/examples'
 import { LayoutContainer } from './layout'
 import { LeftPanel } from './leftpanel'
 
@@ -64,7 +64,7 @@ class HtmlPages extends Widget {
   constructor(port: Port = {}) {
     super(new RouterContainer(port), [
       { child: HtmlIndex, port: { input: htmlPage } },
-      { child: InnerExample, port: { input: innerPage } },
+      { child: PhraseExample, port: { input: phrasePage } },
       { child: ButtonExample, port: { ...buttonExamplePort, input: buttonPage } },
       { child: LinkExample, port: { input: linkPage } },
       { child: InputExample, port: { input: inputPage, trigger: loadTrigger } },

@@ -3,8 +3,8 @@ import { Port } from 'core/types'
 import { Widget } from 'core/widget'
 import { text } from 'catalog/html/core'
 import { fieldsetContainer, inputClass, inputName, inputValue, LabelContainer, OptionsContainer, radioType } from 'catalog/html/primitives'
-import * as inner from 'catalog/html/widgets/inner'
 import { Input, inputType } from 'catalog/html/widgets/input'
+import { Phrase, phrasePort } from 'catalog/html/widgets/phrase'
 
 class RadioOption extends Widget {
   constructor(port: Port = {}) {
@@ -27,7 +27,7 @@ class RadioOption extends Widget {
           }
         }
       },
-      { child: inner.Inner, port: { input: { name, type: said } } }
+      { child: Phrase, port: { ...phrasePort, input: { name, type: said } } }
     ], port)
   }
 }

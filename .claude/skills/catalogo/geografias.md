@@ -120,7 +120,7 @@ Son cosas que se supieron después de escribirlas.
 - `engine.ts` está bien como "librería de la frontera", pero dentro de `core/`.
 
 **Lo que pedía y hoy cambia:**
-- La salida: una lista de chunks. `List` ya existe, pero se arma al nacer. Una lista que llega en vida necesita que List (o Inner) tenga `execute`. Ese es el pendiente "las listas son estáticas".
+- La salida: una lista de chunks. `List` ya existe, pero se arma al nacer. Una lista que llega en vida necesita que List (o Phrase) tenga `execute`. Ese es el pendiente "las listas son estáticas".
 - La entrada multipárrafo pedía `textarea`, como elección de `fieldElement`. Esto estaba en dudas.
 
 **Prioridad:** tercera, después de resolver las listas vivas.
@@ -173,7 +173,7 @@ Son cosas que se supieron después de escribirlas.
 | dialog / modal | primitiva con el cruce execute (`showModal`) |
 | form | primitiva que aloja, para quien compone fields (el radio la necesita para el `name`) |
 | nav, breadcrumb, trail, map | eran del ruteo viejo, que es un mal ejemplo. Hoy, Link + LeftPanel + RouterContainer |
-| output, display | los reemplazó Inner |
+| output, display | los reemplazó Inner, que también se borró (12-17): hoy el contenido es hoja del lugar (Phrase) |
 | narratives, story, wiring, master | instrumentos del relato. Si vuelven, como un Log (primitiva execute), no como cable |
 
 ## Orden propuesto

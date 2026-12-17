@@ -4,7 +4,6 @@ import { Port } from 'core/types'
 import { Widget } from 'core/widget'
 import { text } from 'catalog/html/core'
 import { FieldsetContainer, LegendContainer } from 'catalog/html/primitives'
-import * as inner from 'catalog/html/widgets/inner'
 import { Input, inputPort, inputType } from 'catalog/html/widgets/input'
 
 export const fieldsetPort = {
@@ -14,7 +13,7 @@ export const fieldsetPort = {
 
 class Legend extends Widget {
   constructor(port: Port = {}) {
-    super(new LegendContainer(port), [{ child: inner.Inner, port: { input: noun(port) } }], port)
+    super(new LegendContainer(port), [], port)
   }
 }
 

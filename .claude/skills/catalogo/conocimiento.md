@@ -95,8 +95,8 @@ Sale de las 10 conversaciones (del 2026-11-25 al 2026-12-16), del context.md bor
   - entrada: hace dispatch de un hecho. Los gestos del mouse y las teclas presionadas son entradas;
   - salida: necesita un `execute`. `show` es salida por pantalla; un sonido también sería salida.
 
-  Las primitivas que hoy no tienen verbo (inner, image, link, list) probablemente lo tengan y no está implementado.
-- ? (12-17) Lo que cuenta la máquina y no el humano (una ruta resuelta al nacer, una imagen cargada) tiene pinta de infra. Y si Inner lleva un `execute` (repintar con el valor que llega) o queda estático, construido al nacer.
+  Las primitivas que hoy no tienen verbo (phrase, image, link, list) probablemente lo tengan y no está implementado.
+- ? (12-17) Lo que cuenta la máquina y no el humano (una ruta resuelta al nacer, una imagen cargada) tiene pinta de infra. Y si un lugar con contenido lleva un `execute` (repintar su `text` con el valor que llega) o queda estático, construido al nacer.
 - ✔ (12-17) Una primitiva es la condición que agrupa a su familia: su lenguaje y su cruce. Lo que no es un contenedor no es primitiva por sí mismo: es un contrato de su familia, como input lo es de field. La primera migración fue media: `MediaContainer` siente `load` y `error` y dice `loaded` y `failed`, e Image pasó a ser un contrato (`img`, `src`, `alt`). Se migra de a una familia, en dos subpasos: crear la primitiva, y después reemplazar y borrar lo que estaba mal.
 - ✔ (12-10) Las primitivas de html se cortan por el tipo de dato que ponen en la caja: string, number, boolean o un string elegido de una lista. La primitiva fija su tag, su `type` y su clase.
 - ✔ (12-10) Elegir de una lista es escribir: radio y select funcionan como un input. La lista es estructura que encaja con el dato, no el dato.
@@ -112,8 +112,8 @@ Sale de las 10 conversaciones (del 2026-11-25 al 2026-12-16), del context.md bor
 - ✔ (12-02) En math, el valor se transforma en el nivel: el operador toma su parte, calcula, deja el valor nuevo en el nivel y dice su participio. Las primitivas con nombre (Add, Sqrt) no se colapsan en una pieza genérica parametrizada por verbo. "Solve no tiene que estar."
 - ✔ (12-02) Las capacidades cobran vida en la primitiva usada dentro de un widget. El container no puede declarar todas sus capacidades.
 - ? (12-16) Las listas vivas. List arma sus ítems al nacer con `items.map`, y los hijos solo nacen en el constructor. Un widget declarativo no puede crear N hijos, así que "List sin map" y "List que se llena en vida" son la misma decisión. Las salidas vistas:
-  - (a) la primitiva pinta: `ListContainer` tiene `execute` y escribe un `li` por orden, como Log. Cada ítem pasa a ser texto plano, sin Inner ni clases propias;
-  - (b) cada ítem es un Inner que nace en vida: pide un mecanismo de nacimiento tardío en el core;
+  - (a) la primitiva pinta: `ListContainer` tiene `execute` y escribe un `li` por orden, como Log. Cada ítem pasa a ser texto plano, sin Phrase ni clases propias;
+  - (b) cada ítem es un Phrase que nace en vida: pide un mecanismo de nacimiento tardío en el core;
   - (c) ítems fijos escritos uno por uno: no se llena en vida.
 
   Las dos pruebas del skill (Haiku y Sonnet, 12-16) eligieron (a) por separado. Sonnet la dejó andando como provisional en la rama `catalogo/list-sonnet`.
@@ -138,12 +138,12 @@ Sale de las 10 conversaciones (del 2026-11-25 al 2026-12-16), del context.md bor
 - ✔ (12-15) `class` es una clase lista para usar (elegir una). `classList` son todas sus hijas a la vez. Así se suman clases sin particularizar html.
 - ✔ (12-15) "Cada nivel exporta su widget y su contrato, también los ejemplos." Las palabras viajan dentro de los contratos, no sueltas.
 - ✔ (12-15) En el ejemplo, aunque sea ejemplo, se importa el contrato y solo se reemplaza lo que se elige.
-- ✔ (12-15) Text y Html no son widgets: son contratos (`textPort`, `htmlPort`) del único widget Inner.
 - ✔ (12-16) La data llega ya con su forma: `{ apple: [{ text: 'Manzana' }] }`. Ningún widget traduce. Quien es dueño de la palabra la envuelve: Fieldset envuelve el nombre de su legend, y Radio pasa su elección tal cual.
 
 **Se probó y se descartó:**
 - (12-04) translate para html → "siempre se va a pasar un html limpio".
 - (12-16) wrap y said en showcase: "esto es un contenedor y no debería tener código extra".
+- (12-15) Text y Html como contratos (`textPort`, `htmlPort`) del único widget Inner → (12-17) Inner no existe: `text` y `html` son huecos del contrato de cada lugar.
 
 ## 6. Containers que contienen widgets (layouts)
 
@@ -154,11 +154,12 @@ Sale de las 10 conversaciones (del 2026-11-25 al 2026-12-16), del context.md bor
   - para ordenar o agrupar a los hijos, quien usa el container pone un container más como único hijo.
 - ✔ (12-16) Los widgets fijos se escriben estáticos, uno por uno: "si ya sabemos que son 2 widgets", nada de map.
 - ✔ (12-16) Cada lugar decide sus clases en su propio contrato, con una `classList`. Si su base solo deja elegir una clase (box), el lugar tiene su propio contrato `[...viewContainer.type, xClassList]`.
-- ✔ (12-17) Inner es contenido, no un lugar: no tiene elemento propio y pone sus nodos (el texto, o el html ya interpretado) adentro de quien lo aloja. Su contrato es `[text, html]`. Lo que cabe lo decide el que aloja, como en HTML (su modelo de contenido): Inner va solo en contenedores que lo permiten. La etiqueta y la clase son del lugar. Phrase (`span`, `h2`, `p`, con su clase) es el lugar que antes era Inner, y lleva un Inner adentro. Para esto la base acepta un hijo que no es un elemento (`node`, `create`).
+- ✔ (12-17) Inner no existe. El contenido (`text`, `html`) es una hoja del lugar, como `class`: la base sabe escribirlo, y el contrato de cada lugar dice si lo admite (`[buttonElement, text, html]`). Un lugar que no lo lista (`img`, `input`) nunca lo recibe: lo que admite cada elemento en HTML (su modelo de contenido) vive en su contrato. Phrase (`span`, `h2`, `p`, con su clase) es el lugar de una frase. El contenido se escribe al nacer, antes que los hijos, y no se intercala con ellos. Sigue valiendo el 12-10: un lugar con contenido no aloja hijos, y su widget pasa `[]`.
 
 **Se probó y se descartó:**
 - (12-16) Clases a los hijos con selectores (`[&>span>h2]:card-title`) → "más limpio" pasarle la clase al Inner.
 - (12-16) Inner con un hueco `class`, y con su propia etiqueta (`span`, `h2`, `p`) → (12-17) Inner es contenido sin lugar; la clase y la etiqueta van al lugar que lo aloja (Phrase).
+- (12-17) Inner como contenido sin lugar: un hijo que vuelca sus nodos en quien lo aloja, con la base aceptando un hijo que no es elemento (`node`, `create`) → (12-17) el contenido es hoja del lugar y lo escribe la base.
 - (12-16) `LayoutContainer` como base que otros extienden → `extends HtmlContainer` directo.
 - (12-16) `words.forEach(... new InnerContainer ...)` en el container → widgets estáticos.
 

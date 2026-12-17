@@ -2,10 +2,10 @@ import { Children } from 'core/mother'
 import { noun } from 'core/resource'
 import { Port, TypePart } from 'core/types'
 import { Widget } from 'core/widget'
-import { classList, className, h2, HtmlContainer, p, parts } from 'catalog/html/core'
+import { classList, className, h2, HtmlContainer, p, parts, text } from 'catalog/html/core'
 import { phraseElement, viewContainer } from 'catalog/html/primitives'
 import { flexCol } from 'catalog/html/containers/box'
-import { Phrase, phrasePort, textPort } from 'catalog/html/widgets'
+import { Phrase, phrasePort } from 'catalog/html/widgets'
 
 const showcaseClassList = {
   name: classList.name,
@@ -22,12 +22,12 @@ export const showcaseContainer = {
 
 export const title = {
   name: 'title',
-  type: textPort.input.type
+  type: [text]
 } satisfies TypePart
 
 export const description = {
   name: 'description',
-  type: textPort.input.type
+  type: [text]
 } satisfies TypePart
 
 const titleElement = {

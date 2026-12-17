@@ -1,6 +1,6 @@
 import { string } from 'core/type-part'
 import { Port, TypePart } from 'core/types'
-import { a, element, HtmlContainer } from 'catalog/html/core'
+import { a, element, html, HtmlContainer, text } from 'catalog/html/core'
 
 export const linkElement = {
   name: element.name,
@@ -14,7 +14,7 @@ export const href = {
 
 export const linkContainer = {
   name: 'link-container',
-  type: [linkElement, href]
+  type: [linkElement, href, text, html]
 } satisfies TypePart
 
 export class LinkContainer extends HtmlContainer {

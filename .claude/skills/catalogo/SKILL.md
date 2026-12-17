@@ -106,8 +106,9 @@ export class XContainer extends HtmlContainer {
 - Los nombres salen del concepto de la primitiva, que es el nombre de su archivo, no del tag: en `media.ts` va `mediaElement` y `mediaContainer`, aunque el tag sea `img`.
 - Una primitiva es una familia: la condición que comparten sus elementos (su cruce y sus palabras). Un elemento que no aloja no es primitiva por sí mismo: es un contrato de su familia, que vive en el widget y se pasa como lugar. Así son `Input` (`new FieldContainer(inputContainer, port)`) e `Image` (`new MediaContainer(imageContainer, port)`).
 - Los huecos que usa una sola primitiva (`href`, `src`) se declaran y exportan en ella. El hueco de un solo recorte va en el contrato que lo elige (`alt` en `Image`, como `inputType` en `Input`). Van a `<frontera>/core/type-part.ts` solo cuando los comparten varias.
-- Si solo aloja, sin huecos ni cruce, el contrato es `[xElement]` y nada más, como `label`, `legend` y `fieldset`.
-- `append(_child: Mother): void {}` lo llevan las primitivas que no alojan hijos por el árbol: las de un elemento que en HTML no admite hijos (`field` es un `input`; `media`, mientras su recorte sea solo `img`) e `inner`, que es contenido sin lugar: sobrescribe `create` y devuelve un fragmento, que se vuelca en quien lo aloja. Las demás no lo sobrescriben. Decide la realidad del elemento (12-17).
+- Si solo aloja, sin huecos ni cruce, el contrato es `[xElement]` y nada más, como `label` y `fieldset`.
+- Si el elemento admite contenido (texto o html), su contrato suma `text, html` al final: `[buttonElement, text, html]`, `[linkElement, href, text, html]`. La base los escribe al nacer, como `class`. Un lugar con contenido no aloja hijos (12-17).
+- `append(_child: Mother): void {}` lo llevan las primitivas que no alojan hijos por el árbol: las de un elemento que en HTML no admite hijos (`field` es un `input`; `media`, mientras su recorte sea solo `img`). Las demás no lo sobrescriben. Decide la realidad del elemento (12-17).
 - Si cruza, sobrescribe solo `bindRelations`/`sense` (hecho) o `execute` (orden), como `ButtonContainer`, `FieldContainer` y `LogContainer`.
 
 ### C. Container de clases (o contrato heredado)
@@ -181,8 +182,8 @@ export class X extends Widget {
 }
 ```
 
-- Con un hijo que muestra su noun: `[{ child: Inner, port: { input: noun(port) } }]`. Inner no tiene etiqueta ni clase: es el contenido del lugar, así que va solo en un lugar que admite texto (button, a, legend, label, `li`, Phrase). Si el contenido necesita su propia etiqueta o clase, el lugar es Phrase (`span`, `h2`, `p`). Importar `Inner` de `widgets/inner` es parte del molde: el aviso de widget hermano de `check.mjs` se espera y no es motivo de parar.
-- El port hereda contratos con spread: `{ ...innerPort, relations }`, `[href, ...innerPort.input.type]`.
+- Un lugar con contenido (Button, Link, Legend, Phrase) no lleva hijos: el `text` o el `html` llegan en su noun y los escribe la base, porque su contrato los lista. Si una frase necesita su propia etiqueta o clase dentro de otro lugar, es un hijo Phrase (`span`, `h2`, `p`): `{ child: Phrase, port: { ...phrasePort, input: dato } }`.
+- El port toma el contrato de su primitiva (`input: { name: string, type: linkContainer.type }`) y hereda otros con spread: `{ ...inputPort, input }`.
 
 ### F. Ejemplo y su página
 
@@ -245,7 +246,7 @@ export class XExample extends Widget {
 - **Orden:**
   - Una geografía (cada primera carpeta de `catalog`, menos `example`) es un mundo cerrado: importa solo de sí misma y de `core`. El tío `catalog/example` es el único que junta geografías, y `core` no importa de `catalog`. Lo controla ESLint (`boundaries/dependencies`).
   - No se importa de una carpeta hermana; sí de sobrinas.
-  - Desde afuera de una capa (`core`, `primitives`, `containers`, `widgets`) se importa por su index: `catalog/html/primitives`, nunca `catalog/html/primitives/button`. Los ejemplos de widgets, por `catalog/html/widgets/examples`. Adentro de la capa se importa directo (`catalog/html/widgets/inner`, `./x`), nunca por su propio index: sería un ciclo. Lo controla ESLint (`no-restricted-imports`).
+  - Desde afuera de una capa (`core`, `primitives`, `containers`, `widgets`) se importa por su index: `catalog/html/primitives`, nunca `catalog/html/primitives/button`. Los ejemplos de widgets, por `catalog/html/widgets/examples`. Adentro de la capa se importa directo (`catalog/html/widgets/phrase`, `./x`), nunca por su propio index: sería un ciclo. Lo controla ESLint (`no-restricted-imports`).
   - Los imports van en el orden inductivo: `core`, `<frontera>/core`, `primitives`, `containers`, `widgets`, `example`, `catalog/example` y al final `./`. Lo arregla `npx eslint src --fix`.
   - Nada de duplicar una palabra: lo repetido va a un lugar simétrico y visible.
 - **Clases:**
@@ -265,7 +266,6 @@ Están en el código como deuda o como borrador. Copiarlos cuela la violación. 
 | `primitives/log.ts` | `console.log` y la función `text`, que choca con la palabra | sin console; para pintar, el molde B con `execute` |
 | `core/html-container.ts` | `HtmlBreakdown` y sus comentarios | nada: es un resto |
 | `services/` | `Action`, palabras `{ name: verbo, type: estado }`, comentarios y `place instanceof Request` | palabras con el molde A; un cruce por primitiva |
-| `widgets/inner/example.ts` | `portExample`, un borrador del usuario | no se toca |
 | `scripts/verify/` | está roto | `check.mjs` y `probe.mjs` |
 
 ## 5. Parar y preguntar
@@ -283,7 +283,7 @@ Se para cuando:
   - si una primitiva puede pintar nodos sin contrato propio (`document.createElement('li')`, como Log);
   - el plugin de iconos;
   - los moldes de clases repetidos (6 veces);
-  - si los widgets pueden importar la carpeta de un widget hermano. Hoy lo hacen, y la regla de no importar hermanas se dijo para ejemplos. `Inner` en el molde E no cuenta: es parte del molde. Un ejemplo que necesita otro widget del catálogo no lo duplica en un widget local: lo combina el tío, o se pregunta.
+  - si los widgets pueden importar la carpeta de un widget hermano. Hoy lo hacen (`list` y `radio` importan `phrase`; `fieldset` y `radio`, `input`), y la regla de no importar hermanas se dijo para ejemplos. Un ejemplo que necesita otro widget del catálogo no lo duplica en un widget local: lo combina el tío, o se pregunta.
   - cuántos casos muestra un ejemplo: Link muestra uno y Button dos (texto y html). Mientras no se decida, se copia al vecino más cercano y se dice.
   - cómo se nombra el contrato cuando el archivo y la clase que fijan los consumidores no coinciden (`showcase/` y `ExampleContainer`). Hoy el contrato lleva el nombre del archivo (`showcaseContainer`).
   - que un container importe un widget (showcase importa `Phrase`) o una carpeta hermana (`flexCol` de `containers/box`). Hoy lo hacen. Con los index, el día que un widget importe un container se arma un ciclo `containers` → `widgets` → `containers`.

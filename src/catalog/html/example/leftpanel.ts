@@ -24,9 +24,9 @@ export class LeftPanelContainer extends HtmlContainer {
   }
 }
 
-const innerDoor: TypePart = {
-  name: 'inner',
-  type: [{ ...href, type: '/html/inner' }, { ...text, type: 'Inner' }]
+const phraseDoor: TypePart = {
+  name: 'phrase',
+  type: [{ ...href, type: '/html/phrase' }, { ...text, type: 'Phrase' }]
 }
 
 const buttonDoor: TypePart = {
@@ -67,7 +67,7 @@ const imageDoor: TypePart = {
 export class LeftPanel extends Widget {
   constructor(port: Port = {}) {
     super(new LeftPanelContainer(port), [
-      { child: Link, port: { ...linkPort, input: innerDoor } },
+      { child: Link, port: { ...linkPort, input: phraseDoor } },
       { child: Link, port: { ...linkPort, input: buttonDoor } },
       { child: Link, port: { ...linkPort, input: linkDoor } },
       { child: Link, port: { ...linkPort, input: inputDoor } },

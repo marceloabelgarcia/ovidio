@@ -20,7 +20,7 @@ export class ListContainer extends HtmlContainer {
   append(child: Mother): void {
     if (!(child instanceof HtmlContainer)) return
     const item = document.createElement(li.name)
-    item.appendChild(child.node)
+    item.appendChild(child.element)
     this.element.appendChild(item)
   }
 }

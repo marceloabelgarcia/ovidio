@@ -1,5 +1,5 @@
 import { Port, Trigger, TypePart } from 'core/types'
-import { button, element, HtmlContainer } from 'catalog/html/core'
+import { button, element, html, HtmlContainer, text } from 'catalog/html/core'
 
 export const buttonElement = {
   name: element.name,
@@ -8,7 +8,7 @@ export const buttonElement = {
 
 export const buttonContainer = {
   name: 'button-container',
-  type: [buttonElement]
+  type: [buttonElement, text, html]
 } satisfies TypePart
 
 const press: TypePart = { name: 'press', type: 'press' }

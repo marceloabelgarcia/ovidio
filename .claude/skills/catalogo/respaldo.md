@@ -10,7 +10,7 @@ Lo que una pieza es (su contrato, sus hijos, sus palabras) tiene que poder leers
 
 **Pregunta:** ¿esto se entiende leyendo las declaraciones, sin correr nada?
 
-- Sí: `{ child: Inner, port: { input: noun(port) } }`, porque el hijo y su dato se ven.
+- Sí: `{ child: Phrase, port: { ...phrasePort, input: brand } }`, porque el hijo y su dato se ven.
 - No: `items.map(...)` en el constructor, porque cuántos hijos hay y cuáles son solo se sabe al ejecutar. Vale aunque la lista sea fija: si se sabe cuántos son, se escriben.
 - No: `typeof part.type === 'string'`, porque la forma que llega se adivina en vez de declararse.
 

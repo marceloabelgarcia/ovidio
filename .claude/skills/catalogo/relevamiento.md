@@ -9,7 +9,7 @@ Esta hoja sale de leer el código, sin el conocimiento de las conversaciones. De
 ```
 src/core/                    gramática: Widget, Mother, Matrix, Boxes, Breakdown, types
 src/core/type-part.ts        palabras sin frontera: string, number, relation, trigger (12-17)
-src/catalog/html/core/       base de la frontera: html-container.ts (`node` lo que engancha el padre, `create` lo crea; `element` para los lugares), type-part.ts
+src/catalog/html/core/       base de la frontera: html-container.ts (escribe las hojas del lugar: `class`, `text`, `html` y atributos), type-part.ts
 src/catalog/html/primitives/ un archivo por primitiva (14)
 src/catalog/html/containers/ box, showcase: contratos hechos con el de otra primitiva
 src/catalog/html/widgets/<w>/index.ts    el widget y su port (9)
@@ -28,7 +28,7 @@ Cada capa importa solo hacia abajo: core ← html/core ← primitives ← contai
 - ⚠ La única flecha hacia arriba es `containers/showcase` → `widgets` (`Phrase`).
 
 Entre carpetas hermanas de `widgets/`:
-- `button`, `link`, `list`, `fieldset`, `radio` y `phrase` importan `widgets/inner`;
+- `list` y `radio` importan `widgets/phrase`;
 - `fieldset` y `radio` importan `widgets/input`;
 - ⚠ son imports entre hermanos dentro de `widgets/`.
 
@@ -48,14 +48,13 @@ export class XContainer extends HtmlContainer {
 | primitiva | tag | huecos propios | sobrescribe | palabras que exporta |
 |---|---|---|---|---|
 | view | div, span | — | — | — |
-| inner | ninguno: es contenido (un fragmento) | `text`, `html` | `append` vacío, `create` (fragmento), `leaf` (texto y html en el fragmento) | — |
-| phrase | span, h2, p | `className` | — | — |
-| button | button | — | `bindRelations`, `sense` (click → released) | `released` |
+| phrase | span, h2, p | `className`, `text`, `html` | — | — |
+| button | button | `text`, `html` | `bindRelations`, `sense` (click → released) | `released` |
 | field | input | `inputClass`, `inputName`, `inputValue`, `placeholder` | `append` vacío, `sense`, `execute`, `value` | `changed`, `set`, `textType`… |
 | fieldset | fieldset | — | — | — |
-| legend | legend | — | — | — |
+| legend | legend | `text`, `html` | — | — |
 | label | label | — | — | — |
-| link | a | `href` | — | `href` |
+| link | a | `href`, `text`, `html` | — | `href` |
 | list | ul | — | `append` (envuelve en li) | — |
 | media | img (el widget Image le da su contrato, con `alt`) | `className`, `src` | `append` vacío, `bindRelations`, `sense` (load → loaded, error → failed) | `src`, `loaded`, `failed` |
 | log | ol | — | `execute` | `show` |
@@ -80,14 +79,13 @@ export class X extends Widget {
 ```
 
 Tres formas de hijos:
-- **Hoja, sin hijos:** Inner (es el contenido de quien lo aloja), Image, Input, Log.
-- **Un hijo que recibe el noun tal cual:** Button, Link y Phrase (`{ child: Inner, port: { input: noun(port) } }`), y Legend dentro de fieldset.
+- **Hoja, sin hijos:** Button, Link, Phrase y Legend (su contenido lo escribe la base), Image, Input, Log.
 - **Hijos armados en el constructor:**
   - Fieldset: Legend + Input, con un `typeof` sobre el noun;
-  - List: `items.map(...)`;
-  - Radio: `options.map(...)`, y RadioOption con `filter`.
+  - List: `items.map(...)`, un Phrase por ítem (`li > span`);
+  - Radio: `options.map(...)`, y RadioOption (Input + Phrase) con `filter`.
 
-El port del widget hereda contratos con spread: `linkPort.input.type = [href, ...innerPort.input.type]`, `buttonPort = { ...innerPort, relations }`, `fieldsetPort = { ...inputPort, input }`.
+El port del widget toma el contrato de su primitiva (`linkPort.input.type = linkContainer.type`, `buttonPort = { input: buttonContainer.type, relations }`) y hereda otros con spread: `fieldsetPort = { ...inputPort, input }`.
 
 ⚠ `Radio` no tiene ejemplo ni está montado. `options` y `label` solo los usa Radio.
 
@@ -96,7 +94,7 @@ El port del widget hereda contratos con spread: `linkPort.input.type = [href, ..
 ```ts
 const <dato> = { name, type: [...] }                 // el sustantivo del ejemplo
 const examplePort = { ...xPort, input: <dato> }      // el contrato importado, con la elección
-export const xPage = { name: '<ruta>', type: [{ ...title, type: [html] }, { ...description, type: [html] }] }
+export const xPage = { name: '<ruta>', type: [{ ...title, type: [text] }, { ...description, type: [text] }] }
 export class XExample extends Widget {
   constructor(port) { super(new ExampleContainer(port), [ { child: X, port: examplePort } ], port) }
 }
@@ -106,7 +104,6 @@ export class XExample extends Widget {
 - Los que el tío necesita escuchar exportan su contrato: `buttonExamplePort` (relations `submit`) e `inputExamplePort` (trigger).
 - Cuando hace falta agrupar a sus protagonistas, el ejemplo arma un widget local sobre un container (`Buttons` sobre `BoxContainer` con `rowPort`).
 - `fieldset/example.ts` tiene dos páginas (fieldset y breakdown). La de breakdown declara `EditableFieldset extends Breakdown`.
-- ⚠ `inner/example.ts` tiene un `portExample` de prueba (un borrador del usuario) que pisa el `port` que llega.
 
 ## 5. Containers que llevan widgets (los layouts)
 
@@ -157,7 +154,7 @@ Además hay containers de clases sin obreros fijos: HeaderContainer, LeftPanelCo
 | field, options | la caja (almacén) |
 | log | el filtro: qué caja muestra |
 | router, páginas | el segmento de la ruta |
-| inner, view, box, button, link, media | nadie lo lee |
+| phrase, view, box, button, link, media | nadie lo lee |
 
 **Hijos del noun:** son elecciones de huecos (`{ name: hueco, type: opción }`) o contenido (`{ ...text, type: 'Hola' }`). En Radio son las opciones (`{ name: 's', type: 'S' }`).
 
@@ -191,7 +188,7 @@ Para que una orden baje, cada nivel intermedio declara el `trigger`: HtmlPages y
 
 ## 8. Datos
 
-- **Estructura:** páginas (`xPage`), clases (`flexRow`), puertas (`innerDoor = [href, text]`) y marcas (`brand = [class, text]`).
+- **Estructura:** páginas (`xPage`), clases (`flexRow`), puertas (`phraseDoor = [href, text]`) y marcas (`brand = [class, text]`).
 - **Datos que fluyen:** `address → street → name, door`, `city`, `fruits → apple → text`, `sizes`.
 - **Recursos en `public/`:**
   - `public/mock/catalog.json`, que lo pide el FetchContainer viejo;

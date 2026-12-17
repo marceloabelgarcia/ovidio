@@ -1,5 +1,5 @@
 import { Port, TypePart } from 'core/types'
-import { element, HtmlContainer, legend } from 'catalog/html/core'
+import { element, html, HtmlContainer, legend, text } from 'catalog/html/core'
 
 export const legendElement: TypePart = {
   name: element.name,
@@ -8,7 +8,7 @@ export const legendElement: TypePart = {
 
 export const legendContainer: TypePart = {
   name: 'legend-container',
-  type: [legendElement]
+  type: [legendElement, text, html]
 }
 
 export class LegendContainer extends HtmlContainer {
