@@ -97,7 +97,7 @@ Sale de las 10 conversaciones (del 2026-11-25 al 2026-12-16), del context.md bor
 
   Las primitivas que hoy no tienen verbo (phrase, image, link, list) probablemente lo tengan y no está implementado.
 - ? (12-17) Lo que cuenta la máquina y no el humano (una ruta resuelta al nacer, una imagen cargada) tiene pinta de infra. Y si un lugar con contenido lleva un `execute` (repintar su `text` con el valor que llega) o queda estático, construido al nacer.
-- ✔ (12-17) Una primitiva es la condición que agrupa a su familia: su lenguaje y su cruce. Lo que no es un contenedor no es primitiva por sí mismo: es un contrato de su familia, como input lo es de field. La primera migración fue media: `MediaContainer` siente `load` y `error` y dice `loaded` y `failed`, e Image pasó a ser un contrato (`img`, `src`, `alt`). Se migra de a una familia, en dos subpasos: crear la primitiva, y después reemplazar y borrar lo que estaba mal.
+- ✔ (12-17) Una primitiva es la condición que agrupa a su familia: su lenguaje y su cruce. Lo que no es un contenedor no es primitiva por sí mismo: es un contrato de su familia, como input lo es de field. La primera migración fue media: `MediaContainer` siente `load` y `error` y dice `loaded` y `failed`, e Image pasó a ser un contrato (`img`, `src`, `alt`). Se migra de a una familia, en dos subpasos: crear la primitiva, y después reemplazar y borrar lo que estaba mal. La segunda fue frase: `PhraseContainer` recibe su lugar, y Legend pasó a ser un contrato (`legend`, `text`, `html`) que vive en el widget fieldset. `span` quedó solo en Phrase, y view es solo `div`.
 - ✔ (12-10) Las primitivas de html se cortan por el tipo de dato que ponen en la caja: string, number, boolean o un string elegido de una lista. La primitiva fija su tag, su `type` y su clase.
 - ✔ (12-10) Elegir de una lista es escribir: radio y select funcionan como un input. La lista es estructura que encaja con el dato, no el dato.
 - ✔ (12-10) Nunca un `form` dentro de un field. El form es de quien compone.
@@ -105,7 +105,7 @@ Sale de las 10 conversaciones (del 2026-11-25 al 2026-12-16), del context.md bor
 - ✔ (11-27) No inventar containers que hagan todo. Si dos tienen la misma responsabilidad, se agrupan en uno ("no me gusta hacer container por todo").
 - ✔ (11-30) Un lugar que mezcla aspecto y comportamiento también "hace todo". Un elemento con realidad propia (`<form>`, `<dialog>`) es su propio lugar.
 - ✔ (12-14) La primitiva o el container existen para no escribir `new HtmlContainer(...)` suelto. Se busca el container oportuno.
-- ✔ (12-07) View está limitado a elementos que alojan y no tienen comportamiento (div, span), así puede ir dentro de un Button. Un label nunca va dentro de un button.
+- ✔ (12-07) Un label nunca va dentro de un button.
 - ✔ (12-07) Un widget reutilizable tiene que estar catalogado. Si un ejemplo necesitó un widget que no existía, después se muda al catálogo.
 - ✔ (12-03) Agregar una primitiva fiel a como lo venimos haciendo no es inventar: es catálogo, y eso sí se puede. "No inventar" es no crear mecanismos ni conceptos nuevos.
 - ✔ (12-04) Lo reutilizable es genérico, sin personalización. Lo particular (title, text, buy) va por port.
@@ -127,6 +127,7 @@ Sale de las 10 conversaciones (del 2026-11-25 al 2026-12-16), del context.md bor
 - (12-14) RadioContainer.
 - (12-14) Un form dentro del radio.
 - (12-11) MasterContainer: "hace ruido".
+- (12-07) View limitado a div y span para poder ir dentro de un Button → (12-17) un botón escribe su contenido y no aloja hijos, y un `div` dentro de un `button` no es HTML válido. `span` es de Phrase; view es solo `div`.
 
 ## 5. El contrato
 

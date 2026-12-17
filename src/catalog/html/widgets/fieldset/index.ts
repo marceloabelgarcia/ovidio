@@ -1,10 +1,20 @@
 import { noun } from 'core/resource'
 import { string } from 'core/type-part'
-import { Port } from 'core/types'
+import { Port, TypePart } from 'core/types'
 import { Widget } from 'core/widget'
-import { text } from 'catalog/html/core'
-import { FieldsetContainer, legendContainer, PhraseContainer } from 'catalog/html/primitives'
+import { element, html, legend, text } from 'catalog/html/core'
+import { FieldsetContainer, PhraseContainer } from 'catalog/html/primitives'
 import { Input, inputPort, inputType } from 'catalog/html/widgets/input'
+
+export const legendElement = {
+  name: element.name,
+  type: [legend]
+} satisfies TypePart
+
+export const legendContainer = {
+  name: 'legend-container',
+  type: [legendElement, text, html]
+} satisfies TypePart
 
 export const fieldsetPort = {
   ...inputPort,

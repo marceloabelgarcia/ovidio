@@ -10,7 +10,7 @@ Esta hoja sale de leer el código, sin el conocimiento de las conversaciones. De
 src/core/                    gramática: Widget, Mother, Matrix, Boxes, Breakdown, types
 src/core/type-part.ts        palabras sin frontera: string, number, relation, trigger (12-17)
 src/catalog/html/core/       base de la frontera: html-container.ts (escribe las hojas del lugar: `class`, `text`, `html` y atributos), type-part.ts
-src/catalog/html/primitives/ un archivo por primitiva (14)
+src/catalog/html/primitives/ un archivo por primitiva (13)
 src/catalog/html/containers/ box, showcase: contratos hechos con el de otra primitiva
 src/catalog/html/widgets/<w>/index.ts    el widget y su port (9)
 src/catalog/html/widgets/<w>/example.ts  su ejemplo y su página (7)
@@ -47,12 +47,11 @@ export class XContainer extends HtmlContainer {
 
 | primitiva | tag | huecos propios | sobrescribe | palabras que exporta |
 |---|---|---|---|---|
-| view | div, span | — | — | — |
-| phrase | span, h2, p | `className`, `text`, `html` | — | — |
+| view | div | — | — | — |
+| phrase | span, h2, p (Legend le da su contrato: `legend`, `text`, `html`) | `className`, `text`, `html` | — | — |
 | button | button | `text`, `html` | `bindRelations`, `sense` (click → released) | `released` |
 | field | input | `inputClass`, `inputName`, `inputValue`, `placeholder` | `append` vacío, `sense`, `execute`, `value` | `changed`, `set`, `textType`… |
 | fieldset | fieldset | — | — | — |
-| legend | legend | `text`, `html` | — | — |
 | label | label | — | — | — |
 | link | a | `href`, `text`, `html` | — | `href` |
 | list | ul | — | `append` (envuelve en li) | — |
@@ -64,7 +63,7 @@ export class XContainer extends HtmlContainer {
 
 Lo que no es parejo:
 - ⚠ `field` y `options` reciben su contrato de afuera: `(place, port)`. Las demás lo fijan: `(port)`.
-- ⚠ `legend.ts` y `log.ts` escriben su contrato con `: TypePart`. Las demás usan `satisfies TypePart`. `field.ts` usa `as const satisfies`.
+- ⚠ `log.ts` escribe su contrato con `: TypePart`. Las demás usan `satisfies TypePart`. `field.ts` usa `as const satisfies`.
 - ⚠ `log.ts` exporta una función `text` que choca con la palabra `text` de type-part.
 - ⚠ `log.ts` tiene un `console.log`.
 - ⚠ `ViewContainer`, la clase, no la usa nadie: solo se usa el contrato `viewContainer`.

@@ -1,11 +1,11 @@
 import { Port, TypePart } from 'core/types'
-import { div, element, HtmlContainer, span } from 'catalog/html/core'
+import { div, element, HtmlContainer } from 'catalog/html/core'
 
 
 
 export const viewElement = {
   name: element.name,
-  type: [div, span]
+  type: [div]
 } satisfies TypePart
 
 export const viewContainer = {

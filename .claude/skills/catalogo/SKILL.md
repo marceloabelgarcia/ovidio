@@ -104,7 +104,7 @@ export class XContainer extends HtmlContainer {
 
 - Si el tag es nuevo, se suma a `html/core/type-part.ts` y a la lista de `element`. Es parte del molde, aunque el pedido no nombre ese archivo: no es motivo de parar.
 - Los nombres salen del concepto de la primitiva, que es el nombre de su archivo, no del tag: en `media.ts` va `mediaElement` y `mediaContainer`, aunque el tag sea `img`.
-- Una primitiva es una familia: la condición que comparten sus elementos (su cruce y sus palabras). Un elemento que no aloja no es primitiva por sí mismo: es un contrato de su familia, que vive en el widget y se pasa como lugar. Así son `Input` (`new FieldContainer(inputContainer, port)`) e `Image` (`new MediaContainer(imageContainer, port)`).
+- Una primitiva es una familia: la condición que comparten sus elementos (su cruce y sus palabras). Un elemento que no aloja no es primitiva por sí mismo: es un contrato de su familia, que vive en el widget y se pasa como lugar. Así son `Input` (`new FieldContainer(inputContainer, port)`), `Image` (`new MediaContainer(imageContainer, port)`) y `Legend` (`new PhraseContainer(legendContainer, port)`).
 - Los huecos que usa una sola primitiva (`href`, `src`) se declaran y exportan en ella. El hueco de un solo recorte va en el contrato que lo elige (`alt` en `Image`, como `inputType` en `Input`). Van a `<frontera>/core/type-part.ts` solo cuando los comparten varias.
 - Si solo aloja, sin huecos ni cruce, el contrato es `[xElement]` y nada más, como `label` y `fieldset`.
 - Si el elemento admite contenido (texto o html), su contrato suma `text, html` al final: `[buttonElement, text, html]`, `[linkElement, href, text, html]`. La base los escribe al nacer, como `class`. Un lugar con contenido no aloja hijos (12-17).
