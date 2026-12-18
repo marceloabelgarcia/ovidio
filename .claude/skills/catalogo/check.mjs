@@ -29,8 +29,9 @@ const changed = () => {
 
 const kindOf = (file) => {
   const path = relative(catalog, file)
-  const [frontier, layer] = path.split('/')
+  const [frontier, layer, folder] = path.split('/')
   if (frontier === 'example' || path.endsWith('/example.ts') || layer === 'example') return 'example'
+  if (layer === 'widgets' && folder === 'examples') return 'example'
   if (layer === 'core') return 'core'
   if (layer === 'primitives') return 'primitive'
   if (layer === 'containers') return 'container'
@@ -41,7 +42,7 @@ const kindOf = (file) => {
 const frontierOf = (file) => relative(catalog, file).split('/')[0]
 const widgetOf = (file) => {
   const [, layer, folder] = relative(catalog, file).split('/')
-  return layer === 'widgets' ? folder : ''
+  return layer === 'widgets' && folder !== 'examples' ? folder : ''
 }
 
 const bases = new Set(

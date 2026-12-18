@@ -59,7 +59,7 @@ Un widget reutilizable que nació en un ejemplo se muda después al catálogo.
 
 Se copian estos, que salen del código sano. Los nombres que ponga yo son provisionales y se dicen como tales.
 
-**El index de la capa** (✔ 12-17). Cada pieza nueva se suma con una línea al index de su capa: `export * from './x'` en `primitives/index.ts`, `containers/index.ts` o `widgets/index.ts`. Cada ejemplo nuevo, en `widgets/examples.ts`: `export * from './x/example'`. Es parte del molde: no es motivo de parar. Si TypeScript dice que un nombre ya se exporta, es una palabra duplicada en la capa (sección 3).
+**El index de la capa** (✔ 12-17). Cada pieza nueva se suma con una línea al index de su capa: `export * from './x'` en `primitives/index.ts`, `containers/index.ts` o `widgets/index.ts`. Cada ejemplo nuevo, en `widgets/examples/index.ts`: `export * from '../x/example'`. Es parte del molde: no es motivo de parar. Si TypeScript dice que un nombre ya se exporta, es una palabra duplicada en la capa (sección 3).
 
 **Fidelidad al código** (✔ 12-16). El molde es la forma general. Si el código vecino de la misma familia la escribe distinto (`: TypePart` o `satisfies`, un `append`, la indentación, cómo se nombra), gana el código: se copia el vecino, no el molde.
 
@@ -279,7 +279,6 @@ Se para cuando:
 - el pedido choca con una regla de `conocimiento.md`: se cita la regla con su fecha y se pregunta si cambia;
 - hay que decidir algo marcado como `?` en `conocimiento.md` o en `geografias.md`. Hoy:
   - la "opción a" del core;
-  - dónde vive el ejemplo de una frontera invisible;
   - las listas vivas: List sin `map` y List que se llena en vida son la misma decisión, porque los hijos solo nacen en el constructor. Las salidas y su estado están en `conocimiento.md`, tema 4;
   - si una primitiva puede pintar nodos sin contrato propio (`document.createElement('li')`, como Log);
   - el plugin de iconos;

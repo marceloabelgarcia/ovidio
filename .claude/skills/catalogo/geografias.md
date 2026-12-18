@@ -41,7 +41,7 @@ Son cosas que se supieron después de escribirlas.
    - ESLint lo controla: una geografía importa solo de sí misma y de `core`.
 8. **El ejemplo de una frontera que no se ve** (math, red, base de datos) necesita html para mostrarse en el laboratorio, así que mezcla fronteras.
 
-   ? Dos lecturas posibles:
+   ✔ (12-18) Se decidió una variante de (a): cada geografía exporta sus ejemplos y el tío los conecta (ver `conocimiento.md`, tema 8). Las dos lecturas eran:
    - **(a)** su `example.ts` exporta solo el contrato y los datos, y el tío `catalog/example` lo envuelve en `ExampleContainer` con su página;
    - **(b)** todos esos ejemplos viven en `catalog/example`.
 
@@ -184,4 +184,4 @@ Son cosas que se supieron después de escribirlas.
 4. server + postgres
 5. pipetree
 
-Antes del primero hay que decidir el ? común que queda: dónde vive el ejemplo de una frontera invisible. Las palabras sin frontera ya viven en `src/core/type-part.ts` (12-17).
+El ? común (dónde vive el ejemplo de una frontera invisible) quedó resuelto el 12-18: lo conecta el tío. Las palabras sin frontera ya viven en `src/core/type-part.ts` (12-17).

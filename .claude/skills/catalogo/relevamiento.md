@@ -15,10 +15,11 @@ src/catalog/html/containers/ box, showcase: contratos hechos con el de otra prim
 src/catalog/html/widgets/<w>/index.ts    el widget y su port (9)
 src/catalog/html/widgets/<w>/example.ts  su ejemplo y su página (7)
 src/catalog/html/<capa>/index.ts         el index de cada capa: export * de sus piezas (12-17)
-src/catalog/html/widgets/examples.ts     export * de los ejemplos de los widgets (12-17)
+src/catalog/html/widgets/examples/       carpeta (12-18): index.ts junta los ejemplos; bench/ es la herramienta de prueba
+src/catalog/market/          geografía sin DOM (12-18): core/market-container.ts, primitives/greet.ts, widgets/greet (index, example), widgets/examples/
 src/catalog/services/core/index.ts       el index de la base de services (12-17)
 src/catalog/html/example/    el tío de html: rutas, layout, panel, palabras que combinan
-src/catalog/example/         el tío de las categorías: layout principal, header
+src/catalog/example/         el tío de las categorías: layout principal, header (puertas Html y Market), un router sin nombre que elige el mundo por el primer segmento, y market.ts: el lab de market con el layout de html (12-18)
 src/catalog/services/        otra frontera (red), en la forma vieja y sin montar
 src/app/main.ts              AppContainer + Examples
 ```

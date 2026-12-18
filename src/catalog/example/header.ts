@@ -34,11 +34,17 @@ const htmlDoor: TypePart = {
   type: [{ ...href, type: '/html' }, { ...text, type: 'Html' }]
 }
 
+const marketDoor: TypePart = {
+  name: 'market',
+  type: [{ ...href, type: '/market' }, { ...text, type: 'Market' }]
+}
+
 export class Header extends Widget {
   constructor(port: Port = {}) {
     super(new HeaderContainer(port), [
       { child: Phrase, port: { ...phrasePort, input: brand } },
       { child: Link, port: { ...linkPort, input: htmlDoor } },
+      { child: Link, port: { ...linkPort, input: marketDoor } },
     ], port)
   }
 }

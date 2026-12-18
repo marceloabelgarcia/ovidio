@@ -184,7 +184,7 @@ Sale de las 10 conversaciones (del 2026-11-25 al 2026-12-16), del context.md bor
   - el nombre de una agrupación es provisional hasta que sus hijos muestran qué responsabilidad nace de unirlos.
 - ✔ (12-14) No se importa de carpetas hermanas. Sí de sobrinas.
 - ✔ (12-17) Una geografía (cada primera carpeta de `catalog`, menos `example`) es un mundo cerrado: lo que está adentro importa solo de ella misma y del core. Si algo no lo cumple, se busca la alternativa. Lo controla ESLint con `eslint-plugin-boundaries`, escrito por posición: una geografía nueva nace cerrada sin tocar la configuración.
-- ✔ (12-17) Cada capa de una geografía tiene su index (`export * from './x'`, una línea por pieza), y los ejemplos de los widgets se juntan en `widgets/examples.ts`. Desde afuera de la capa se importa por su index; adentro, directo, porque por el index sería un ciclo. Lo controla ESLint (`no-restricted-imports`).
+- ✔ (12-17) Cada capa de una geografía tiene su index (`export * from './x'`, una línea por pieza), y los ejemplos de los widgets se juntan en `widgets/examples` (carpeta desde el 12-18, ver abajo). Desde afuera de la capa se importa por su index; adentro, directo, porque por el index sería un ciclo. Lo controla ESLint (`no-restricted-imports`).
 - ◐ (12-17) Los imports se ordenan por el orden inductivo: `core`, `<frontera>/core`, `primitives`, `containers`, `widgets`, `example`, `catalog/example`, `./`. ESLint los ordena solo (`simple-import-sort`). `src/core` queda afuera del orden: no se toca sin pedido.
 - ✔ (11-30) `catalog/` tiene solo categorías de frontera. Lo que no corresponde va cerca de donde se usa, y lo que no cuadra va a `misc/`.
 - ✔ (12-02) Las categorías se nombran por la frontera que cruzan, nunca por la plataforma donde corren ("no me gusta organizar por protocolo").
@@ -200,6 +200,9 @@ Sale de las 10 conversaciones (del 2026-11-25 al 2026-12-16), del context.md bor
 - ✔ (12-11) Primero el elemento del catálogo, y al lado su ejemplo.
 - ✔ (12-14) Un ejemplo que mezcla fronteras no puede vivir en ninguna de las dos: va al tío (`catalog/example`, o pipetree si junta runtimes).
 - ✔ (12-14) El tío importa `XExample`, no `X`.
+- ✔ (12-18) `widgets/examples/` es una carpeta. Su `index.ts` junta los ejemplos (`export * from '../x/example'`), y adentro se construye la herramienta de prueba con el catálogo de su geografía y su propio lenguaje (hoy `bench`: un botón Probar que dice `run` y un display que muestra `result`). Lo que resulte reutilizable se ordena después.
+- ✔ (12-18) **market** es una geografía nueva, sin DOM: corre en Node y en el navegador. Ahí se negocia con lo que cada pieza sabe de sí: lo que puede (`can`), lo que dice cuando trabaja (su relato), sus relaciones y su cercanía semántica con el resto del catálogo. Su base es `MarketContainer` (un Mother con `append` vacío). El orquestador del catálogo vendrá después.
+- ✔ (12-18) Cada geografía exporta sus ejemplos y el tío `catalog/example` los conecta en uno solo: html exporta la herramienta y market exporta el contrato y los datos (`greetExamplePort`). El tío escribe la traducción en el port (`greet ← run`, `result ← greeted`). Una frontera invisible no tiene `XExample` que montar, así que ahí el tío importa `X` y su contrato de ejemplo.
 - ✔ (11-27) Siempre homogéneo: los mismos elementos en cada lugar.
 
 ## 9. Ejemplos y laboratorio

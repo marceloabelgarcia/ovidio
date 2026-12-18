@@ -90,7 +90,7 @@ const htmlMainContainer = {
   type: [...viewContainer.type, htmlMainClassList]
 } satisfies TypePart
 
-class HtmlMainContainer extends HtmlContainer {
+export class HtmlMainContainer extends HtmlContainer {
   constructor(port: Port = {}) {
     super(htmlMainContainer, port)
   }
@@ -109,6 +109,7 @@ class HtmlMain extends Widget {
 export class HtmlExamples extends Widget {
   constructor(port: Port = {}) {
     super(new LayoutContainer(port), [
+      { child: LeftPanel },
       { child: HtmlMain },
     ], port)
   }

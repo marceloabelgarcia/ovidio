@@ -20,10 +20,10 @@ export class RouterContainer extends HtmlContainer {
   }
 
   appendChildren(children: Children): Widget[] {
-    const own = noun(this.port)?.name ?? ''
+    const own = noun(this.port)?.name
     const segments = location.pathname.split('/').filter(Boolean)
-    const at = segments.indexOf(own)
-    const next = at < 0 ? own : segments[at + 1] ?? own
+    const at = own ? segments.indexOf(own) : -1
+    const next = own && at < 0 ? own : segments[at + 1] ?? own ?? noun(children[0]?.port)?.name
     return super.appendChildren(children.filter(({ port }) => noun(port)?.name === next))
   }
 }

@@ -1,10 +1,7 @@
-import { Children } from 'core/mother'
 import { Port, TypePart } from 'core/types'
-import { Widget } from 'core/widget'
 import { classList, HtmlContainer } from 'catalog/html/core'
 import { viewContainer } from 'catalog/html/primitives'
 import { flexRow } from 'catalog/html/containers'
-import { LeftPanel } from './leftpanel'
 
 const layoutClassList = {
   name: classList.name,
@@ -22,12 +19,5 @@ export const layoutContainer = {
 export class LayoutContainer extends HtmlContainer {
   constructor(port: Port = {}) {
     super(layoutContainer, port)
-  }
-
-  appendChildren(children: Children): Widget[] {
-    return super.appendChildren([
-      { child: LeftPanel },
-      ...children,
-    ])
   }
 }
