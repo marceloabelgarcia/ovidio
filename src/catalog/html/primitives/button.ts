@@ -33,3 +33,20 @@ export class ButtonContainer extends HtmlContainer {
     el.addEventListener(trigger.name, () => this.emit(released))
   }
 }
+
+const help_you: TypePart = {
+  name: 'help',
+  type: 'accept'
+}
+
+const fix_you: TypePart = {
+  name: 'fix',
+  type: 'work'
+}
+export const i_can: TypePart = {
+  name: 'can',
+  type: [
+    help_you,
+    fix_you
+  ]
+}
