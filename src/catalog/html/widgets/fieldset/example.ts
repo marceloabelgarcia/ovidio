@@ -1,9 +1,10 @@
 import { Breakdown } from 'core/breakdown'
+import { noun } from 'core/resource'
 import { number, string } from 'core/type-part'
 import { Port, TypePart } from 'core/types'
 import { Widget } from 'core/widget'
 import { text } from 'catalog/html/core'
-import { changed, set, ViewContainer } from 'catalog/html/primitives'
+import { changed, loaded, MockContainer, set, ViewContainer } from 'catalog/html/primitives'
 import { description, ExampleContainer, title } from 'catalog/html/containers'
 import { Fieldset, fieldsetContainer, fieldsetPort } from './'
 
@@ -21,6 +22,10 @@ const address: TypePart = {
 
 const setWhenChanged: TypePart = {
   ...set, type: [changed]
+}
+
+const setWhenLoaded: TypePart = {
+  ...set, type: [loaded]
 }
 
 export const fieldsetPage: TypePart = {
@@ -55,18 +60,26 @@ class EditableFieldset extends Breakdown {
   }
 }
 
+class LoadedFieldset extends Widget {
+  constructor(port: Port = {}) {
+    super(new MockContainer(port), [
+      { child: EditableFieldset, port: { ...fieldsetPort, input: noun(port), trigger: { ...fieldsetPort.trigger, type: [setWhenLoaded] } } },
+    ], port)
+  }
+}
+
 export const breakdownPage: TypePart = {
   name: 'breakdown',
   type: [
     { ...title, type: [{ ...text, type: 'Breakdown' }] },
-    { ...description, type: [{ ...text, type: 'Una dirección partida en un fieldset por cada parte.' }] }
+    { ...description, type: [{ ...text, type: 'Un mock carga la dirección entera y Breakdown la reparte en un fieldset por cada parte.' }] }
   ]
 }
 
 export class BreakdownExample extends Widget {
   constructor(port: Port = {}) {
     super(new ExampleContainer(port), [
-      { child: EditableFieldset, port: { ...fieldsetPort, input: address } },
+      { child: LoadedFieldset, port: { input: address } },
     ], port)
   }
 }

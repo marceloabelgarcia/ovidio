@@ -4,7 +4,7 @@ import { classList, HtmlContainer, text } from 'catalog/html/core'
 import { changed, released, RouterContainer, set, show, viewContainer } from 'catalog/html/primitives'
 import { description, ExampleContainer, flexCol, title } from 'catalog/html/containers'
 import { Button, buttonPort, Log, logPort } from 'catalog/html/widgets'
-import { BreakdownExample, breakdownPage, ButtonExample, buttonExamplePort, buttonPage, FieldsetExample, fieldsetPage, ImageExample, imagePage, InputExample, inputExamplePort, inputPage, LinkExample, linkPage, ListExample, listPage, PhraseExample, phrasePage } from 'catalog/html/widgets/examples'
+import { BreakdownExample, breakdownPage, ButtonExample, buttonExamplePort, buttonPage, CardExample, cardPage, FieldsetExample, fieldsetPage, ImageExample, imagePage, InputExample, inputExamplePort, inputPage, LinkExample, linkPage, ListExample, listPage, PhraseExample, phrasePage } from 'catalog/html/widgets/examples'
 import { LayoutContainer } from './layout'
 import { LeftPanel } from './leftpanel'
 
@@ -72,6 +72,7 @@ class HtmlPages extends Widget {
       { child: BreakdownExample, port: { input: breakdownPage } },
       { child: ListExample, port: { input: listPage } },
       { child: ImageExample, port: { input: imagePage } },
+      { child: CardExample, port: { input: cardPage } },
     ], port)
   }
 }

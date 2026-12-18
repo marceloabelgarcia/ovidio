@@ -1,4 +1,5 @@
 export * from './button/example'
+export * from './card/example'
 export * from './fieldset/example'
 export * from './image/example'
 export * from './input/example'
