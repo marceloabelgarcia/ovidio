@@ -1,6 +1,7 @@
-import type { Mother } from './mother'
-import { Output, Port } from './types'
+import type { Children, Mother } from './mother'
+import { Output, Port, TypePart } from './types'
 import { noun } from './resource'
+import { item } from './type-part'
 import { Widget } from './widget'
 
 /** Lo que acepta una receta: se construye solo con su port. */
@@ -30,7 +31,7 @@ export class Breakdown extends Widget {
 
     super(
       place ?? new Self.place(port),
-      parts.map((p) => ({
+      parts.filter((p) => p.name !== item.name).map((p) => ({
         child: Array.isArray(p.type) ? Self : Self.leaf,
         port: { ...port, input: p },
       })),
@@ -48,6 +49,7 @@ export class Breakdown extends Widget {
     const value = output.resource?.value
     if (!part || output.resource?.type !== part.name) return
     if (value == null || typeof value !== 'object') return
+    if (Array.isArray(value)) this.bear(part, value)
 
     for (const child of this.children) {
       const sub = noun(child.port)
@@ -57,5 +59,21 @@ export class Breakdown extends Widget {
         resource: { type: sub.name, value: (value as Record<string, unknown>)[sub.name] },
       })
     }
+  }
+
+  private bear(part: TypePart, value: unknown[]): void {
+    const template = Array.isArray(part.type) ? part.type.find((p) => p.name === item.name) : undefined
+    if (!template) return
+    const Self = this.constructor as typeof Breakdown
+    const recipe: Children = []
+    for (let i = this.children.length; i < value.length; i++) {
+      recipe.push({ child: Self.leaf, port: { ...this.port, input: { name: String(i), type: template.type } } })
+    }
+    const born = this.mother.appendChildren(recipe)
+    for (const child of born) {
+      child.parent = this
+      this.adopt(child)
+    }
+    this.children = [...this.children, ...born]
   }
 }

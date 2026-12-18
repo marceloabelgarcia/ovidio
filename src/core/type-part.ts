@@ -12,3 +12,8 @@ export const trigger: TypePart = {
     name: 'trigger',
     type: []
 }
+
+export const item: TypePart = {
+    name: 'item',
+    type: []
+}
