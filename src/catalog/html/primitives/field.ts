@@ -3,6 +3,7 @@ import { noun } from 'core/resource'
 import { string } from 'core/type-part'
 import { Output, Port, Trigger, TypePart } from 'core/types'
 import { className, element, HtmlContainer, input } from 'catalog/html/core'
+import { can } from './button'
 
 export const textType = { name: 'text', type: 'text' } as const satisfies TypePart
 export const numberType = { name: 'number', type: 'number' } as const satisfies TypePart
@@ -51,6 +52,11 @@ export const set = {
   name: 'set',
   type: []
 } as const satisfies TypePart
+
+export const fieldCan = {
+  ...can,
+  type: [change, set]
+} satisfies TypePart
 
 export class FieldContainer extends HtmlContainer {
   readonly name: string

@@ -34,19 +34,12 @@ export class ButtonContainer extends HtmlContainer {
   }
 }
 
-const help_you: TypePart = {
-  name: 'help',
-  type: 'accept'
-}
-
-const fix_you: TypePart = {
-  name: 'fix',
-  type: 'work'
-}
-export const i_can: TypePart = {
+export const can = {
   name: 'can',
-  type: [
-    help_you,
-    fix_you
-  ]
-}
+  type: []
+} as const satisfies TypePart
+
+export const buttonCan = {
+  ...can,
+  type: [click]
+} satisfies TypePart
